@@ -1,0 +1,658 @@
+# TeamsApi
+
+All URIs are relative to *https://linkyhub.net/api/v3*
+
+| Method | HTTP request | Description |
+| ------------- | ------------- | ------------- |
+| [**teamsBrandingGet**](TeamsApi.md#teamsBrandingGet) | **GET** /teams/{teamId}/branding | A team’s brand kit: logo and colours. |
+| [**teamsBrandingUpdate**](TeamsApi.md#teamsBrandingUpdate) | **PUT** /teams/{teamId}/branding | Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped. |
+| [**teamsCreate**](TeamsApi.md#teamsCreate) | **POST** /teams | Create a team, owned by the creator (Business). |
+| [**teamsDelete**](TeamsApi.md#teamsDelete) | **DELETE** /teams/{teamId} | Delete a team. Its profiles survive, detached from it. |
+| [**teamsGet**](TeamsApi.md#teamsGet) | **GET** /teams/{teamId} | A team’s members and pending invites. |
+| [**teamsInvitesCreate**](TeamsApi.md#teamsInvitesCreate) | **POST** /teams/{teamId}/invites | Invite someone to a team. |
+| [**teamsInvitesDelete**](TeamsApi.md#teamsInvitesDelete) | **DELETE** /teams/{teamId}/invites/{inviteId} | Withdraw a pending invite. |
+| [**teamsList**](TeamsApi.md#teamsList) | **GET** /teams | Teams the creator belongs to, and their role in each. |
+| [**teamsMembersDelete**](TeamsApi.md#teamsMembersDelete) | **DELETE** /teams/{teamId}/members/{memberUserId} | Remove a member from a team. |
+| [**teamsMembersUpdate**](TeamsApi.md#teamsMembersUpdate) | **PATCH** /teams/{teamId}/members/{memberUserId} | Change a member’s role. |
+| [**teamsProfilesCreate**](TeamsApi.md#teamsProfilesCreate) | **POST** /teams/{teamId}/profiles | Add a profile to a team, under a new username, as a draft page. |
+| [**teamsProfilesList**](TeamsApi.md#teamsProfilesList) | **GET** /teams/{teamId}/profiles | The extra profiles a team publishes. |
+| [**teamsUpdate**](TeamsApi.md#teamsUpdate) | **PATCH** /teams/{teamId} | Rename a team. |
+
+
+<a id="teamsBrandingGet"></a>
+# **teamsBrandingGet**
+> kotlin.Any teamsBrandingGet(teamId)
+
+A team’s brand kit: logo and colours.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+try {
+    val result : kotlin.Any = apiInstance.teamsBrandingGet(teamId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsBrandingGet")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsBrandingGet")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **teamId** | **kotlin.String**|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="teamsBrandingUpdate"></a>
+# **teamsBrandingUpdate**
+> kotlin.Any teamsBrandingUpdate(teamId, teamsBrandingUpdateRequest)
+
+Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+val teamsBrandingUpdateRequest : TeamsBrandingUpdateRequest =  // TeamsBrandingUpdateRequest | 
+try {
+    val result : kotlin.Any = apiInstance.teamsBrandingUpdate(teamId, teamsBrandingUpdateRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsBrandingUpdate")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsBrandingUpdate")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| **teamId** | **kotlin.String**|  | |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **teamsBrandingUpdateRequest** | [**TeamsBrandingUpdateRequest**](TeamsBrandingUpdateRequest.md)|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="teamsCreate"></a>
+# **teamsCreate**
+> kotlin.Any teamsCreate(teamsCreateRequest)
+
+Create a team, owned by the creator (Business).
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamsCreateRequest : TeamsCreateRequest =  // TeamsCreateRequest | 
+try {
+    val result : kotlin.Any = apiInstance.teamsCreate(teamsCreateRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsCreate")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsCreate")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md)|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="teamsDelete"></a>
+# **teamsDelete**
+> kotlin.Any teamsDelete(teamId)
+
+Delete a team. Its profiles survive, detached from it.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+try {
+    val result : kotlin.Any = apiInstance.teamsDelete(teamId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsDelete")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsDelete")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **teamId** | **kotlin.String**|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="teamsGet"></a>
+# **teamsGet**
+> kotlin.Any teamsGet(teamId)
+
+A team’s members and pending invites.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+try {
+    val result : kotlin.Any = apiInstance.teamsGet(teamId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsGet")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsGet")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **teamId** | **kotlin.String**|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="teamsInvitesCreate"></a>
+# **teamsInvitesCreate**
+> kotlin.Any teamsInvitesCreate(teamId, teamsInvitesCreateRequest)
+
+Invite someone to a team.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+val teamsInvitesCreateRequest : TeamsInvitesCreateRequest =  // TeamsInvitesCreateRequest | 
+try {
+    val result : kotlin.Any = apiInstance.teamsInvitesCreate(teamId, teamsInvitesCreateRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsInvitesCreate")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsInvitesCreate")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| **teamId** | **kotlin.String**|  | |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **teamsInvitesCreateRequest** | [**TeamsInvitesCreateRequest**](TeamsInvitesCreateRequest.md)|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="teamsInvitesDelete"></a>
+# **teamsInvitesDelete**
+> kotlin.Any teamsInvitesDelete(teamId, inviteId)
+
+Withdraw a pending invite.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+val inviteId : kotlin.String = inviteId_example // kotlin.String | 
+try {
+    val result : kotlin.Any = apiInstance.teamsInvitesDelete(teamId, inviteId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsInvitesDelete")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsInvitesDelete")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| **teamId** | **kotlin.String**|  | |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **inviteId** | **kotlin.String**|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="teamsList"></a>
+# **teamsList**
+> PagesList200Response teamsList()
+
+Teams the creator belongs to, and their role in each.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+try {
+    val result : PagesList200Response = apiInstance.teamsList()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsList")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsList")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**PagesList200Response**](PagesList200Response.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="teamsMembersDelete"></a>
+# **teamsMembersDelete**
+> kotlin.Any teamsMembersDelete(teamId, memberUserId)
+
+Remove a member from a team.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+val memberUserId : kotlin.String = memberUserId_example // kotlin.String | 
+try {
+    val result : kotlin.Any = apiInstance.teamsMembersDelete(teamId, memberUserId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsMembersDelete")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsMembersDelete")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| **teamId** | **kotlin.String**|  | |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **memberUserId** | **kotlin.String**|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="teamsMembersUpdate"></a>
+# **teamsMembersUpdate**
+> kotlin.Any teamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest)
+
+Change a member’s role.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+val memberUserId : kotlin.String = memberUserId_example // kotlin.String | 
+val teamsMembersUpdateRequest : TeamsMembersUpdateRequest =  // TeamsMembersUpdateRequest | 
+try {
+    val result : kotlin.Any = apiInstance.teamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsMembersUpdate")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsMembersUpdate")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| **teamId** | **kotlin.String**|  | |
+| **memberUserId** | **kotlin.String**|  | |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **teamsMembersUpdateRequest** | [**TeamsMembersUpdateRequest**](TeamsMembersUpdateRequest.md)|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="teamsProfilesCreate"></a>
+# **teamsProfilesCreate**
+> kotlin.Any teamsProfilesCreate(teamId, teamsProfilesCreateRequest)
+
+Add a profile to a team, under a new username, as a draft page.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+val teamsProfilesCreateRequest : TeamsProfilesCreateRequest =  // TeamsProfilesCreateRequest | 
+try {
+    val result : kotlin.Any = apiInstance.teamsProfilesCreate(teamId, teamsProfilesCreateRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsProfilesCreate")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsProfilesCreate")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| **teamId** | **kotlin.String**|  | |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **teamsProfilesCreateRequest** | [**TeamsProfilesCreateRequest**](TeamsProfilesCreateRequest.md)|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="teamsProfilesList"></a>
+# **teamsProfilesList**
+> PagesList200Response teamsProfilesList(teamId)
+
+The extra profiles a team publishes.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+try {
+    val result : PagesList200Response = apiInstance.teamsProfilesList(teamId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsProfilesList")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsProfilesList")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **teamId** | **kotlin.String**|  | |
+
+### Return type
+
+[**PagesList200Response**](PagesList200Response.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="teamsUpdate"></a>
+# **teamsUpdate**
+> kotlin.Any teamsUpdate(teamId, teamsCreateRequest)
+
+Rename a team.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = TeamsApi()
+val teamId : kotlin.String = teamId_example // kotlin.String | 
+val teamsCreateRequest : TeamsCreateRequest =  // TeamsCreateRequest | 
+try {
+    val result : kotlin.Any = apiInstance.teamsUpdate(teamId, teamsCreateRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TeamsApi#teamsUpdate")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TeamsApi#teamsUpdate")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| **teamId** | **kotlin.String**|  | |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md)|  | |
+
+### Return type
+
+[**kotlin.Any**](kotlin.Any.md)
+
+### Authorization
+
+
+Configure personalKey:
+    ApiClient.accessToken = ""
+Configure atlas:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+

@@ -1,0 +1,14 @@
+
+# ProfileGet200ResponseData
+
+## Properties
+| Name | Type | Description | Notes |
+| ------------ | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String** | The creator’s id: the same as the access token’s sub. |  |
+| **username** | **kotlin.String** |  |  [optional] |
+| **displayName** | **kotlin.String** |  |  [optional] |
+| **avatarUrl** | **kotlin.String** |  |  [optional] |
+| **url** | **kotlin.String** | Their public page. |  [optional] |
+
+
+
