@@ -10,7 +10,8 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 node scripts/prepare-spec.js spec/openapi.json "$tmp/spec.json"
 npx -y @openapitools/openapi-generator-cli generate -i "$tmp/spec.json" -g kotlin -o "$tmp/out" \
   --global-property apiTests=false,modelTests=false \
-  --additional-properties=packageName=net.linkyhub.kotlin,library=jvm-okhttp4,serializationLibrary=moshi,hideGenerationTimestamp=true,omitGradleWrapper=true
+  --additional-properties=packageName=net.linkyhub.kotlin,library=jvm-okhttp4,serializationLibrary=moshi,hideGenerationTimestamp=true,omitGradleWrapper=true \
+  --enum-name-mappings name=name_
 src=src/main/kotlin/net/linkyhub/kotlin
 mkdir -p "$src"
 for d in apis models infrastructure; do rm -rf "$src/$d"; cp -R "$tmp/out/$src/$d" "$src/"; done
