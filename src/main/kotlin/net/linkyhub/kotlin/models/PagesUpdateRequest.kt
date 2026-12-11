@@ -15,6 +15,7 @@
 
 package net.linkyhub.kotlin.models
 
+import net.linkyhub.kotlin.models.PagesUpdateRequestLinkSettings
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -24,8 +25,10 @@ import com.squareup.moshi.JsonClass
  *
  * @param seoTitle 
  * @param seoDescription 
+ * @param ogImageUrl Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card.
  * @param customCss 
  * @param hideBranding 
+ * @param linkSettings 
  */
 
 
@@ -37,11 +40,18 @@ data class PagesUpdateRequest (
     @Json(name = "seoDescription")
     val seoDescription: kotlin.String? = null,
 
+    /* Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card. */
+    @Json(name = "ogImageUrl")
+    val ogImageUrl: java.net.URI? = null,
+
     @Json(name = "customCss")
     val customCss: kotlin.String? = null,
 
     @Json(name = "hideBranding")
-    val hideBranding: kotlin.Boolean? = null
+    val hideBranding: kotlin.Boolean? = null,
+
+    @Json(name = "linkSettings")
+    val linkSettings: PagesUpdateRequestLinkSettings? = null
 
 ) {
 

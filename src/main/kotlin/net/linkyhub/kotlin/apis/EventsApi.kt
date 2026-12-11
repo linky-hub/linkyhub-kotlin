@@ -53,6 +53,7 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Mark an event cancelled. Use this instead of delete once people have registered.
      * 
      * @param eventId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -62,8 +63,8 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun eventsCancel(eventId: kotlin.String) : kotlin.Any {
-        val localVarResponse = eventsCancelWithHttpInfo(eventId = eventId)
+    fun eventsCancel(eventId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = eventsCancelWithHttpInfo(eventId = eventId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -85,14 +86,15 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Mark an event cancelled. Use this instead of delete once people have registered.
      * 
      * @param eventId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun eventsCancelWithHttpInfo(eventId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = eventsCancelRequestConfig(eventId = eventId)
+    fun eventsCancelWithHttpInfo(eventId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = eventsCancelRequestConfig(eventId = eventId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -103,12 +105,14 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation eventsCancel
      *
      * @param eventId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun eventsCancelRequestConfig(eventId: kotlin.String) : RequestConfig<Unit> {
+    fun eventsCancelRequestConfig(eventId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -126,6 +130,7 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Create an event. Drafts are private until published.
      * 
      * @param eventsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -135,8 +140,8 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun eventsCreate(eventsCreateRequest: EventsCreateRequest) : kotlin.Any {
-        val localVarResponse = eventsCreateWithHttpInfo(eventsCreateRequest = eventsCreateRequest)
+    fun eventsCreate(eventsCreateRequest: EventsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = eventsCreateWithHttpInfo(eventsCreateRequest = eventsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -158,14 +163,15 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Create an event. Drafts are private until published.
      * 
      * @param eventsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun eventsCreateWithHttpInfo(eventsCreateRequest: EventsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = eventsCreateRequestConfig(eventsCreateRequest = eventsCreateRequest)
+    fun eventsCreateWithHttpInfo(eventsCreateRequest: EventsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = eventsCreateRequestConfig(eventsCreateRequest = eventsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<EventsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -176,12 +182,14 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation eventsCreate
      *
      * @param eventsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun eventsCreateRequestConfig(eventsCreateRequest: EventsCreateRequest) : RequestConfig<EventsCreateRequest> {
+    fun eventsCreateRequestConfig(eventsCreateRequest: EventsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<EventsCreateRequest> {
         val localVariableBody = eventsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -200,6 +208,7 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Delete an event.
      * 
      * @param eventId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -209,8 +218,8 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun eventsDelete(eventId: kotlin.String) : kotlin.Any {
-        val localVarResponse = eventsDeleteWithHttpInfo(eventId = eventId)
+    fun eventsDelete(eventId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = eventsDeleteWithHttpInfo(eventId = eventId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -232,14 +241,15 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Delete an event.
      * 
      * @param eventId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun eventsDeleteWithHttpInfo(eventId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = eventsDeleteRequestConfig(eventId = eventId)
+    fun eventsDeleteWithHttpInfo(eventId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = eventsDeleteRequestConfig(eventId = eventId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -250,12 +260,14 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation eventsDelete
      *
      * @param eventId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun eventsDeleteRequestConfig(eventId: kotlin.String) : RequestConfig<Unit> {
+    fun eventsDeleteRequestConfig(eventId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -490,6 +502,7 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param eventId 
      * @param eventsStatusRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -499,8 +512,8 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun eventsStatus(eventId: kotlin.String, eventsStatusRequest: EventsStatusRequest) : kotlin.Any {
-        val localVarResponse = eventsStatusWithHttpInfo(eventId = eventId, eventsStatusRequest = eventsStatusRequest)
+    fun eventsStatus(eventId: kotlin.String, eventsStatusRequest: EventsStatusRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = eventsStatusWithHttpInfo(eventId = eventId, eventsStatusRequest = eventsStatusRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -523,14 +536,15 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param eventId 
      * @param eventsStatusRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun eventsStatusWithHttpInfo(eventId: kotlin.String, eventsStatusRequest: EventsStatusRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = eventsStatusRequestConfig(eventId = eventId, eventsStatusRequest = eventsStatusRequest)
+    fun eventsStatusWithHttpInfo(eventId: kotlin.String, eventsStatusRequest: EventsStatusRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = eventsStatusRequestConfig(eventId = eventId, eventsStatusRequest = eventsStatusRequest, idempotencyKey = idempotencyKey)
 
         return request<EventsStatusRequest, kotlin.Any>(
             localVariableConfig
@@ -542,12 +556,14 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      *
      * @param eventId 
      * @param eventsStatusRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun eventsStatusRequestConfig(eventId: kotlin.String, eventsStatusRequest: EventsStatusRequest) : RequestConfig<EventsStatusRequest> {
+    fun eventsStatusRequestConfig(eventId: kotlin.String, eventsStatusRequest: EventsStatusRequest, idempotencyKey: kotlin.String?) : RequestConfig<EventsStatusRequest> {
         val localVariableBody = eventsStatusRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -567,6 +583,7 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param eventId 
      * @param eventsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -576,8 +593,8 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun eventsUpdate(eventId: kotlin.String, eventsCreateRequest: EventsCreateRequest) : kotlin.Any {
-        val localVarResponse = eventsUpdateWithHttpInfo(eventId = eventId, eventsCreateRequest = eventsCreateRequest)
+    fun eventsUpdate(eventId: kotlin.String, eventsCreateRequest: EventsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = eventsUpdateWithHttpInfo(eventId = eventId, eventsCreateRequest = eventsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -600,14 +617,15 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param eventId 
      * @param eventsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun eventsUpdateWithHttpInfo(eventId: kotlin.String, eventsCreateRequest: EventsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = eventsUpdateRequestConfig(eventId = eventId, eventsCreateRequest = eventsCreateRequest)
+    fun eventsUpdateWithHttpInfo(eventId: kotlin.String, eventsCreateRequest: EventsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = eventsUpdateRequestConfig(eventId = eventId, eventsCreateRequest = eventsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<EventsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -619,12 +637,14 @@ class EventsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      *
      * @param eventId 
      * @param eventsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun eventsUpdateRequestConfig(eventId: kotlin.String, eventsCreateRequest: EventsCreateRequest) : RequestConfig<EventsCreateRequest> {
+    fun eventsUpdateRequestConfig(eventId: kotlin.String, eventsCreateRequest: EventsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<EventsCreateRequest> {
         val localVariableBody = eventsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

@@ -58,7 +58,7 @@ Configure atlas:
 
 <a id="affiliatesMarkPaid"></a>
 # **affiliatesMarkPaid**
-> kotlin.Any affiliatesMarkPaid(affiliateId)
+> kotlin.Any affiliatesMarkPaid(affiliateId, idempotencyKey)
 
 Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
 
@@ -70,8 +70,9 @@ Record that what an affiliate is owed has been paid. A bookkeeping mark; no mone
 
 val apiInstance = AffiliatesApi()
 val affiliateId : kotlin.String = affiliateId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.affiliatesMarkPaid(affiliateId)
+    val result : kotlin.Any = apiInstance.affiliatesMarkPaid(affiliateId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AffiliatesApi#affiliatesMarkPaid")
@@ -83,9 +84,10 @@ try {
 ```
 
 ### Parameters
+| **affiliateId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **affiliateId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -151,7 +153,7 @@ Configure atlas:
 
 <a id="affiliatesProgramSet"></a>
 # **affiliatesProgramSet**
-> kotlin.Any affiliatesProgramSet(affiliatesProgramSetRequest)
+> kotlin.Any affiliatesProgramSet(affiliatesProgramSetRequest, idempotencyKey)
 
 Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
 
@@ -163,8 +165,9 @@ Start, change or pause the affiliate programme. Past sales keep the rate they ea
 
 val apiInstance = AffiliatesApi()
 val affiliatesProgramSetRequest : AffiliatesProgramSetRequest =  // AffiliatesProgramSetRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.affiliatesProgramSet(affiliatesProgramSetRequest)
+    val result : kotlin.Any = apiInstance.affiliatesProgramSet(affiliatesProgramSetRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AffiliatesApi#affiliatesProgramSet")
@@ -176,9 +179,10 @@ try {
 ```
 
 ### Parameters
+| **affiliatesProgramSetRequest** | [**AffiliatesProgramSetRequest**](AffiliatesProgramSetRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **affiliatesProgramSetRequest** | [**AffiliatesProgramSetRequest**](AffiliatesProgramSetRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -199,7 +203,7 @@ Configure atlas:
 
 <a id="affiliatesUpdate"></a>
 # **affiliatesUpdate**
-> kotlin.Any affiliatesUpdate(affiliateId, affiliatesUpdateRequest)
+> kotlin.Any affiliatesUpdate(affiliateId, affiliatesUpdateRequest, idempotencyKey)
 
 Approve, reject or suspend an affiliate.
 
@@ -212,8 +216,9 @@ Approve, reject or suspend an affiliate.
 val apiInstance = AffiliatesApi()
 val affiliateId : kotlin.String = affiliateId_example // kotlin.String | 
 val affiliatesUpdateRequest : AffiliatesUpdateRequest =  // AffiliatesUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.affiliatesUpdate(affiliateId, affiliatesUpdateRequest)
+    val result : kotlin.Any = apiInstance.affiliatesUpdate(affiliateId, affiliatesUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AffiliatesApi#affiliatesUpdate")
@@ -226,9 +231,10 @@ try {
 
 ### Parameters
 | **affiliateId** | **kotlin.String**|  | |
+| **affiliatesUpdateRequest** | [**AffiliatesUpdateRequest**](AffiliatesUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **affiliatesUpdateRequest** | [**AffiliatesUpdateRequest**](AffiliatesUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

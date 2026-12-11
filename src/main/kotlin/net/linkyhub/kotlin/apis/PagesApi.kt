@@ -19,9 +19,14 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
+import net.linkyhub.kotlin.models.PagesApplyRequest
 import net.linkyhub.kotlin.models.PagesApplyTemplateRequest
+import net.linkyhub.kotlin.models.PagesClickWebhookSetRequest
 import net.linkyhub.kotlin.models.PagesList200Response
 import net.linkyhub.kotlin.models.PagesLockRequest
+import net.linkyhub.kotlin.models.PagesMotionRequest
+import net.linkyhub.kotlin.models.PagesPlanRequest
+import net.linkyhub.kotlin.models.PagesResponsiveRequest
 import net.linkyhub.kotlin.models.PagesThemeRequest
 import net.linkyhub.kotlin.models.PagesUpdateRequest
 import net.linkyhub.kotlin.models.ProfileGetDefaultResponse
@@ -51,11 +56,12 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
     }
 
     /**
-     * POST /pages/{pageId}/template
-     * Replace a page’s theme and blocks with a template’s. The old page is kept as a revision.
+     * POST /pages/{pageId}/apply
+     * Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
      * 
      * @param pageId 
-     * @param pagesApplyTemplateRequest 
+     * @param pagesApplyRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -65,8 +71,89 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun pagesApplyTemplate(pageId: kotlin.String, pagesApplyTemplateRequest: PagesApplyTemplateRequest) : kotlin.Any {
-        val localVarResponse = pagesApplyTemplateWithHttpInfo(pageId = pageId, pagesApplyTemplateRequest = pagesApplyTemplateRequest)
+    fun pagesApply(pageId: kotlin.String, pagesApplyRequest: PagesApplyRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesApplyWithHttpInfo(pageId = pageId, pagesApplyRequest = pagesApplyRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /pages/{pageId}/apply
+     * Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing.
+     * 
+     * @param pageId 
+     * @param pagesApplyRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun pagesApplyWithHttpInfo(pageId: kotlin.String, pagesApplyRequest: PagesApplyRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesApplyRequestConfig(pageId = pageId, pagesApplyRequest = pagesApplyRequest, idempotencyKey = idempotencyKey)
+
+        return request<PagesApplyRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation pagesApply
+     *
+     * @param pageId 
+     * @param pagesApplyRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun pagesApplyRequestConfig(pageId: kotlin.String, pagesApplyRequest: PagesApplyRequest, idempotencyKey: kotlin.String?) : RequestConfig<PagesApplyRequest> {
+        val localVariableBody = pagesApplyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/pages/{pageId}/apply".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /pages/{pageId}/template
+     * Replace a page’s theme and blocks with a template’s. The old page is kept as a revision.
+     * 
+     * @param pageId 
+     * @param pagesApplyTemplateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun pagesApplyTemplate(pageId: kotlin.String, pagesApplyTemplateRequest: PagesApplyTemplateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesApplyTemplateWithHttpInfo(pageId = pageId, pagesApplyTemplateRequest = pagesApplyTemplateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -89,14 +176,15 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param pageId 
      * @param pagesApplyTemplateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun pagesApplyTemplateWithHttpInfo(pageId: kotlin.String, pagesApplyTemplateRequest: PagesApplyTemplateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = pagesApplyTemplateRequestConfig(pageId = pageId, pagesApplyTemplateRequest = pagesApplyTemplateRequest)
+    fun pagesApplyTemplateWithHttpInfo(pageId: kotlin.String, pagesApplyTemplateRequest: PagesApplyTemplateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesApplyTemplateRequestConfig(pageId = pageId, pagesApplyTemplateRequest = pagesApplyTemplateRequest, idempotencyKey = idempotencyKey)
 
         return request<PagesApplyTemplateRequest, kotlin.Any>(
             localVariableConfig
@@ -108,18 +196,401 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param pageId 
      * @param pagesApplyTemplateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun pagesApplyTemplateRequestConfig(pageId: kotlin.String, pagesApplyTemplateRequest: PagesApplyTemplateRequest) : RequestConfig<PagesApplyTemplateRequest> {
+    fun pagesApplyTemplateRequestConfig(pageId: kotlin.String, pagesApplyTemplateRequest: PagesApplyTemplateRequest, idempotencyKey: kotlin.String?) : RequestConfig<PagesApplyTemplateRequest> {
         val localVariableBody = pagesApplyTemplateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/pages/{pageId}/template".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /pages/{pageId}/click-webhook
+     * The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+     * 
+     * @param pageId 
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun pagesClickWebhookGet(pageId: kotlin.String) : kotlin.Any {
+        val localVarResponse = pagesClickWebhookGetWithHttpInfo(pageId = pageId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /pages/{pageId}/click-webhook
+     * The page’s outgoing click webhook: its URL, and the secret masked (null when none).
+     * 
+     * @param pageId 
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun pagesClickWebhookGetWithHttpInfo(pageId: kotlin.String) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesClickWebhookGetRequestConfig(pageId = pageId)
+
+        return request<Unit, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation pagesClickWebhookGet
+     *
+     * @param pageId 
+     * @return RequestConfig
+     */
+    fun pagesClickWebhookGetRequestConfig(pageId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/pages/{pageId}/click-webhook".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /pages/{pageId}/click-webhook/rotate
+     * Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+     * 
+     * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun pagesClickWebhookRotate(pageId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesClickWebhookRotateWithHttpInfo(pageId = pageId, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /pages/{pageId}/click-webhook/rotate
+     * Replace the click webhook’s secret; the new one is returned once and the old one stops working.
+     * 
+     * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun pagesClickWebhookRotateWithHttpInfo(pageId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesClickWebhookRotateRequestConfig(pageId = pageId, idempotencyKey = idempotencyKey)
+
+        return request<Unit, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation pagesClickWebhookRotate
+     *
+     * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun pagesClickWebhookRotateRequestConfig(pageId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/pages/{pageId}/click-webhook/rotate".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /pages/{pageId}/click-webhook
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+     * 
+     * @param pageId 
+     * @param pagesClickWebhookSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun pagesClickWebhookSet(pageId: kotlin.String, pagesClickWebhookSetRequest: PagesClickWebhookSetRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesClickWebhookSetWithHttpInfo(pageId = pageId, pagesClickWebhookSetRequest = pagesClickWebhookSetRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /pages/{pageId}/click-webhook
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+     * 
+     * @param pageId 
+     * @param pagesClickWebhookSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun pagesClickWebhookSetWithHttpInfo(pageId: kotlin.String, pagesClickWebhookSetRequest: PagesClickWebhookSetRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesClickWebhookSetRequestConfig(pageId = pageId, pagesClickWebhookSetRequest = pagesClickWebhookSetRequest, idempotencyKey = idempotencyKey)
+
+        return request<PagesClickWebhookSetRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation pagesClickWebhookSet
+     *
+     * @param pageId 
+     * @param pagesClickWebhookSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun pagesClickWebhookSetRequestConfig(pageId: kotlin.String, pagesClickWebhookSetRequest: PagesClickWebhookSetRequest, idempotencyKey: kotlin.String?) : RequestConfig<PagesClickWebhookSetRequest> {
+        val localVariableBody = pagesClickWebhookSetRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/pages/{pageId}/click-webhook".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /pages/{pageId}/click-webhook/test
+     * Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+     * 
+     * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun pagesClickWebhookTest(pageId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesClickWebhookTestWithHttpInfo(pageId = pageId, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /pages/{pageId}/click-webhook/test
+     * Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got.
+     * 
+     * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun pagesClickWebhookTestWithHttpInfo(pageId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesClickWebhookTestRequestConfig(pageId = pageId, idempotencyKey = idempotencyKey)
+
+        return request<Unit, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation pagesClickWebhookTest
+     *
+     * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun pagesClickWebhookTestRequestConfig(pageId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/pages/{pageId}/click-webhook/test".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /pages/{pageId}/export
+     * The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing.
+     * 
+     * @param pageId 
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun pagesExport(pageId: kotlin.String) : kotlin.Any {
+        val localVarResponse = pagesExportWithHttpInfo(pageId = pageId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /pages/{pageId}/export
+     * The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing.
+     * 
+     * @param pageId 
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun pagesExportWithHttpInfo(pageId: kotlin.String) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesExportRequestConfig(pageId = pageId)
+
+        return request<Unit, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation pagesExport
+     *
+     * @param pageId 
+     * @return RequestConfig
+     */
+    fun pagesExportRequestConfig(pageId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/pages/{pageId}/export".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -203,6 +674,7 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param pageId 
      * @param pagesLockRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -212,8 +684,8 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun pagesLock(pageId: kotlin.String, pagesLockRequest: PagesLockRequest) : kotlin.Any {
-        val localVarResponse = pagesLockWithHttpInfo(pageId = pageId, pagesLockRequest = pagesLockRequest)
+    fun pagesLock(pageId: kotlin.String, pagesLockRequest: PagesLockRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesLockWithHttpInfo(pageId = pageId, pagesLockRequest = pagesLockRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -236,14 +708,15 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param pageId 
      * @param pagesLockRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun pagesLockWithHttpInfo(pageId: kotlin.String, pagesLockRequest: PagesLockRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = pagesLockRequestConfig(pageId = pageId, pagesLockRequest = pagesLockRequest)
+    fun pagesLockWithHttpInfo(pageId: kotlin.String, pagesLockRequest: PagesLockRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesLockRequestConfig(pageId = pageId, pagesLockRequest = pagesLockRequest, idempotencyKey = idempotencyKey)
 
         return request<PagesLockRequest, kotlin.Any>(
             localVariableConfig
@@ -255,12 +728,14 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param pageId 
      * @param pagesLockRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun pagesLockRequestConfig(pageId: kotlin.String, pagesLockRequest: PagesLockRequest) : RequestConfig<PagesLockRequest> {
+    fun pagesLockRequestConfig(pageId: kotlin.String, pagesLockRequest: PagesLockRequest, idempotencyKey: kotlin.String?) : RequestConfig<PagesLockRequest> {
         val localVariableBody = pagesLockRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -345,10 +820,12 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
     }
 
     /**
-     * POST /pages/{pageId}/publish
-     * Put a page on the public internet.
+     * PUT /pages/{pageId}/motion
+     * Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
      * 
      * @param pageId 
+     * @param pagesMotionRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -358,8 +835,169 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun pagesPublish(pageId: kotlin.String) : kotlin.Any {
-        val localVarResponse = pagesPublishWithHttpInfo(pageId = pageId)
+    fun pagesMotion(pageId: kotlin.String, pagesMotionRequest: PagesMotionRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesMotionWithHttpInfo(pageId = pageId, pagesMotionRequest = pagesMotionRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /pages/{pageId}/motion
+     * Page motion: level (none, subtle, full; reduced-motion visitors always get none), reveal blocks on scroll, scroll progress bar, a skippable intro, a desktop cursor (dot, ring, glow, emoji), a cursor trail and a light/dark switch. Replaces the whole set; omitted keys are off.
+     * 
+     * @param pageId 
+     * @param pagesMotionRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun pagesMotionWithHttpInfo(pageId: kotlin.String, pagesMotionRequest: PagesMotionRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesMotionRequestConfig(pageId = pageId, pagesMotionRequest = pagesMotionRequest, idempotencyKey = idempotencyKey)
+
+        return request<PagesMotionRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation pagesMotion
+     *
+     * @param pageId 
+     * @param pagesMotionRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun pagesMotionRequestConfig(pageId: kotlin.String, pagesMotionRequest: PagesMotionRequest, idempotencyKey: kotlin.String?) : RequestConfig<PagesMotionRequest> {
+        val localVariableBody = pagesMotionRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/pages/{pageId}/motion".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /pages/{pageId}/plan
+     * What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+     * 
+     * @param pageId 
+     * @param pagesPlanRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun pagesPlan(pageId: kotlin.String, pagesPlanRequest: PagesPlanRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesPlanWithHttpInfo(pageId = pageId, pagesPlanRequest = pagesPlanRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /pages/{pageId}/plan
+     * What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path.
+     * 
+     * @param pageId 
+     * @param pagesPlanRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun pagesPlanWithHttpInfo(pageId: kotlin.String, pagesPlanRequest: PagesPlanRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesPlanRequestConfig(pageId = pageId, pagesPlanRequest = pagesPlanRequest, idempotencyKey = idempotencyKey)
+
+        return request<PagesPlanRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation pagesPlan
+     *
+     * @param pageId 
+     * @param pagesPlanRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun pagesPlanRequestConfig(pageId: kotlin.String, pagesPlanRequest: PagesPlanRequest, idempotencyKey: kotlin.String?) : RequestConfig<PagesPlanRequest> {
+        val localVariableBody = pagesPlanRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/pages/{pageId}/plan".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /pages/{pageId}/publish
+     * Put a page on the public internet.
+     * 
+     * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun pagesPublish(pageId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesPublishWithHttpInfo(pageId = pageId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -381,14 +1019,15 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Put a page on the public internet.
      * 
      * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun pagesPublishWithHttpInfo(pageId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = pagesPublishRequestConfig(pageId = pageId)
+    fun pagesPublishWithHttpInfo(pageId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesPublishRequestConfig(pageId = pageId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -399,17 +1038,245 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation pagesPublish
      *
      * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun pagesPublishRequestConfig(pageId: kotlin.String) : RequestConfig<Unit> {
+    fun pagesPublishRequestConfig(pageId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/pages/{pageId}/publish".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter scheme
+     */
+     enum class SchemePagesRender(val value: kotlin.String) {
+         @Json(name = "light") light("light"),
+         @Json(name = "dark") dark("dark");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatPagesRender(val value: kotlin.String) {
+         @Json(name = "png") png("png"),
+         @Json(name = "webp") webp("webp");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * GET /pages/{pageId}/render
+     * The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+     * 
+     * @param pageId 
+     * @param draft  (optional)
+     * @param width  (optional)
+     * @param height  (optional)
+     * @param scheme  (optional)
+     * @param format  (optional)
+     * @param freeze  (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun pagesRender(pageId: kotlin.String, draft: kotlin.Boolean? = null, width: kotlin.Int? = null, height: kotlin.Int? = null, scheme: SchemePagesRender? = null, format: FormatPagesRender? = null, freeze: kotlin.Boolean? = null) : kotlin.Any {
+        val localVarResponse = pagesRenderWithHttpInfo(pageId = pageId, draft = draft, width = width, height = height, scheme = scheme, format = format, freeze = freeze)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /pages/{pageId}/render
+     * The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses.
+     * 
+     * @param pageId 
+     * @param draft  (optional)
+     * @param width  (optional)
+     * @param height  (optional)
+     * @param scheme  (optional)
+     * @param format  (optional)
+     * @param freeze  (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun pagesRenderWithHttpInfo(pageId: kotlin.String, draft: kotlin.Boolean?, width: kotlin.Int?, height: kotlin.Int?, scheme: SchemePagesRender?, format: FormatPagesRender?, freeze: kotlin.Boolean?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesRenderRequestConfig(pageId = pageId, draft = draft, width = width, height = height, scheme = scheme, format = format, freeze = freeze)
+
+        return request<Unit, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation pagesRender
+     *
+     * @param pageId 
+     * @param draft  (optional)
+     * @param width  (optional)
+     * @param height  (optional)
+     * @param scheme  (optional)
+     * @param format  (optional)
+     * @param freeze  (optional)
+     * @return RequestConfig
+     */
+    fun pagesRenderRequestConfig(pageId: kotlin.String, draft: kotlin.Boolean?, width: kotlin.Int?, height: kotlin.Int?, scheme: SchemePagesRender?, format: FormatPagesRender?, freeze: kotlin.Boolean?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (draft != null) {
+                    put("draft", listOf(draft.toString()))
+                }
+                if (width != null) {
+                    put("width", listOf(width.toString()))
+                }
+                if (height != null) {
+                    put("height", listOf(height.toString()))
+                }
+                if (scheme != null) {
+                    put("scheme", listOf(scheme.value))
+                }
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+                if (freeze != null) {
+                    put("freeze", listOf(freeze.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/pages/{pageId}/render".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /pages/{pageId}/responsive
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+     * 
+     * @param pageId 
+     * @param pagesResponsiveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun pagesResponsive(pageId: kotlin.String, pagesResponsiveRequest: PagesResponsiveRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesResponsiveWithHttpInfo(pageId = pageId, pagesResponsiveRequest = pagesResponsiveRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /pages/{pageId}/responsive
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+     * 
+     * @param pageId 
+     * @param pagesResponsiveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun pagesResponsiveWithHttpInfo(pageId: kotlin.String, pagesResponsiveRequest: PagesResponsiveRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesResponsiveRequestConfig(pageId = pageId, pagesResponsiveRequest = pagesResponsiveRequest, idempotencyKey = idempotencyKey)
+
+        return request<PagesResponsiveRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation pagesResponsive
+     *
+     * @param pageId 
+     * @param pagesResponsiveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun pagesResponsiveRequestConfig(pageId: kotlin.String, pagesResponsiveRequest: PagesResponsiveRequest, idempotencyKey: kotlin.String?) : RequestConfig<PagesResponsiveRequest> {
+        val localVariableBody = pagesResponsiveRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/pages/{pageId}/responsive".replace("{"+"pageId"+"}", encodeURIComponent(pageId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -496,6 +1363,7 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param pageId 
      * @param pagesThemeRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -505,8 +1373,8 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun pagesTheme(pageId: kotlin.String, pagesThemeRequest: PagesThemeRequest) : kotlin.Any {
-        val localVarResponse = pagesThemeWithHttpInfo(pageId = pageId, pagesThemeRequest = pagesThemeRequest)
+    fun pagesTheme(pageId: kotlin.String, pagesThemeRequest: PagesThemeRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesThemeWithHttpInfo(pageId = pageId, pagesThemeRequest = pagesThemeRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -529,14 +1397,15 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param pageId 
      * @param pagesThemeRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun pagesThemeWithHttpInfo(pageId: kotlin.String, pagesThemeRequest: PagesThemeRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = pagesThemeRequestConfig(pageId = pageId, pagesThemeRequest = pagesThemeRequest)
+    fun pagesThemeWithHttpInfo(pageId: kotlin.String, pagesThemeRequest: PagesThemeRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesThemeRequestConfig(pageId = pageId, pagesThemeRequest = pagesThemeRequest, idempotencyKey = idempotencyKey)
 
         return request<PagesThemeRequest, kotlin.Any>(
             localVariableConfig
@@ -548,12 +1417,14 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param pageId 
      * @param pagesThemeRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun pagesThemeRequestConfig(pageId: kotlin.String, pagesThemeRequest: PagesThemeRequest) : RequestConfig<PagesThemeRequest> {
+    fun pagesThemeRequestConfig(pageId: kotlin.String, pagesThemeRequest: PagesThemeRequest, idempotencyKey: kotlin.String?) : RequestConfig<PagesThemeRequest> {
         val localVariableBody = pagesThemeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -572,6 +1443,7 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Take a page offline.
      * 
      * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -581,8 +1453,8 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun pagesUnpublish(pageId: kotlin.String) : kotlin.Any {
-        val localVarResponse = pagesUnpublishWithHttpInfo(pageId = pageId)
+    fun pagesUnpublish(pageId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesUnpublishWithHttpInfo(pageId = pageId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -604,14 +1476,15 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Take a page offline.
      * 
      * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun pagesUnpublishWithHttpInfo(pageId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = pagesUnpublishRequestConfig(pageId = pageId)
+    fun pagesUnpublishWithHttpInfo(pageId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesUnpublishRequestConfig(pageId = pageId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -622,12 +1495,14 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation pagesUnpublish
      *
      * @param pageId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun pagesUnpublishRequestConfig(pageId: kotlin.String) : RequestConfig<Unit> {
+    fun pagesUnpublishRequestConfig(pageId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -642,10 +1517,11 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
 
     /**
      * PATCH /pages/{pageId}
-     * Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+     * Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
      * 
      * @param pageId 
      * @param pagesUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -655,8 +1531,8 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun pagesUpdate(pageId: kotlin.String, pagesUpdateRequest: PagesUpdateRequest) : kotlin.Any {
-        val localVarResponse = pagesUpdateWithHttpInfo(pageId = pageId, pagesUpdateRequest = pagesUpdateRequest)
+    fun pagesUpdate(pageId: kotlin.String, pagesUpdateRequest: PagesUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pagesUpdateWithHttpInfo(pageId = pageId, pagesUpdateRequest = pagesUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -675,18 +1551,19 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
 
     /**
      * PATCH /pages/{pageId}
-     * Change a page’s search title and description, custom CSS (Pro), or hide Linky Hub branding (Pro).
+     * Change a page’s search title, description and share image (ogImageUrl), link defaults (rel/SEO, direct vs tracked routing, UTM template), custom CSS (Pro), or hide Linky Hub branding (Pro).
      * 
      * @param pageId 
      * @param pagesUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun pagesUpdateWithHttpInfo(pageId: kotlin.String, pagesUpdateRequest: PagesUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = pagesUpdateRequestConfig(pageId = pageId, pagesUpdateRequest = pagesUpdateRequest)
+    fun pagesUpdateWithHttpInfo(pageId: kotlin.String, pagesUpdateRequest: PagesUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pagesUpdateRequestConfig(pageId = pageId, pagesUpdateRequest = pagesUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<PagesUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -698,12 +1575,14 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param pageId 
      * @param pagesUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun pagesUpdateRequestConfig(pageId: kotlin.String, pagesUpdateRequest: PagesUpdateRequest) : RequestConfig<PagesUpdateRequest> {
+    fun pagesUpdateRequestConfig(pageId: kotlin.String, pagesUpdateRequest: PagesUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<PagesUpdateRequest> {
         val localVariableBody = pagesUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

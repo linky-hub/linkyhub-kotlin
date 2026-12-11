@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="bumpsCreate"></a>
 # **bumpsCreate**
-> kotlin.Any bumpsCreate(bumpsCreateRequest)
+> kotlin.Any bumpsCreate(bumpsCreateRequest, idempotencyKey)
 
 Offer one of the creator’s products as a checkout add-on.
 
@@ -24,8 +24,9 @@ Offer one of the creator’s products as a checkout add-on.
 
 val apiInstance = BumpsApi()
 val bumpsCreateRequest : BumpsCreateRequest =  // BumpsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.bumpsCreate(bumpsCreateRequest)
+    val result : kotlin.Any = apiInstance.bumpsCreate(bumpsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BumpsApi#bumpsCreate")
@@ -37,9 +38,10 @@ try {
 ```
 
 ### Parameters
+| **bumpsCreateRequest** | [**BumpsCreateRequest**](BumpsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **bumpsCreateRequest** | [**BumpsCreateRequest**](BumpsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -60,7 +62,7 @@ Configure atlas:
 
 <a id="bumpsDelete"></a>
 # **bumpsDelete**
-> kotlin.Any bumpsDelete(bumpId)
+> kotlin.Any bumpsDelete(bumpId, idempotencyKey)
 
 Delete an order bump.
 
@@ -72,8 +74,9 @@ Delete an order bump.
 
 val apiInstance = BumpsApi()
 val bumpId : kotlin.String = bumpId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.bumpsDelete(bumpId)
+    val result : kotlin.Any = apiInstance.bumpsDelete(bumpId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BumpsApi#bumpsDelete")
@@ -85,9 +88,10 @@ try {
 ```
 
 ### Parameters
+| **bumpId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **bumpId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -153,7 +157,7 @@ Configure atlas:
 
 <a id="bumpsUpdate"></a>
 # **bumpsUpdate**
-> kotlin.Any bumpsUpdate(bumpId, discountsUpdateRequest)
+> kotlin.Any bumpsUpdate(bumpId, discountsUpdateRequest, idempotencyKey)
 
 Switch an order bump on or off.
 
@@ -166,8 +170,9 @@ Switch an order bump on or off.
 val apiInstance = BumpsApi()
 val bumpId : kotlin.String = bumpId_example // kotlin.String | 
 val discountsUpdateRequest : DiscountsUpdateRequest =  // DiscountsUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.bumpsUpdate(bumpId, discountsUpdateRequest)
+    val result : kotlin.Any = apiInstance.bumpsUpdate(bumpId, discountsUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BumpsApi#bumpsUpdate")
@@ -180,9 +185,10 @@ try {
 
 ### Parameters
 | **bumpId** | **kotlin.String**|  | |
+| **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

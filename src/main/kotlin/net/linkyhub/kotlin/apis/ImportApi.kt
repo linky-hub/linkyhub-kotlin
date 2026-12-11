@@ -52,6 +52,7 @@ class ImportApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
      * 
      * @param importApplyRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -61,8 +62,8 @@ class ImportApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun importApply(importApplyRequest: ImportApplyRequest) : kotlin.Any {
-        val localVarResponse = importApplyWithHttpInfo(importApplyRequest = importApplyRequest)
+    fun importApply(importApplyRequest: ImportApplyRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = importApplyWithHttpInfo(importApplyRequest = importApplyRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -84,14 +85,15 @@ class ImportApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
      * 
      * @param importApplyRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun importApplyWithHttpInfo(importApplyRequest: ImportApplyRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = importApplyRequestConfig(importApplyRequest = importApplyRequest)
+    fun importApplyWithHttpInfo(importApplyRequest: ImportApplyRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = importApplyRequestConfig(importApplyRequest = importApplyRequest, idempotencyKey = idempotencyKey)
 
         return request<ImportApplyRequest, kotlin.Any>(
             localVariableConfig
@@ -102,12 +104,14 @@ class ImportApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation importApply
      *
      * @param importApplyRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun importApplyRequestConfig(importApplyRequest: ImportApplyRequest) : RequestConfig<ImportApplyRequest> {
+    fun importApplyRequestConfig(importApplyRequest: ImportApplyRequest, idempotencyKey: kotlin.String?) : RequestConfig<ImportApplyRequest> {
         val localVariableBody = importApplyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -126,6 +130,7 @@ class ImportApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
      * 
      * @param importPreviewRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -135,8 +140,8 @@ class ImportApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun importPreview(importPreviewRequest: ImportPreviewRequest) : kotlin.Any {
-        val localVarResponse = importPreviewWithHttpInfo(importPreviewRequest = importPreviewRequest)
+    fun importPreview(importPreviewRequest: ImportPreviewRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = importPreviewWithHttpInfo(importPreviewRequest = importPreviewRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -158,14 +163,15 @@ class ImportApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
      * 
      * @param importPreviewRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun importPreviewWithHttpInfo(importPreviewRequest: ImportPreviewRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = importPreviewRequestConfig(importPreviewRequest = importPreviewRequest)
+    fun importPreviewWithHttpInfo(importPreviewRequest: ImportPreviewRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = importPreviewRequestConfig(importPreviewRequest = importPreviewRequest, idempotencyKey = idempotencyKey)
 
         return request<ImportPreviewRequest, kotlin.Any>(
             localVariableConfig
@@ -176,12 +182,14 @@ class ImportApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation importPreview
      *
      * @param importPreviewRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun importPreviewRequestConfig(importPreviewRequest: ImportPreviewRequest) : RequestConfig<ImportPreviewRequest> {
+    fun importPreviewRequestConfig(importPreviewRequest: ImportPreviewRequest, idempotencyKey: kotlin.String?) : RequestConfig<ImportPreviewRequest> {
         val localVariableBody = importPreviewRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

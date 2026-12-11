@@ -56,7 +56,7 @@ Configure atlas:
 
 <a id="bookingsAvailabilitySet"></a>
 # **bookingsAvailabilitySet**
-> kotlin.Any bookingsAvailabilitySet(bookingsAvailabilitySetRequest)
+> kotlin.Any bookingsAvailabilitySet(bookingsAvailabilitySetRequest, idempotencyKey)
 
 Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
 
@@ -68,8 +68,9 @@ Replace the weekly availability. Minutes count from midnight in each rule’s ti
 
 val apiInstance = BookingsApi()
 val bookingsAvailabilitySetRequest : BookingsAvailabilitySetRequest =  // BookingsAvailabilitySetRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.bookingsAvailabilitySet(bookingsAvailabilitySetRequest)
+    val result : kotlin.Any = apiInstance.bookingsAvailabilitySet(bookingsAvailabilitySetRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BookingsApi#bookingsAvailabilitySet")
@@ -81,9 +82,10 @@ try {
 ```
 
 ### Parameters
+| **bookingsAvailabilitySetRequest** | [**BookingsAvailabilitySetRequest**](BookingsAvailabilitySetRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **bookingsAvailabilitySetRequest** | [**BookingsAvailabilitySetRequest**](BookingsAvailabilitySetRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

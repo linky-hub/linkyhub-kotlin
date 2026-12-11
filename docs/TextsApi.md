@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="textsCreate"></a>
 # **textsCreate**
-> kotlin.Any textsCreate(textsCreateRequest)
+> kotlin.Any textsCreate(textsCreateRequest, idempotencyKey)
 
 Draft a text broadcast to the text list.
 
@@ -28,8 +28,9 @@ Draft a text broadcast to the text list.
 
 val apiInstance = TextsApi()
 val textsCreateRequest : TextsCreateRequest =  // TextsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.textsCreate(textsCreateRequest)
+    val result : kotlin.Any = apiInstance.textsCreate(textsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TextsApi#textsCreate")
@@ -41,9 +42,10 @@ try {
 ```
 
 ### Parameters
+| **textsCreateRequest** | [**TextsCreateRequest**](TextsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **textsCreateRequest** | [**TextsCreateRequest**](TextsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -64,7 +66,7 @@ Configure atlas:
 
 <a id="textsDelete"></a>
 # **textsDelete**
-> kotlin.Any textsDelete(textId)
+> kotlin.Any textsDelete(textId, idempotencyKey)
 
 Delete a text broadcast that has not been sent. Sent ones stay as a record.
 
@@ -76,8 +78,9 @@ Delete a text broadcast that has not been sent. Sent ones stay as a record.
 
 val apiInstance = TextsApi()
 val textId : kotlin.String = textId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.textsDelete(textId)
+    val result : kotlin.Any = apiInstance.textsDelete(textId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TextsApi#textsDelete")
@@ -89,9 +92,10 @@ try {
 ```
 
 ### Parameters
+| **textId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **textId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -157,7 +161,7 @@ Configure atlas:
 
 <a id="textsMeasure"></a>
 # **textsMeasure**
-> kotlin.Any textsMeasure(textsMeasureRequest)
+> kotlin.Any textsMeasure(textsMeasureRequest, idempotencyKey)
 
 How many SMS segments a message takes, before anything is saved.
 
@@ -169,8 +173,9 @@ How many SMS segments a message takes, before anything is saved.
 
 val apiInstance = TextsApi()
 val textsMeasureRequest : TextsMeasureRequest =  // TextsMeasureRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.textsMeasure(textsMeasureRequest)
+    val result : kotlin.Any = apiInstance.textsMeasure(textsMeasureRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TextsApi#textsMeasure")
@@ -182,9 +187,10 @@ try {
 ```
 
 ### Parameters
+| **textsMeasureRequest** | [**TextsMeasureRequest**](TextsMeasureRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **textsMeasureRequest** | [**TextsMeasureRequest**](TextsMeasureRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -205,7 +211,7 @@ Configure atlas:
 
 <a id="textsSend"></a>
 # **textsSend**
-> kotlin.Any textsSend(textId)
+> kotlin.Any textsSend(textId, idempotencyKey)
 
 Send a drafted text broadcast through Hermetica.
 
@@ -217,8 +223,9 @@ Send a drafted text broadcast through Hermetica.
 
 val apiInstance = TextsApi()
 val textId : kotlin.String = textId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.textsSend(textId)
+    val result : kotlin.Any = apiInstance.textsSend(textId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TextsApi#textsSend")
@@ -230,9 +237,10 @@ try {
 ```
 
 ### Parameters
+| **textId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **textId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -253,7 +261,7 @@ Configure atlas:
 
 <a id="textsSubscribersCreate"></a>
 # **textsSubscribersCreate**
-> kotlin.Any textsSubscribersCreate(textsSubscribersCreateRequest)
+> kotlin.Any textsSubscribersCreate(textsSubscribersCreateRequest, idempotencyKey)
 
 Add a phone number to the text list, recording the consent wording the person agreed to.
 
@@ -265,8 +273,9 @@ Add a phone number to the text list, recording the consent wording the person ag
 
 val apiInstance = TextsApi()
 val textsSubscribersCreateRequest : TextsSubscribersCreateRequest =  // TextsSubscribersCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.textsSubscribersCreate(textsSubscribersCreateRequest)
+    val result : kotlin.Any = apiInstance.textsSubscribersCreate(textsSubscribersCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TextsApi#textsSubscribersCreate")
@@ -278,9 +287,10 @@ try {
 ```
 
 ### Parameters
+| **textsSubscribersCreateRequest** | [**TextsSubscribersCreateRequest**](TextsSubscribersCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **textsSubscribersCreateRequest** | [**TextsSubscribersCreateRequest**](TextsSubscribersCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -346,7 +356,7 @@ Configure atlas:
 
 <a id="textsSubscribersOptOut"></a>
 # **textsSubscribersOptOut**
-> kotlin.Any textsSubscribersOptOut(textsSubscribersOptOutRequest)
+> kotlin.Any textsSubscribersOptOut(textsSubscribersOptOutRequest, idempotencyKey)
 
 Stop texting a number. Idempotent; the consent record is kept.
 
@@ -358,8 +368,9 @@ Stop texting a number. Idempotent; the consent record is kept.
 
 val apiInstance = TextsApi()
 val textsSubscribersOptOutRequest : TextsSubscribersOptOutRequest =  // TextsSubscribersOptOutRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.textsSubscribersOptOut(textsSubscribersOptOutRequest)
+    val result : kotlin.Any = apiInstance.textsSubscribersOptOut(textsSubscribersOptOutRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TextsApi#textsSubscribersOptOut")
@@ -371,9 +382,10 @@ try {
 ```
 
 ### Parameters
+| **textsSubscribersOptOutRequest** | [**TextsSubscribersOptOutRequest**](TextsSubscribersOptOutRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **textsSubscribersOptOutRequest** | [**TextsSubscribersOptOutRequest**](TextsSubscribersOptOutRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

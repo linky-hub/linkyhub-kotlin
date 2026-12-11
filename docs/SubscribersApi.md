@@ -11,7 +11,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="subscribersDelete"></a>
 # **subscribersDelete**
-> kotlin.Any subscribersDelete(subscriberId)
+> kotlin.Any subscribersDelete(subscriberId, idempotencyKey)
 
 Remove someone from the email list.
 
@@ -23,8 +23,9 @@ Remove someone from the email list.
 
 val apiInstance = SubscribersApi()
 val subscriberId : kotlin.String = subscriberId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.subscribersDelete(subscriberId)
+    val result : kotlin.Any = apiInstance.subscribersDelete(subscriberId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SubscribersApi#subscribersDelete")
@@ -36,9 +37,10 @@ try {
 ```
 
 ### Parameters
+| **subscriberId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **subscriberId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -15,6 +15,7 @@
 
 package net.linkyhub.kotlin.models
 
+import net.linkyhub.kotlin.models.BlocksUpdateRequestStyle
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -24,8 +25,11 @@ import com.squareup.moshi.JsonClass
  *
  * @param settings The full settings; checked against the block type’s schema.
  * @param hidden 
+ * @param style 
  * @param visibleFrom 
  * @param visibleUntil 
+ * @param dryRun Validate the settings only; changes nothing.
+ * @param allowEmpty Allow emptying the type’s required content (see blocks.create).
  */
 
 
@@ -38,11 +42,22 @@ data class BlocksUpdateRequest (
     @Json(name = "hidden")
     val hidden: kotlin.Boolean? = null,
 
+    @Json(name = "style")
+    val style: BlocksUpdateRequestStyle? = null,
+
     @Json(name = "visibleFrom")
     val visibleFrom: java.time.OffsetDateTime? = null,
 
     @Json(name = "visibleUntil")
-    val visibleUntil: java.time.OffsetDateTime? = null
+    val visibleUntil: java.time.OffsetDateTime? = null,
+
+    /* Validate the settings only; changes nothing. */
+    @Json(name = "dryRun")
+    val dryRun: kotlin.Boolean? = null,
+
+    /* Allow emptying the type’s required content (see blocks.create). */
+    @Json(name = "allowEmpty")
+    val allowEmpty: kotlin.Boolean? = null
 
 ) {
 

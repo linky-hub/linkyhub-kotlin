@@ -6,6 +6,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 | ------------- | ------------- | ------------- |
 | [**webhookEventRegistration**](DefaultApi.md#webhookEventRegistration) | **POST** /event.registration | Delivered by Atlas as &#x60;event.registration&#x60; to apps granted events:read. |
 | [**webhookInventoryLow**](DefaultApi.md#webhookInventoryLow) | **POST** /inventory.low | Delivered by Atlas as &#x60;inventory.low&#x60; to apps granted products:read. |
+| [**webhookLinkClicked**](DefaultApi.md#webhookLinkClicked) | **POST** /link.clicked | Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read. |
 | [**webhookOrderFulfilled**](DefaultApi.md#webhookOrderFulfilled) | **POST** /order.fulfilled | Delivered by Atlas as &#x60;order.fulfilled&#x60; to apps granted orders:read. |
 | [**webhookOrderPaid**](DefaultApi.md#webhookOrderPaid) | **POST** /order.paid | Delivered by Atlas as &#x60;order.paid&#x60; to apps granted orders:read. |
 | [**webhookOrderRefunded**](DefaultApi.md#webhookOrderRefunded) | **POST** /order.refunded | Delivered by Atlas as &#x60;order.refunded&#x60; to apps granted orders:read. |
@@ -77,6 +78,49 @@ try {
     e.printStackTrace()
 } catch (e: ServerException) {
     println("5xx response calling DefaultApi#webhookInventoryLow")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **webhookOrderPaidRequest** | [**WebhookOrderPaidRequest**](WebhookOrderPaidRequest.md)|  | [optional] |
+
+### Return type
+
+null (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+<a id="webhookLinkClicked"></a>
+# **webhookLinkClicked**
+> webhookLinkClicked(webhookOrderPaidRequest)
+
+Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
+
+### Example
+```kotlin
+// Import classes:
+//import net.linkyhub.kotlin.infrastructure.*
+//import net.linkyhub.kotlin.models.*
+
+val apiInstance = DefaultApi()
+val webhookOrderPaidRequest : WebhookOrderPaidRequest =  // WebhookOrderPaidRequest | 
+try {
+    apiInstance.webhookLinkClicked(webhookOrderPaidRequest)
+} catch (e: ClientException) {
+    println("4xx response calling DefaultApi#webhookLinkClicked")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling DefaultApi#webhookLinkClicked")
     e.printStackTrace()
 }
 ```

@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="experimentsCreate"></a>
 # **experimentsCreate**
-> kotlin.Any experimentsCreate(experimentsCreateRequest)
+> kotlin.Any experimentsCreate(experimentsCreateRequest, idempotencyKey)
 
 Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
 
@@ -27,8 +27,9 @@ Start an A/B test on a block (stopped until started). Both variants begin as the
 
 val apiInstance = ExperimentsApi()
 val experimentsCreateRequest : ExperimentsCreateRequest =  // ExperimentsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.experimentsCreate(experimentsCreateRequest)
+    val result : kotlin.Any = apiInstance.experimentsCreate(experimentsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ExperimentsApi#experimentsCreate")
@@ -40,9 +41,10 @@ try {
 ```
 
 ### Parameters
+| **experimentsCreateRequest** | [**ExperimentsCreateRequest**](ExperimentsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **experimentsCreateRequest** | [**ExperimentsCreateRequest**](ExperimentsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -63,7 +65,7 @@ Configure atlas:
 
 <a id="experimentsDelete"></a>
 # **experimentsDelete**
-> kotlin.Any experimentsDelete(experimentId)
+> kotlin.Any experimentsDelete(experimentId, idempotencyKey)
 
 Delete a test and its numbers. The block keeps its current settings.
 
@@ -75,8 +77,9 @@ Delete a test and its numbers. The block keeps its current settings.
 
 val apiInstance = ExperimentsApi()
 val experimentId : kotlin.String = experimentId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.experimentsDelete(experimentId)
+    val result : kotlin.Any = apiInstance.experimentsDelete(experimentId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ExperimentsApi#experimentsDelete")
@@ -88,9 +91,10 @@ try {
 ```
 
 ### Parameters
+| **experimentId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **experimentId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -156,7 +160,7 @@ Configure atlas:
 
 <a id="experimentsPromote"></a>
 # **experimentsPromote**
-> kotlin.Any experimentsPromote(experimentId, experimentsPromoteRequest)
+> kotlin.Any experimentsPromote(experimentId, experimentsPromoteRequest, idempotencyKey)
 
 Make a variant the block’s real settings and stop the test.
 
@@ -169,8 +173,9 @@ Make a variant the block’s real settings and stop the test.
 val apiInstance = ExperimentsApi()
 val experimentId : kotlin.String = experimentId_example // kotlin.String | 
 val experimentsPromoteRequest : ExperimentsPromoteRequest =  // ExperimentsPromoteRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.experimentsPromote(experimentId, experimentsPromoteRequest)
+    val result : kotlin.Any = apiInstance.experimentsPromote(experimentId, experimentsPromoteRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ExperimentsApi#experimentsPromote")
@@ -183,9 +188,10 @@ try {
 
 ### Parameters
 | **experimentId** | **kotlin.String**|  | |
+| **experimentsPromoteRequest** | [**ExperimentsPromoteRequest**](ExperimentsPromoteRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **experimentsPromoteRequest** | [**ExperimentsPromoteRequest**](ExperimentsPromoteRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -206,7 +212,7 @@ Configure atlas:
 
 <a id="experimentsStart"></a>
 # **experimentsStart**
-> kotlin.Any experimentsStart(experimentId)
+> kotlin.Any experimentsStart(experimentId, idempotencyKey)
 
 Start (or resume) showing the variants to visitors.
 
@@ -218,8 +224,9 @@ Start (or resume) showing the variants to visitors.
 
 val apiInstance = ExperimentsApi()
 val experimentId : kotlin.String = experimentId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.experimentsStart(experimentId)
+    val result : kotlin.Any = apiInstance.experimentsStart(experimentId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ExperimentsApi#experimentsStart")
@@ -231,9 +238,10 @@ try {
 ```
 
 ### Parameters
+| **experimentId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **experimentId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -254,7 +262,7 @@ Configure atlas:
 
 <a id="experimentsStop"></a>
 # **experimentsStop**
-> kotlin.Any experimentsStop(experimentId)
+> kotlin.Any experimentsStop(experimentId, idempotencyKey)
 
 Stop the test; every visitor sees the block as it is.
 
@@ -266,8 +274,9 @@ Stop the test; every visitor sees the block as it is.
 
 val apiInstance = ExperimentsApi()
 val experimentId : kotlin.String = experimentId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.experimentsStop(experimentId)
+    val result : kotlin.Any = apiInstance.experimentsStop(experimentId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ExperimentsApi#experimentsStop")
@@ -279,9 +288,10 @@ try {
 ```
 
 ### Parameters
+| **experimentId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **experimentId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -302,7 +312,7 @@ Configure atlas:
 
 <a id="experimentsUpdateVariant"></a>
 # **experimentsUpdateVariant**
-> kotlin.Any experimentsUpdateVariant(variantId, experimentsUpdateVariantRequest)
+> kotlin.Any experimentsUpdateVariant(variantId, experimentsUpdateVariantRequest, idempotencyKey)
 
 Change a variant’s block settings and its share of traffic.
 
@@ -315,8 +325,9 @@ Change a variant’s block settings and its share of traffic.
 val apiInstance = ExperimentsApi()
 val variantId : kotlin.String = variantId_example // kotlin.String | 
 val experimentsUpdateVariantRequest : ExperimentsUpdateVariantRequest =  // ExperimentsUpdateVariantRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.experimentsUpdateVariant(variantId, experimentsUpdateVariantRequest)
+    val result : kotlin.Any = apiInstance.experimentsUpdateVariant(variantId, experimentsUpdateVariantRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ExperimentsApi#experimentsUpdateVariant")
@@ -329,9 +340,10 @@ try {
 
 ### Parameters
 | **variantId** | **kotlin.String**|  | |
+| **experimentsUpdateVariantRequest** | [**ExperimentsUpdateVariantRequest**](ExperimentsUpdateVariantRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **experimentsUpdateVariantRequest** | [**ExperimentsUpdateVariantRequest**](ExperimentsUpdateVariantRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

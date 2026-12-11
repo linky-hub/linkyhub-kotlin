@@ -54,6 +54,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
      * 
      * @param appsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +64,8 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun appsCreate(appsCreateRequest: AppsCreateRequest) : kotlin.Any {
-        val localVarResponse = appsCreateWithHttpInfo(appsCreateRequest = appsCreateRequest)
+    fun appsCreate(appsCreateRequest: AppsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = appsCreateWithHttpInfo(appsCreateRequest = appsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -86,14 +87,15 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
      * 
      * @param appsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun appsCreateWithHttpInfo(appsCreateRequest: AppsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = appsCreateRequestConfig(appsCreateRequest = appsCreateRequest)
+    fun appsCreateWithHttpInfo(appsCreateRequest: AppsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = appsCreateRequestConfig(appsCreateRequest = appsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<AppsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -104,12 +106,14 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * To obtain the request config of the operation appsCreate
      *
      * @param appsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun appsCreateRequestConfig(appsCreateRequest: AppsCreateRequest) : RequestConfig<AppsCreateRequest> {
+    fun appsCreateRequestConfig(appsCreateRequest: AppsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<AppsCreateRequest> {
         val localVariableBody = appsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -128,6 +132,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -137,8 +142,8 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun appsDelete(appId: kotlin.String) : kotlin.Any {
-        val localVarResponse = appsDeleteWithHttpInfo(appId = appId)
+    fun appsDelete(appId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = appsDeleteWithHttpInfo(appId = appId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -160,14 +165,15 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun appsDeleteWithHttpInfo(appId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = appsDeleteRequestConfig(appId = appId)
+    fun appsDeleteWithHttpInfo(appId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = appsDeleteRequestConfig(appId = appId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -178,12 +184,14 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * To obtain the request config of the operation appsDelete
      *
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun appsDeleteRequestConfig(appId: kotlin.String) : RequestConfig<Unit> {
+    fun appsDeleteRequestConfig(appId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -344,6 +352,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * A new client secret, returned once. The old one keeps working for 24 hours.
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -353,8 +362,8 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun appsRotateSecret(appId: kotlin.String) : kotlin.Any {
-        val localVarResponse = appsRotateSecretWithHttpInfo(appId = appId)
+    fun appsRotateSecret(appId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = appsRotateSecretWithHttpInfo(appId = appId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -376,14 +385,15 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * A new client secret, returned once. The old one keeps working for 24 hours.
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun appsRotateSecretWithHttpInfo(appId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = appsRotateSecretRequestConfig(appId = appId)
+    fun appsRotateSecretWithHttpInfo(appId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = appsRotateSecretRequestConfig(appId = appId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -394,12 +404,14 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * To obtain the request config of the operation appsRotateSecret
      *
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun appsRotateSecretRequestConfig(appId: kotlin.String) : RequestConfig<Unit> {
+    fun appsRotateSecretRequestConfig(appId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -417,6 +429,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Ask Linky Hub to review the app. Once approved, any creator can connect it.
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -426,8 +439,8 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun appsSubmit(appId: kotlin.String) : kotlin.Any {
-        val localVarResponse = appsSubmitWithHttpInfo(appId = appId)
+    fun appsSubmit(appId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = appsSubmitWithHttpInfo(appId = appId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -449,14 +462,15 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Ask Linky Hub to review the app. Once approved, any creator can connect it.
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun appsSubmitWithHttpInfo(appId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = appsSubmitRequestConfig(appId = appId)
+    fun appsSubmitWithHttpInfo(appId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = appsSubmitRequestConfig(appId = appId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -467,12 +481,14 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * To obtain the request config of the operation appsSubmit
      *
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun appsSubmitRequestConfig(appId: kotlin.String) : RequestConfig<Unit> {
+    fun appsSubmitRequestConfig(appId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -491,6 +507,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * 
      * @param appId 
      * @param appsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -500,8 +517,8 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun appsUpdate(appId: kotlin.String, appsUpdateRequest: AppsUpdateRequest) : kotlin.Any {
-        val localVarResponse = appsUpdateWithHttpInfo(appId = appId, appsUpdateRequest = appsUpdateRequest)
+    fun appsUpdate(appId: kotlin.String, appsUpdateRequest: AppsUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = appsUpdateWithHttpInfo(appId = appId, appsUpdateRequest = appsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -524,14 +541,15 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * 
      * @param appId 
      * @param appsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun appsUpdateWithHttpInfo(appId: kotlin.String, appsUpdateRequest: AppsUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = appsUpdateRequestConfig(appId = appId, appsUpdateRequest = appsUpdateRequest)
+    fun appsUpdateWithHttpInfo(appId: kotlin.String, appsUpdateRequest: AppsUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = appsUpdateRequestConfig(appId = appId, appsUpdateRequest = appsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<AppsUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -543,12 +561,14 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      *
      * @param appId 
      * @param appsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun appsUpdateRequestConfig(appId: kotlin.String, appsUpdateRequest: AppsUpdateRequest) : RequestConfig<AppsUpdateRequest> {
+    fun appsUpdateRequestConfig(appId: kotlin.String, appsUpdateRequest: AppsUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<AppsUpdateRequest> {
         val localVariableBody = appsUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -567,6 +587,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Remove the app’s webhook. Deliveries stop.
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -576,8 +597,8 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun appsWebhookDelete(appId: kotlin.String) : kotlin.Any {
-        val localVarResponse = appsWebhookDeleteWithHttpInfo(appId = appId)
+    fun appsWebhookDelete(appId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = appsWebhookDeleteWithHttpInfo(appId = appId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -599,14 +620,15 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Remove the app’s webhook. Deliveries stop.
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun appsWebhookDeleteWithHttpInfo(appId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = appsWebhookDeleteRequestConfig(appId = appId)
+    fun appsWebhookDeleteWithHttpInfo(appId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = appsWebhookDeleteRequestConfig(appId = appId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -617,12 +639,14 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * To obtain the request config of the operation appsWebhookDelete
      *
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun appsWebhookDeleteRequestConfig(appId: kotlin.String) : RequestConfig<Unit> {
+    fun appsWebhookDeleteRequestConfig(appId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -713,6 +737,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -722,8 +747,8 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun appsWebhookRotateSecret(appId: kotlin.String) : kotlin.Any {
-        val localVarResponse = appsWebhookRotateSecretWithHttpInfo(appId = appId)
+    fun appsWebhookRotateSecret(appId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = appsWebhookRotateSecretWithHttpInfo(appId = appId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -745,14 +770,15 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun appsWebhookRotateSecretWithHttpInfo(appId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = appsWebhookRotateSecretRequestConfig(appId = appId)
+    fun appsWebhookRotateSecretWithHttpInfo(appId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = appsWebhookRotateSecretRequestConfig(appId = appId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -763,12 +789,14 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * To obtain the request config of the operation appsWebhookRotateSecret
      *
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun appsWebhookRotateSecretRequestConfig(appId: kotlin.String) : RequestConfig<Unit> {
+    fun appsWebhookRotateSecretRequestConfig(appId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -787,6 +815,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * 
      * @param appId 
      * @param appsWebhookSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -796,8 +825,8 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun appsWebhookSet(appId: kotlin.String, appsWebhookSetRequest: AppsWebhookSetRequest) : kotlin.Any {
-        val localVarResponse = appsWebhookSetWithHttpInfo(appId = appId, appsWebhookSetRequest = appsWebhookSetRequest)
+    fun appsWebhookSet(appId: kotlin.String, appsWebhookSetRequest: AppsWebhookSetRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = appsWebhookSetWithHttpInfo(appId = appId, appsWebhookSetRequest = appsWebhookSetRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -820,14 +849,15 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * 
      * @param appId 
      * @param appsWebhookSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun appsWebhookSetWithHttpInfo(appId: kotlin.String, appsWebhookSetRequest: AppsWebhookSetRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = appsWebhookSetRequestConfig(appId = appId, appsWebhookSetRequest = appsWebhookSetRequest)
+    fun appsWebhookSetWithHttpInfo(appId: kotlin.String, appsWebhookSetRequest: AppsWebhookSetRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = appsWebhookSetRequestConfig(appId = appId, appsWebhookSetRequest = appsWebhookSetRequest, idempotencyKey = idempotencyKey)
 
         return request<AppsWebhookSetRequest, kotlin.Any>(
             localVariableConfig
@@ -839,12 +869,14 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      *
      * @param appId 
      * @param appsWebhookSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun appsWebhookSetRequestConfig(appId: kotlin.String, appsWebhookSetRequest: AppsWebhookSetRequest) : RequestConfig<AppsWebhookSetRequest> {
+    fun appsWebhookSetRequestConfig(appId: kotlin.String, appsWebhookSetRequest: AppsWebhookSetRequest, idempotencyKey: kotlin.String?) : RequestConfig<AppsWebhookSetRequest> {
         val localVariableBody = appsWebhookSetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -863,6 +895,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -872,8 +905,8 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun appsWebhookTest(appId: kotlin.String) : kotlin.Any {
-        val localVarResponse = appsWebhookTestWithHttpInfo(appId = appId)
+    fun appsWebhookTest(appId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = appsWebhookTestWithHttpInfo(appId = appId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -895,14 +928,15 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
      * 
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun appsWebhookTestWithHttpInfo(appId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = appsWebhookTestRequestConfig(appId = appId)
+    fun appsWebhookTestWithHttpInfo(appId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = appsWebhookTestRequestConfig(appId = appId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -913,12 +947,14 @@ class AppsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * To obtain the request config of the operation appsWebhookTest
      *
      * @param appId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun appsWebhookTestRequestConfig(appId: kotlin.String) : RequestConfig<Unit> {
+    fun appsWebhookTestRequestConfig(appId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

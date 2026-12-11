@@ -23,6 +23,7 @@ import net.linkyhub.kotlin.models.BlocksAudienceRequest
 import net.linkyhub.kotlin.models.BlocksCreateRequest
 import net.linkyhub.kotlin.models.BlocksMoveRequest
 import net.linkyhub.kotlin.models.BlocksPasswordRequest
+import net.linkyhub.kotlin.models.BlocksStyleRequest
 import net.linkyhub.kotlin.models.BlocksUpdateRequest
 import net.linkyhub.kotlin.models.ProfileGetDefaultResponse
 
@@ -56,6 +57,7 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param blockId 
      * @param blocksAudienceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -65,8 +67,8 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun blocksAudience(blockId: kotlin.String, blocksAudienceRequest: BlocksAudienceRequest) : kotlin.Any {
-        val localVarResponse = blocksAudienceWithHttpInfo(blockId = blockId, blocksAudienceRequest = blocksAudienceRequest)
+    fun blocksAudience(blockId: kotlin.String, blocksAudienceRequest: BlocksAudienceRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = blocksAudienceWithHttpInfo(blockId = blockId, blocksAudienceRequest = blocksAudienceRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -89,14 +91,15 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param blockId 
      * @param blocksAudienceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun blocksAudienceWithHttpInfo(blockId: kotlin.String, blocksAudienceRequest: BlocksAudienceRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = blocksAudienceRequestConfig(blockId = blockId, blocksAudienceRequest = blocksAudienceRequest)
+    fun blocksAudienceWithHttpInfo(blockId: kotlin.String, blocksAudienceRequest: BlocksAudienceRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = blocksAudienceRequestConfig(blockId = blockId, blocksAudienceRequest = blocksAudienceRequest, idempotencyKey = idempotencyKey)
 
         return request<BlocksAudienceRequest, kotlin.Any>(
             localVariableConfig
@@ -108,12 +111,14 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      *
      * @param blockId 
      * @param blocksAudienceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun blocksAudienceRequestConfig(blockId: kotlin.String, blocksAudienceRequest: BlocksAudienceRequest) : RequestConfig<BlocksAudienceRequest> {
+    fun blocksAudienceRequestConfig(blockId: kotlin.String, blocksAudienceRequest: BlocksAudienceRequest, idempotencyKey: kotlin.String?) : RequestConfig<BlocksAudienceRequest> {
         val localVariableBody = blocksAudienceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -132,6 +137,7 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
      * 
      * @param blockId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -141,8 +147,8 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun blocksConnectChat(blockId: kotlin.String) : kotlin.Any {
-        val localVarResponse = blocksConnectChatWithHttpInfo(blockId = blockId)
+    fun blocksConnectChat(blockId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = blocksConnectChatWithHttpInfo(blockId = blockId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -164,14 +170,15 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
      * 
      * @param blockId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun blocksConnectChatWithHttpInfo(blockId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = blocksConnectChatRequestConfig(blockId = blockId)
+    fun blocksConnectChatWithHttpInfo(blockId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = blocksConnectChatRequestConfig(blockId = blockId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -182,12 +189,14 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation blocksConnectChat
      *
      * @param blockId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun blocksConnectChatRequestConfig(blockId: kotlin.String) : RequestConfig<Unit> {
+    fun blocksConnectChatRequestConfig(blockId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -206,6 +215,7 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param pageId 
      * @param blocksCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -215,8 +225,8 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun blocksCreate(pageId: kotlin.String, blocksCreateRequest: BlocksCreateRequest) : kotlin.Any {
-        val localVarResponse = blocksCreateWithHttpInfo(pageId = pageId, blocksCreateRequest = blocksCreateRequest)
+    fun blocksCreate(pageId: kotlin.String, blocksCreateRequest: BlocksCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = blocksCreateWithHttpInfo(pageId = pageId, blocksCreateRequest = blocksCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -239,14 +249,15 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param pageId 
      * @param blocksCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun blocksCreateWithHttpInfo(pageId: kotlin.String, blocksCreateRequest: BlocksCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = blocksCreateRequestConfig(pageId = pageId, blocksCreateRequest = blocksCreateRequest)
+    fun blocksCreateWithHttpInfo(pageId: kotlin.String, blocksCreateRequest: BlocksCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = blocksCreateRequestConfig(pageId = pageId, blocksCreateRequest = blocksCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<BlocksCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -258,12 +269,14 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      *
      * @param pageId 
      * @param blocksCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun blocksCreateRequestConfig(pageId: kotlin.String, blocksCreateRequest: BlocksCreateRequest) : RequestConfig<BlocksCreateRequest> {
+    fun blocksCreateRequestConfig(pageId: kotlin.String, blocksCreateRequest: BlocksCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<BlocksCreateRequest> {
         val localVariableBody = blocksCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -282,6 +295,7 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Remove a block. A product block takes its product with it.
      * 
      * @param blockId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -291,8 +305,8 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun blocksDelete(blockId: kotlin.String) : kotlin.Any {
-        val localVarResponse = blocksDeleteWithHttpInfo(blockId = blockId)
+    fun blocksDelete(blockId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = blocksDeleteWithHttpInfo(blockId = blockId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -314,14 +328,15 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Remove a block. A product block takes its product with it.
      * 
      * @param blockId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun blocksDeleteWithHttpInfo(blockId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = blocksDeleteRequestConfig(blockId = blockId)
+    fun blocksDeleteWithHttpInfo(blockId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = blocksDeleteRequestConfig(blockId = blockId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -332,12 +347,14 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation blocksDelete
      *
      * @param blockId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun blocksDeleteRequestConfig(blockId: kotlin.String) : RequestConfig<Unit> {
+    fun blocksDeleteRequestConfig(blockId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -355,6 +372,7 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Copy a block, placing the copy straight after it.
      * 
      * @param blockId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -364,8 +382,8 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun blocksDuplicate(blockId: kotlin.String) : kotlin.Any {
-        val localVarResponse = blocksDuplicateWithHttpInfo(blockId = blockId)
+    fun blocksDuplicate(blockId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = blocksDuplicateWithHttpInfo(blockId = blockId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -387,14 +405,15 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Copy a block, placing the copy straight after it.
      * 
      * @param blockId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun blocksDuplicateWithHttpInfo(blockId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = blocksDuplicateRequestConfig(blockId = blockId)
+    fun blocksDuplicateWithHttpInfo(blockId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = blocksDuplicateRequestConfig(blockId = blockId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -405,12 +424,14 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation blocksDuplicate
      *
      * @param blockId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun blocksDuplicateRequestConfig(blockId: kotlin.String) : RequestConfig<Unit> {
+    fun blocksDuplicateRequestConfig(blockId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -429,6 +450,7 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param blockId 
      * @param blocksMoveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -438,8 +460,8 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun blocksMove(blockId: kotlin.String, blocksMoveRequest: BlocksMoveRequest) : kotlin.Any {
-        val localVarResponse = blocksMoveWithHttpInfo(blockId = blockId, blocksMoveRequest = blocksMoveRequest)
+    fun blocksMove(blockId: kotlin.String, blocksMoveRequest: BlocksMoveRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = blocksMoveWithHttpInfo(blockId = blockId, blocksMoveRequest = blocksMoveRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -462,14 +484,15 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param blockId 
      * @param blocksMoveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun blocksMoveWithHttpInfo(blockId: kotlin.String, blocksMoveRequest: BlocksMoveRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = blocksMoveRequestConfig(blockId = blockId, blocksMoveRequest = blocksMoveRequest)
+    fun blocksMoveWithHttpInfo(blockId: kotlin.String, blocksMoveRequest: BlocksMoveRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = blocksMoveRequestConfig(blockId = blockId, blocksMoveRequest = blocksMoveRequest, idempotencyKey = idempotencyKey)
 
         return request<BlocksMoveRequest, kotlin.Any>(
             localVariableConfig
@@ -481,12 +504,14 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      *
      * @param blockId 
      * @param blocksMoveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun blocksMoveRequestConfig(blockId: kotlin.String, blocksMoveRequest: BlocksMoveRequest) : RequestConfig<BlocksMoveRequest> {
+    fun blocksMoveRequestConfig(blockId: kotlin.String, blocksMoveRequest: BlocksMoveRequest, idempotencyKey: kotlin.String?) : RequestConfig<BlocksMoveRequest> {
         val localVariableBody = blocksMoveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -506,6 +531,7 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param blockId 
      * @param blocksPasswordRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -515,8 +541,8 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun blocksPassword(blockId: kotlin.String, blocksPasswordRequest: BlocksPasswordRequest) : kotlin.Any {
-        val localVarResponse = blocksPasswordWithHttpInfo(blockId = blockId, blocksPasswordRequest = blocksPasswordRequest)
+    fun blocksPassword(blockId: kotlin.String, blocksPasswordRequest: BlocksPasswordRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = blocksPasswordWithHttpInfo(blockId = blockId, blocksPasswordRequest = blocksPasswordRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -539,14 +565,15 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param blockId 
      * @param blocksPasswordRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun blocksPasswordWithHttpInfo(blockId: kotlin.String, blocksPasswordRequest: BlocksPasswordRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = blocksPasswordRequestConfig(blockId = blockId, blocksPasswordRequest = blocksPasswordRequest)
+    fun blocksPasswordWithHttpInfo(blockId: kotlin.String, blocksPasswordRequest: BlocksPasswordRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = blocksPasswordRequestConfig(blockId = blockId, blocksPasswordRequest = blocksPasswordRequest, idempotencyKey = idempotencyKey)
 
         return request<BlocksPasswordRequest, kotlin.Any>(
             localVariableConfig
@@ -558,12 +585,14 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      *
      * @param blockId 
      * @param blocksPasswordRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun blocksPasswordRequestConfig(blockId: kotlin.String, blocksPasswordRequest: BlocksPasswordRequest) : RequestConfig<BlocksPasswordRequest> {
+    fun blocksPasswordRequestConfig(blockId: kotlin.String, blocksPasswordRequest: BlocksPasswordRequest, idempotencyKey: kotlin.String?) : RequestConfig<BlocksPasswordRequest> {
         val localVariableBody = blocksPasswordRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -578,11 +607,12 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
     }
 
     /**
-     * PATCH /blocks/{blockId}
-     * Change a block’s settings, hide or show it, or schedule when it is visible.
+     * PUT /blocks/{blockId}/style
+     * Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
      * 
      * @param blockId 
-     * @param blocksUpdateRequest 
+     * @param blocksStyleRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -592,8 +622,159 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun blocksUpdate(blockId: kotlin.String, blocksUpdateRequest: BlocksUpdateRequest) : kotlin.Any {
-        val localVarResponse = blocksUpdateWithHttpInfo(blockId = blockId, blocksUpdateRequest = blocksUpdateRequest)
+    fun blocksStyle(blockId: kotlin.String, blocksStyleRequest: BlocksStyleRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = blocksStyleWithHttpInfo(blockId = blockId, blocksStyleRequest = blocksStyleRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /blocks/{blockId}/style
+     * Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+     * 
+     * @param blockId 
+     * @param blocksStyleRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun blocksStyleWithHttpInfo(blockId: kotlin.String, blocksStyleRequest: BlocksStyleRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = blocksStyleRequestConfig(blockId = blockId, blocksStyleRequest = blocksStyleRequest, idempotencyKey = idempotencyKey)
+
+        return request<BlocksStyleRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation blocksStyle
+     *
+     * @param blockId 
+     * @param blocksStyleRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun blocksStyleRequestConfig(blockId: kotlin.String, blocksStyleRequest: BlocksStyleRequest, idempotencyKey: kotlin.String?) : RequestConfig<BlocksStyleRequest> {
+        val localVariableBody = blocksStyleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/blocks/{blockId}/style".replace("{"+"blockId"+"}", encodeURIComponent(blockId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /block-types
+     * Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+     * 
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun blocksTypes() : kotlin.Any {
+        val localVarResponse = blocksTypesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /block-types
+     * Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+     * 
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun blocksTypesWithHttpInfo() : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = blocksTypesRequestConfig()
+
+        return request<Unit, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation blocksTypes
+     *
+     * @return RequestConfig
+     */
+    fun blocksTypesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/block-types",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PATCH /blocks/{blockId}
+     * Change a block’s settings, hide or show it, or schedule when it is visible.
+     * 
+     * @param blockId 
+     * @param blocksUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun blocksUpdate(blockId: kotlin.String, blocksUpdateRequest: BlocksUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = blocksUpdateWithHttpInfo(blockId = blockId, blocksUpdateRequest = blocksUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -616,14 +797,15 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param blockId 
      * @param blocksUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun blocksUpdateWithHttpInfo(blockId: kotlin.String, blocksUpdateRequest: BlocksUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = blocksUpdateRequestConfig(blockId = blockId, blocksUpdateRequest = blocksUpdateRequest)
+    fun blocksUpdateWithHttpInfo(blockId: kotlin.String, blocksUpdateRequest: BlocksUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = blocksUpdateRequestConfig(blockId = blockId, blocksUpdateRequest = blocksUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<BlocksUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -635,12 +817,14 @@ class BlocksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      *
      * @param blockId 
      * @param blocksUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun blocksUpdateRequestConfig(blockId: kotlin.String, blocksUpdateRequest: BlocksUpdateRequest) : RequestConfig<BlocksUpdateRequest> {
+    fun blocksUpdateRequestConfig(blockId: kotlin.String, blocksUpdateRequest: BlocksUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<BlocksUpdateRequest> {
         val localVariableBody = blocksUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

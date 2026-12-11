@@ -52,6 +52,7 @@ class RegistrationsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * 
      * @param registrationId 
      * @param registrationsAttendanceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -61,8 +62,8 @@ class RegistrationsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun registrationsAttendance(registrationId: kotlin.String, registrationsAttendanceRequest: RegistrationsAttendanceRequest) : kotlin.Any {
-        val localVarResponse = registrationsAttendanceWithHttpInfo(registrationId = registrationId, registrationsAttendanceRequest = registrationsAttendanceRequest)
+    fun registrationsAttendance(registrationId: kotlin.String, registrationsAttendanceRequest: RegistrationsAttendanceRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = registrationsAttendanceWithHttpInfo(registrationId = registrationId, registrationsAttendanceRequest = registrationsAttendanceRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -85,14 +86,15 @@ class RegistrationsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * 
      * @param registrationId 
      * @param registrationsAttendanceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun registrationsAttendanceWithHttpInfo(registrationId: kotlin.String, registrationsAttendanceRequest: RegistrationsAttendanceRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = registrationsAttendanceRequestConfig(registrationId = registrationId, registrationsAttendanceRequest = registrationsAttendanceRequest)
+    fun registrationsAttendanceWithHttpInfo(registrationId: kotlin.String, registrationsAttendanceRequest: RegistrationsAttendanceRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = registrationsAttendanceRequestConfig(registrationId = registrationId, registrationsAttendanceRequest = registrationsAttendanceRequest, idempotencyKey = idempotencyKey)
 
         return request<RegistrationsAttendanceRequest, kotlin.Any>(
             localVariableConfig
@@ -104,12 +106,14 @@ class RegistrationsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      *
      * @param registrationId 
      * @param registrationsAttendanceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun registrationsAttendanceRequestConfig(registrationId: kotlin.String, registrationsAttendanceRequest: RegistrationsAttendanceRequest) : RequestConfig<RegistrationsAttendanceRequest> {
+    fun registrationsAttendanceRequestConfig(registrationId: kotlin.String, registrationsAttendanceRequest: RegistrationsAttendanceRequest, idempotencyKey: kotlin.String?) : RequestConfig<RegistrationsAttendanceRequest> {
         val localVariableBody = registrationsAttendanceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

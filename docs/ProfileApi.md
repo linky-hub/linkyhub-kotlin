@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="profileAvatarDelete"></a>
 # **profileAvatarDelete**
-> kotlin.Any profileAvatarDelete()
+> kotlin.Any profileAvatarDelete(idempotencyKey)
 
 Remove the avatar.
 
@@ -27,8 +27,9 @@ Remove the avatar.
 //import net.linkyhub.kotlin.models.*
 
 val apiInstance = ProfileApi()
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.profileAvatarDelete()
+    val result : kotlin.Any = apiInstance.profileAvatarDelete(idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProfileApi#profileAvatarDelete")
@@ -40,7 +41,9 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -61,7 +64,7 @@ Configure atlas:
 
 <a id="profileAvatarUpload"></a>
 # **profileAvatarUpload**
-> kotlin.Any profileAvatarUpload(file)
+> kotlin.Any profileAvatarUpload(file, idempotencyKey)
 
 Replace the avatar (multipart, part \&quot;file\&quot;).
 
@@ -73,8 +76,9 @@ Replace the avatar (multipart, part \&quot;file\&quot;).
 
 val apiInstance = ProfileApi()
 val file : kotlin.String = file_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.profileAvatarUpload(file)
+    val result : kotlin.Any = apiInstance.profileAvatarUpload(file, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProfileApi#profileAvatarUpload")
@@ -86,9 +90,10 @@ try {
 ```
 
 ### Parameters
+| **file** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **file** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -199,7 +204,7 @@ Configure atlas:
 
 <a id="profileSettingsUpdate"></a>
 # **profileSettingsUpdate**
-> kotlin.Any profileSettingsUpdate(profileSettingsUpdateRequest)
+> kotlin.Any profileSettingsUpdate(profileSettingsUpdateRequest, idempotencyKey)
 
 Change the timezone or language. Name, bio and social links are PATCH /me.
 
@@ -211,8 +216,9 @@ Change the timezone or language. Name, bio and social links are PATCH /me.
 
 val apiInstance = ProfileApi()
 val profileSettingsUpdateRequest : ProfileSettingsUpdateRequest =  // ProfileSettingsUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.profileSettingsUpdate(profileSettingsUpdateRequest)
+    val result : kotlin.Any = apiInstance.profileSettingsUpdate(profileSettingsUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProfileApi#profileSettingsUpdate")
@@ -224,9 +230,10 @@ try {
 ```
 
 ### Parameters
+| **profileSettingsUpdateRequest** | [**ProfileSettingsUpdateRequest**](ProfileSettingsUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **profileSettingsUpdateRequest** | [**ProfileSettingsUpdateRequest**](ProfileSettingsUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -247,7 +254,7 @@ Configure atlas:
 
 <a id="profileUpdate"></a>
 # **profileUpdate**
-> kotlin.Any profileUpdate(profileUpdateRequest)
+> kotlin.Any profileUpdate(profileUpdateRequest, idempotencyKey)
 
 Change the display name, bio or social links. Social links replace the whole set.
 
@@ -259,8 +266,9 @@ Change the display name, bio or social links. Social links replace the whole set
 
 val apiInstance = ProfileApi()
 val profileUpdateRequest : ProfileUpdateRequest =  // ProfileUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.profileUpdate(profileUpdateRequest)
+    val result : kotlin.Any = apiInstance.profileUpdate(profileUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProfileApi#profileUpdate")
@@ -272,9 +280,10 @@ try {
 ```
 
 ### Parameters
+| **profileUpdateRequest** | [**ProfileUpdateRequest**](ProfileUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **profileUpdateRequest** | [**ProfileUpdateRequest**](ProfileUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -343,7 +352,7 @@ Configure atlas:
 
 <a id="profileUsernameUpdate"></a>
 # **profileUsernameUpdate**
-> kotlin.Any profileUsernameUpdate(profileUsernameUpdateRequest)
+> kotlin.Any profileUsernameUpdate(profileUsernameUpdateRequest, idempotencyKey)
 
 Change the username. The page moves to the new address and old links to it stop working.
 
@@ -355,8 +364,9 @@ Change the username. The page moves to the new address and old links to it stop 
 
 val apiInstance = ProfileApi()
 val profileUsernameUpdateRequest : ProfileUsernameUpdateRequest =  // ProfileUsernameUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.profileUsernameUpdate(profileUsernameUpdateRequest)
+    val result : kotlin.Any = apiInstance.profileUsernameUpdate(profileUsernameUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProfileApi#profileUsernameUpdate")
@@ -368,9 +378,10 @@ try {
 ```
 
 ### Parameters
+| **profileUsernameUpdateRequest** | [**ProfileUsernameUpdateRequest**](ProfileUsernameUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **profileUsernameUpdateRequest** | [**ProfileUsernameUpdateRequest**](ProfileUsernameUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

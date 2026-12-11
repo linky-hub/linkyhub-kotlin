@@ -69,7 +69,7 @@ Configure atlas:
 
 <a id="teamsBrandingUpdate"></a>
 # **teamsBrandingUpdate**
-> kotlin.Any teamsBrandingUpdate(teamId, teamsBrandingUpdateRequest)
+> kotlin.Any teamsBrandingUpdate(teamId, teamsBrandingUpdateRequest, idempotencyKey)
 
 Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
 
@@ -82,8 +82,9 @@ Set the logo and colours. Colours replace the whole set; anything but #rgb or #r
 val apiInstance = TeamsApi()
 val teamId : kotlin.String = teamId_example // kotlin.String | 
 val teamsBrandingUpdateRequest : TeamsBrandingUpdateRequest =  // TeamsBrandingUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.teamsBrandingUpdate(teamId, teamsBrandingUpdateRequest)
+    val result : kotlin.Any = apiInstance.teamsBrandingUpdate(teamId, teamsBrandingUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsBrandingUpdate")
@@ -96,9 +97,10 @@ try {
 
 ### Parameters
 | **teamId** | **kotlin.String**|  | |
+| **teamsBrandingUpdateRequest** | [**TeamsBrandingUpdateRequest**](TeamsBrandingUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **teamsBrandingUpdateRequest** | [**TeamsBrandingUpdateRequest**](TeamsBrandingUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -119,7 +121,7 @@ Configure atlas:
 
 <a id="teamsCreate"></a>
 # **teamsCreate**
-> kotlin.Any teamsCreate(teamsCreateRequest)
+> kotlin.Any teamsCreate(teamsCreateRequest, idempotencyKey)
 
 Create a team, owned by the creator (Business).
 
@@ -131,8 +133,9 @@ Create a team, owned by the creator (Business).
 
 val apiInstance = TeamsApi()
 val teamsCreateRequest : TeamsCreateRequest =  // TeamsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.teamsCreate(teamsCreateRequest)
+    val result : kotlin.Any = apiInstance.teamsCreate(teamsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsCreate")
@@ -144,9 +147,10 @@ try {
 ```
 
 ### Parameters
+| **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -167,7 +171,7 @@ Configure atlas:
 
 <a id="teamsDelete"></a>
 # **teamsDelete**
-> kotlin.Any teamsDelete(teamId)
+> kotlin.Any teamsDelete(teamId, idempotencyKey)
 
 Delete a team. Its profiles survive, detached from it.
 
@@ -179,8 +183,9 @@ Delete a team. Its profiles survive, detached from it.
 
 val apiInstance = TeamsApi()
 val teamId : kotlin.String = teamId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.teamsDelete(teamId)
+    val result : kotlin.Any = apiInstance.teamsDelete(teamId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsDelete")
@@ -192,9 +197,10 @@ try {
 ```
 
 ### Parameters
+| **teamId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **teamId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -263,7 +269,7 @@ Configure atlas:
 
 <a id="teamsInvitesCreate"></a>
 # **teamsInvitesCreate**
-> kotlin.Any teamsInvitesCreate(teamId, teamsInvitesCreateRequest)
+> kotlin.Any teamsInvitesCreate(teamId, teamsInvitesCreateRequest, idempotencyKey)
 
 Invite someone to a team.
 
@@ -276,8 +282,9 @@ Invite someone to a team.
 val apiInstance = TeamsApi()
 val teamId : kotlin.String = teamId_example // kotlin.String | 
 val teamsInvitesCreateRequest : TeamsInvitesCreateRequest =  // TeamsInvitesCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.teamsInvitesCreate(teamId, teamsInvitesCreateRequest)
+    val result : kotlin.Any = apiInstance.teamsInvitesCreate(teamId, teamsInvitesCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsInvitesCreate")
@@ -290,9 +297,10 @@ try {
 
 ### Parameters
 | **teamId** | **kotlin.String**|  | |
+| **teamsInvitesCreateRequest** | [**TeamsInvitesCreateRequest**](TeamsInvitesCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **teamsInvitesCreateRequest** | [**TeamsInvitesCreateRequest**](TeamsInvitesCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -313,7 +321,7 @@ Configure atlas:
 
 <a id="teamsInvitesDelete"></a>
 # **teamsInvitesDelete**
-> kotlin.Any teamsInvitesDelete(teamId, inviteId)
+> kotlin.Any teamsInvitesDelete(teamId, inviteId, idempotencyKey)
 
 Withdraw a pending invite.
 
@@ -326,8 +334,9 @@ Withdraw a pending invite.
 val apiInstance = TeamsApi()
 val teamId : kotlin.String = teamId_example // kotlin.String | 
 val inviteId : kotlin.String = inviteId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.teamsInvitesDelete(teamId, inviteId)
+    val result : kotlin.Any = apiInstance.teamsInvitesDelete(teamId, inviteId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsInvitesDelete")
@@ -340,9 +349,10 @@ try {
 
 ### Parameters
 | **teamId** | **kotlin.String**|  | |
+| **inviteId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **inviteId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -408,7 +418,7 @@ Configure atlas:
 
 <a id="teamsMembersDelete"></a>
 # **teamsMembersDelete**
-> kotlin.Any teamsMembersDelete(teamId, memberUserId)
+> kotlin.Any teamsMembersDelete(teamId, memberUserId, idempotencyKey)
 
 Remove a member from a team.
 
@@ -421,8 +431,9 @@ Remove a member from a team.
 val apiInstance = TeamsApi()
 val teamId : kotlin.String = teamId_example // kotlin.String | 
 val memberUserId : kotlin.String = memberUserId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.teamsMembersDelete(teamId, memberUserId)
+    val result : kotlin.Any = apiInstance.teamsMembersDelete(teamId, memberUserId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsMembersDelete")
@@ -435,9 +446,10 @@ try {
 
 ### Parameters
 | **teamId** | **kotlin.String**|  | |
+| **memberUserId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **memberUserId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -458,7 +470,7 @@ Configure atlas:
 
 <a id="teamsMembersUpdate"></a>
 # **teamsMembersUpdate**
-> kotlin.Any teamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest)
+> kotlin.Any teamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey)
 
 Change a member’s role.
 
@@ -472,8 +484,9 @@ val apiInstance = TeamsApi()
 val teamId : kotlin.String = teamId_example // kotlin.String | 
 val memberUserId : kotlin.String = memberUserId_example // kotlin.String | 
 val teamsMembersUpdateRequest : TeamsMembersUpdateRequest =  // TeamsMembersUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.teamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest)
+    val result : kotlin.Any = apiInstance.teamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsMembersUpdate")
@@ -487,9 +500,10 @@ try {
 ### Parameters
 | **teamId** | **kotlin.String**|  | |
 | **memberUserId** | **kotlin.String**|  | |
+| **teamsMembersUpdateRequest** | [**TeamsMembersUpdateRequest**](TeamsMembersUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **teamsMembersUpdateRequest** | [**TeamsMembersUpdateRequest**](TeamsMembersUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -510,7 +524,7 @@ Configure atlas:
 
 <a id="teamsProfilesCreate"></a>
 # **teamsProfilesCreate**
-> kotlin.Any teamsProfilesCreate(teamId, teamsProfilesCreateRequest)
+> kotlin.Any teamsProfilesCreate(teamId, teamsProfilesCreateRequest, idempotencyKey)
 
 Add a profile to a team, under a new username, as a draft page.
 
@@ -523,8 +537,9 @@ Add a profile to a team, under a new username, as a draft page.
 val apiInstance = TeamsApi()
 val teamId : kotlin.String = teamId_example // kotlin.String | 
 val teamsProfilesCreateRequest : TeamsProfilesCreateRequest =  // TeamsProfilesCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.teamsProfilesCreate(teamId, teamsProfilesCreateRequest)
+    val result : kotlin.Any = apiInstance.teamsProfilesCreate(teamId, teamsProfilesCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsProfilesCreate")
@@ -537,9 +552,10 @@ try {
 
 ### Parameters
 | **teamId** | **kotlin.String**|  | |
+| **teamsProfilesCreateRequest** | [**TeamsProfilesCreateRequest**](TeamsProfilesCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **teamsProfilesCreateRequest** | [**TeamsProfilesCreateRequest**](TeamsProfilesCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -608,7 +624,7 @@ Configure atlas:
 
 <a id="teamsUpdate"></a>
 # **teamsUpdate**
-> kotlin.Any teamsUpdate(teamId, teamsCreateRequest)
+> kotlin.Any teamsUpdate(teamId, teamsCreateRequest, idempotencyKey)
 
 Rename a team.
 
@@ -621,8 +637,9 @@ Rename a team.
 val apiInstance = TeamsApi()
 val teamId : kotlin.String = teamId_example // kotlin.String | 
 val teamsCreateRequest : TeamsCreateRequest =  // TeamsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.teamsUpdate(teamId, teamsCreateRequest)
+    val result : kotlin.Any = apiInstance.teamsUpdate(teamId, teamsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsUpdate")
@@ -635,9 +652,10 @@ try {
 
 ### Parameters
 | **teamId** | **kotlin.String**|  | |
+| **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

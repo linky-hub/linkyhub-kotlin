@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="invoicesCreate"></a>
 # **invoicesCreate**
-> kotlin.Any invoicesCreate(invoicesCreateRequest)
+> kotlin.Any invoicesCreate(invoicesCreateRequest, idempotencyKey)
 
 Create a one-line draft invoice.
 
@@ -27,8 +27,9 @@ Create a one-line draft invoice.
 
 val apiInstance = InvoicesApi()
 val invoicesCreateRequest : InvoicesCreateRequest =  // InvoicesCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.invoicesCreate(invoicesCreateRequest)
+    val result : kotlin.Any = apiInstance.invoicesCreate(invoicesCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InvoicesApi#invoicesCreate")
@@ -40,9 +41,10 @@ try {
 ```
 
 ### Parameters
+| **invoicesCreateRequest** | [**InvoicesCreateRequest**](InvoicesCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **invoicesCreateRequest** | [**InvoicesCreateRequest**](InvoicesCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -63,7 +65,7 @@ Configure atlas:
 
 <a id="invoicesDelete"></a>
 # **invoicesDelete**
-> kotlin.Any invoicesDelete(invoiceId)
+> kotlin.Any invoicesDelete(invoiceId, idempotencyKey)
 
 Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
 
@@ -75,8 +77,9 @@ Delete a draft invoice. Anything sent is voided instead, so numbering stays cont
 
 val apiInstance = InvoicesApi()
 val invoiceId : kotlin.String = invoiceId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.invoicesDelete(invoiceId)
+    val result : kotlin.Any = apiInstance.invoicesDelete(invoiceId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InvoicesApi#invoicesDelete")
@@ -88,9 +91,10 @@ try {
 ```
 
 ### Parameters
+| **invoiceId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **invoiceId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -204,7 +208,7 @@ Configure atlas:
 
 <a id="invoicesReplace"></a>
 # **invoicesReplace**
-> kotlin.Any invoicesReplace(invoiceId, invoicesReplaceRequest)
+> kotlin.Any invoicesReplace(invoiceId, invoicesReplaceRequest, idempotencyKey)
 
 Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
 
@@ -217,8 +221,9 @@ Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and v
 val apiInstance = InvoicesApi()
 val invoiceId : kotlin.String = invoiceId_example // kotlin.String | 
 val invoicesReplaceRequest : InvoicesReplaceRequest =  // InvoicesReplaceRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.invoicesReplace(invoiceId, invoicesReplaceRequest)
+    val result : kotlin.Any = apiInstance.invoicesReplace(invoiceId, invoicesReplaceRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InvoicesApi#invoicesReplace")
@@ -231,9 +236,10 @@ try {
 
 ### Parameters
 | **invoiceId** | **kotlin.String**|  | |
+| **invoicesReplaceRequest** | [**InvoicesReplaceRequest**](InvoicesReplaceRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **invoicesReplaceRequest** | [**InvoicesReplaceRequest**](InvoicesReplaceRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -254,7 +260,7 @@ Configure atlas:
 
 <a id="invoicesSend"></a>
 # **invoicesSend**
-> kotlin.Any invoicesSend(invoiceId)
+> kotlin.Any invoicesSend(invoiceId, idempotencyKey)
 
 Mark an invoice sent and email the client its link.
 
@@ -266,8 +272,9 @@ Mark an invoice sent and email the client its link.
 
 val apiInstance = InvoicesApi()
 val invoiceId : kotlin.String = invoiceId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.invoicesSend(invoiceId)
+    val result : kotlin.Any = apiInstance.invoicesSend(invoiceId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InvoicesApi#invoicesSend")
@@ -279,9 +286,10 @@ try {
 ```
 
 ### Parameters
+| **invoiceId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **invoiceId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -302,7 +310,7 @@ Configure atlas:
 
 <a id="invoicesUpdate"></a>
 # **invoicesUpdate**
-> kotlin.Any invoicesUpdate(invoiceId, invoicesUpdateRequest)
+> kotlin.Any invoicesUpdate(invoiceId, invoicesUpdateRequest, idempotencyKey)
 
 Mark an invoice paid or void.
 
@@ -315,8 +323,9 @@ Mark an invoice paid or void.
 val apiInstance = InvoicesApi()
 val invoiceId : kotlin.String = invoiceId_example // kotlin.String | 
 val invoicesUpdateRequest : InvoicesUpdateRequest =  // InvoicesUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.invoicesUpdate(invoiceId, invoicesUpdateRequest)
+    val result : kotlin.Any = apiInstance.invoicesUpdate(invoiceId, invoicesUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InvoicesApi#invoicesUpdate")
@@ -329,9 +338,10 @@ try {
 
 ### Parameters
 | **invoiceId** | **kotlin.String**|  | |
+| **invoicesUpdateRequest** | [**InvoicesUpdateRequest**](InvoicesUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **invoicesUpdateRequest** | [**InvoicesUpdateRequest**](InvoicesUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

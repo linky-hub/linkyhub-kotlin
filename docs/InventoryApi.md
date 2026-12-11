@@ -9,7 +9,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="inventorySet"></a>
 # **inventorySet**
-> kotlin.Any inventorySet(productId, inventorySetRequest)
+> kotlin.Any inventorySet(productId, inventorySetRequest, idempotencyKey)
 
 Set a product’s stock. 0 marks it sold out; null means unlimited.
 
@@ -22,8 +22,9 @@ Set a product’s stock. 0 marks it sold out; null means unlimited.
 val apiInstance = InventoryApi()
 val productId : kotlin.String = productId_example // kotlin.String | 
 val inventorySetRequest : InventorySetRequest =  // InventorySetRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.inventorySet(productId, inventorySetRequest)
+    val result : kotlin.Any = apiInstance.inventorySet(productId, inventorySetRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#inventorySet")
@@ -36,9 +37,10 @@ try {
 
 ### Parameters
 | **productId** | **kotlin.String**|  | |
+| **inventorySetRequest** | [**InventorySetRequest**](InventorySetRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **inventorySetRequest** | [**InventorySetRequest**](InventorySetRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

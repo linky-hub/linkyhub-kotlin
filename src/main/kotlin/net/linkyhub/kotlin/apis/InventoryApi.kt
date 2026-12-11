@@ -52,6 +52,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * 
      * @param productId 
      * @param inventorySetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -61,8 +62,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun inventorySet(productId: kotlin.String, inventorySetRequest: InventorySetRequest) : kotlin.Any {
-        val localVarResponse = inventorySetWithHttpInfo(productId = productId, inventorySetRequest = inventorySetRequest)
+    fun inventorySet(productId: kotlin.String, inventorySetRequest: InventorySetRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = inventorySetWithHttpInfo(productId = productId, inventorySetRequest = inventorySetRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -85,14 +86,15 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * 
      * @param productId 
      * @param inventorySetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun inventorySetWithHttpInfo(productId: kotlin.String, inventorySetRequest: InventorySetRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = inventorySetRequestConfig(productId = productId, inventorySetRequest = inventorySetRequest)
+    fun inventorySetWithHttpInfo(productId: kotlin.String, inventorySetRequest: InventorySetRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = inventorySetRequestConfig(productId = productId, inventorySetRequest = inventorySetRequest, idempotencyKey = idempotencyKey)
 
         return request<InventorySetRequest, kotlin.Any>(
             localVariableConfig
@@ -104,12 +106,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      *
      * @param productId 
      * @param inventorySetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun inventorySetRequestConfig(productId: kotlin.String, inventorySetRequest: InventorySetRequest) : RequestConfig<InventorySetRequest> {
+    fun inventorySetRequestConfig(productId: kotlin.String, inventorySetRequest: InventorySetRequest, idempotencyKey: kotlin.String?) : RequestConfig<InventorySetRequest> {
         val localVariableBody = inventorySetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

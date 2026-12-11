@@ -54,6 +54,7 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Create a one-line draft invoice.
      * 
      * @param invoicesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +64,8 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun invoicesCreate(invoicesCreateRequest: InvoicesCreateRequest) : kotlin.Any {
-        val localVarResponse = invoicesCreateWithHttpInfo(invoicesCreateRequest = invoicesCreateRequest)
+    fun invoicesCreate(invoicesCreateRequest: InvoicesCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = invoicesCreateWithHttpInfo(invoicesCreateRequest = invoicesCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -86,14 +87,15 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Create a one-line draft invoice.
      * 
      * @param invoicesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun invoicesCreateWithHttpInfo(invoicesCreateRequest: InvoicesCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = invoicesCreateRequestConfig(invoicesCreateRequest = invoicesCreateRequest)
+    fun invoicesCreateWithHttpInfo(invoicesCreateRequest: InvoicesCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = invoicesCreateRequestConfig(invoicesCreateRequest = invoicesCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<InvoicesCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -104,12 +106,14 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * To obtain the request config of the operation invoicesCreate
      *
      * @param invoicesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun invoicesCreateRequestConfig(invoicesCreateRequest: InvoicesCreateRequest) : RequestConfig<InvoicesCreateRequest> {
+    fun invoicesCreateRequestConfig(invoicesCreateRequest: InvoicesCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<InvoicesCreateRequest> {
         val localVariableBody = invoicesCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -128,6 +132,7 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
      * 
      * @param invoiceId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -137,8 +142,8 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun invoicesDelete(invoiceId: kotlin.String) : kotlin.Any {
-        val localVarResponse = invoicesDeleteWithHttpInfo(invoiceId = invoiceId)
+    fun invoicesDelete(invoiceId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = invoicesDeleteWithHttpInfo(invoiceId = invoiceId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -160,14 +165,15 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
      * 
      * @param invoiceId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun invoicesDeleteWithHttpInfo(invoiceId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = invoicesDeleteRequestConfig(invoiceId = invoiceId)
+    fun invoicesDeleteWithHttpInfo(invoiceId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = invoicesDeleteRequestConfig(invoiceId = invoiceId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -178,12 +184,14 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * To obtain the request config of the operation invoicesDelete
      *
      * @param invoiceId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun invoicesDeleteRequestConfig(invoiceId: kotlin.String) : RequestConfig<Unit> {
+    fun invoicesDeleteRequestConfig(invoiceId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -345,6 +353,7 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param invoiceId 
      * @param invoicesReplaceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -354,8 +363,8 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun invoicesReplace(invoiceId: kotlin.String, invoicesReplaceRequest: InvoicesReplaceRequest) : kotlin.Any {
-        val localVarResponse = invoicesReplaceWithHttpInfo(invoiceId = invoiceId, invoicesReplaceRequest = invoicesReplaceRequest)
+    fun invoicesReplace(invoiceId: kotlin.String, invoicesReplaceRequest: InvoicesReplaceRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = invoicesReplaceWithHttpInfo(invoiceId = invoiceId, invoicesReplaceRequest = invoicesReplaceRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -378,14 +387,15 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param invoiceId 
      * @param invoicesReplaceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun invoicesReplaceWithHttpInfo(invoiceId: kotlin.String, invoicesReplaceRequest: InvoicesReplaceRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = invoicesReplaceRequestConfig(invoiceId = invoiceId, invoicesReplaceRequest = invoicesReplaceRequest)
+    fun invoicesReplaceWithHttpInfo(invoiceId: kotlin.String, invoicesReplaceRequest: InvoicesReplaceRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = invoicesReplaceRequestConfig(invoiceId = invoiceId, invoicesReplaceRequest = invoicesReplaceRequest, idempotencyKey = idempotencyKey)
 
         return request<InvoicesReplaceRequest, kotlin.Any>(
             localVariableConfig
@@ -397,12 +407,14 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      *
      * @param invoiceId 
      * @param invoicesReplaceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun invoicesReplaceRequestConfig(invoiceId: kotlin.String, invoicesReplaceRequest: InvoicesReplaceRequest) : RequestConfig<InvoicesReplaceRequest> {
+    fun invoicesReplaceRequestConfig(invoiceId: kotlin.String, invoicesReplaceRequest: InvoicesReplaceRequest, idempotencyKey: kotlin.String?) : RequestConfig<InvoicesReplaceRequest> {
         val localVariableBody = invoicesReplaceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -421,6 +433,7 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Mark an invoice sent and email the client its link.
      * 
      * @param invoiceId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -430,8 +443,8 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun invoicesSend(invoiceId: kotlin.String) : kotlin.Any {
-        val localVarResponse = invoicesSendWithHttpInfo(invoiceId = invoiceId)
+    fun invoicesSend(invoiceId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = invoicesSendWithHttpInfo(invoiceId = invoiceId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -453,14 +466,15 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Mark an invoice sent and email the client its link.
      * 
      * @param invoiceId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun invoicesSendWithHttpInfo(invoiceId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = invoicesSendRequestConfig(invoiceId = invoiceId)
+    fun invoicesSendWithHttpInfo(invoiceId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = invoicesSendRequestConfig(invoiceId = invoiceId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -471,12 +485,14 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * To obtain the request config of the operation invoicesSend
      *
      * @param invoiceId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun invoicesSendRequestConfig(invoiceId: kotlin.String) : RequestConfig<Unit> {
+    fun invoicesSendRequestConfig(invoiceId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -495,6 +511,7 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param invoiceId 
      * @param invoicesUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -504,8 +521,8 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun invoicesUpdate(invoiceId: kotlin.String, invoicesUpdateRequest: InvoicesUpdateRequest) : kotlin.Any {
-        val localVarResponse = invoicesUpdateWithHttpInfo(invoiceId = invoiceId, invoicesUpdateRequest = invoicesUpdateRequest)
+    fun invoicesUpdate(invoiceId: kotlin.String, invoicesUpdateRequest: InvoicesUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = invoicesUpdateWithHttpInfo(invoiceId = invoiceId, invoicesUpdateRequest = invoicesUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -528,14 +545,15 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param invoiceId 
      * @param invoicesUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun invoicesUpdateWithHttpInfo(invoiceId: kotlin.String, invoicesUpdateRequest: InvoicesUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = invoicesUpdateRequestConfig(invoiceId = invoiceId, invoicesUpdateRequest = invoicesUpdateRequest)
+    fun invoicesUpdateWithHttpInfo(invoiceId: kotlin.String, invoicesUpdateRequest: InvoicesUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = invoicesUpdateRequestConfig(invoiceId = invoiceId, invoicesUpdateRequest = invoicesUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<InvoicesUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -547,12 +565,14 @@ class InvoicesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      *
      * @param invoiceId 
      * @param invoicesUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun invoicesUpdateRequestConfig(invoiceId: kotlin.String, invoicesUpdateRequest: InvoicesUpdateRequest) : RequestConfig<InvoicesUpdateRequest> {
+    fun invoicesUpdateRequestConfig(invoiceId: kotlin.String, invoicesUpdateRequest: InvoicesUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<InvoicesUpdateRequest> {
         val localVariableBody = invoicesUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

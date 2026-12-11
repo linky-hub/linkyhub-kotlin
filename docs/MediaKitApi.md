@@ -56,7 +56,7 @@ Configure atlas:
 
 <a id="mediaKitRotateLink"></a>
 # **mediaKitRotateLink**
-> kotlin.Any mediaKitRotateLink()
+> kotlin.Any mediaKitRotateLink(idempotencyKey)
 
 Give the media kit a new private link. Links already sent stop working.
 
@@ -67,8 +67,9 @@ Give the media kit a new private link. Links already sent stop working.
 //import net.linkyhub.kotlin.models.*
 
 val apiInstance = MediaKitApi()
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.mediaKitRotateLink()
+    val result : kotlin.Any = apiInstance.mediaKitRotateLink(idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling MediaKitApi#mediaKitRotateLink")
@@ -80,7 +81,9 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -101,7 +104,7 @@ Configure atlas:
 
 <a id="mediaKitUpdate"></a>
 # **mediaKitUpdate**
-> kotlin.Any mediaKitUpdate(mediaKitUpdateRequest)
+> kotlin.Any mediaKitUpdate(mediaKitUpdateRequest, idempotencyKey)
 
 Replace the media kit’s copy and switches. Publishing it needs a paid plan.
 
@@ -113,8 +116,9 @@ Replace the media kit’s copy and switches. Publishing it needs a paid plan.
 
 val apiInstance = MediaKitApi()
 val mediaKitUpdateRequest : MediaKitUpdateRequest =  // MediaKitUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.mediaKitUpdate(mediaKitUpdateRequest)
+    val result : kotlin.Any = apiInstance.mediaKitUpdate(mediaKitUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling MediaKitApi#mediaKitUpdate")
@@ -126,9 +130,10 @@ try {
 ```
 
 ### Parameters
+| **mediaKitUpdateRequest** | [**MediaKitUpdateRequest**](MediaKitUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **mediaKitUpdateRequest** | [**MediaKitUpdateRequest**](MediaKitUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

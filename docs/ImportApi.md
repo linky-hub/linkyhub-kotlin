@@ -10,7 +10,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="importApply"></a>
 # **importApply**
-> kotlin.Any importApply(importApplyRequest)
+> kotlin.Any importApply(importApplyRequest, idempotencyKey)
 
 Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
 
@@ -22,8 +22,9 @@ Add reviewed links to the page as link blocks; replaceExisting first deletes eve
 
 val apiInstance = ImportApi()
 val importApplyRequest : ImportApplyRequest =  // ImportApplyRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.importApply(importApplyRequest)
+    val result : kotlin.Any = apiInstance.importApply(importApplyRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ImportApi#importApply")
@@ -35,9 +36,10 @@ try {
 ```
 
 ### Parameters
+| **importApplyRequest** | [**ImportApplyRequest**](ImportApplyRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **importApplyRequest** | [**ImportApplyRequest**](ImportApplyRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -58,7 +60,7 @@ Configure atlas:
 
 <a id="importPreview"></a>
 # **importPreview**
-> kotlin.Any importPreview(importPreviewRequest)
+> kotlin.Any importPreview(importPreviewRequest, idempotencyKey)
 
 Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
 
@@ -70,8 +72,9 @@ Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
 
 val apiInstance = ImportApi()
 val importPreviewRequest : ImportPreviewRequest =  // ImportPreviewRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.importPreview(importPreviewRequest)
+    val result : kotlin.Any = apiInstance.importPreview(importPreviewRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ImportApi#importPreview")
@@ -83,9 +86,10 @@ try {
 ```
 
 ### Parameters
+| **importPreviewRequest** | [**ImportPreviewRequest**](ImportPreviewRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **importPreviewRequest** | [**ImportPreviewRequest**](ImportPreviewRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

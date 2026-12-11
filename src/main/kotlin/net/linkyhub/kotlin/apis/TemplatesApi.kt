@@ -192,6 +192,7 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * Submit the page’s layout and look to the template gallery. Links and text are stripped first.
      * 
      * @param templatesSubmitRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -201,8 +202,8 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun templatesSubmit(templatesSubmitRequest: TemplatesSubmitRequest) : kotlin.Any {
-        val localVarResponse = templatesSubmitWithHttpInfo(templatesSubmitRequest = templatesSubmitRequest)
+    fun templatesSubmit(templatesSubmitRequest: TemplatesSubmitRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = templatesSubmitWithHttpInfo(templatesSubmitRequest = templatesSubmitRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -224,14 +225,15 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * Submit the page’s layout and look to the template gallery. Links and text are stripped first.
      * 
      * @param templatesSubmitRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun templatesSubmitWithHttpInfo(templatesSubmitRequest: TemplatesSubmitRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = templatesSubmitRequestConfig(templatesSubmitRequest = templatesSubmitRequest)
+    fun templatesSubmitWithHttpInfo(templatesSubmitRequest: TemplatesSubmitRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = templatesSubmitRequestConfig(templatesSubmitRequest = templatesSubmitRequest, idempotencyKey = idempotencyKey)
 
         return request<TemplatesSubmitRequest, kotlin.Any>(
             localVariableConfig
@@ -242,12 +244,14 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * To obtain the request config of the operation templatesSubmit
      *
      * @param templatesSubmitRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun templatesSubmitRequestConfig(templatesSubmitRequest: TemplatesSubmitRequest) : RequestConfig<TemplatesSubmitRequest> {
+    fun templatesSubmitRequestConfig(templatesSubmitRequest: TemplatesSubmitRequest, idempotencyKey: kotlin.String?) : RequestConfig<TemplatesSubmitRequest> {
         val localVariableBody = templatesSubmitRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -266,6 +270,7 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * Withdraw a submission that is still waiting for review.
      * 
      * @param templateId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -275,8 +280,8 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun templatesWithdraw(templateId: kotlin.String) : kotlin.Any {
-        val localVarResponse = templatesWithdrawWithHttpInfo(templateId = templateId)
+    fun templatesWithdraw(templateId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = templatesWithdrawWithHttpInfo(templateId = templateId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -298,14 +303,15 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * Withdraw a submission that is still waiting for review.
      * 
      * @param templateId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun templatesWithdrawWithHttpInfo(templateId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = templatesWithdrawRequestConfig(templateId = templateId)
+    fun templatesWithdrawWithHttpInfo(templateId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = templatesWithdrawRequestConfig(templateId = templateId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -316,12 +322,14 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * To obtain the request config of the operation templatesWithdraw
      *
      * @param templateId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun templatesWithdrawRequestConfig(templateId: kotlin.String) : RequestConfig<Unit> {
+    fun templatesWithdrawRequestConfig(templateId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

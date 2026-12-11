@@ -55,6 +55,7 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * 
      * @param productId 
      * @param lessonsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -64,8 +65,8 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun lessonsCreate(productId: kotlin.String, lessonsCreateRequest: LessonsCreateRequest) : kotlin.Any {
-        val localVarResponse = lessonsCreateWithHttpInfo(productId = productId, lessonsCreateRequest = lessonsCreateRequest)
+    fun lessonsCreate(productId: kotlin.String, lessonsCreateRequest: LessonsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = lessonsCreateWithHttpInfo(productId = productId, lessonsCreateRequest = lessonsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -88,14 +89,15 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * 
      * @param productId 
      * @param lessonsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun lessonsCreateWithHttpInfo(productId: kotlin.String, lessonsCreateRequest: LessonsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = lessonsCreateRequestConfig(productId = productId, lessonsCreateRequest = lessonsCreateRequest)
+    fun lessonsCreateWithHttpInfo(productId: kotlin.String, lessonsCreateRequest: LessonsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = lessonsCreateRequestConfig(productId = productId, lessonsCreateRequest = lessonsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<LessonsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -107,12 +109,14 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      *
      * @param productId 
      * @param lessonsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun lessonsCreateRequestConfig(productId: kotlin.String, lessonsCreateRequest: LessonsCreateRequest) : RequestConfig<LessonsCreateRequest> {
+    fun lessonsCreateRequestConfig(productId: kotlin.String, lessonsCreateRequest: LessonsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<LessonsCreateRequest> {
         val localVariableBody = lessonsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -131,6 +135,7 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Delete a lesson.
      * 
      * @param lessonId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -140,8 +145,8 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun lessonsDelete(lessonId: kotlin.String) : kotlin.Any {
-        val localVarResponse = lessonsDeleteWithHttpInfo(lessonId = lessonId)
+    fun lessonsDelete(lessonId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = lessonsDeleteWithHttpInfo(lessonId = lessonId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -163,14 +168,15 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Delete a lesson.
      * 
      * @param lessonId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun lessonsDeleteWithHttpInfo(lessonId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = lessonsDeleteRequestConfig(lessonId = lessonId)
+    fun lessonsDeleteWithHttpInfo(lessonId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = lessonsDeleteRequestConfig(lessonId = lessonId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -181,12 +187,14 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * To obtain the request config of the operation lessonsDelete
      *
      * @param lessonId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun lessonsDeleteRequestConfig(lessonId: kotlin.String) : RequestConfig<Unit> {
+    fun lessonsDeleteRequestConfig(lessonId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -278,6 +286,7 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * 
      * @param lessonId 
      * @param lessonsMoveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -287,8 +296,8 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun lessonsMove(lessonId: kotlin.String, lessonsMoveRequest: LessonsMoveRequest) : kotlin.Any {
-        val localVarResponse = lessonsMoveWithHttpInfo(lessonId = lessonId, lessonsMoveRequest = lessonsMoveRequest)
+    fun lessonsMove(lessonId: kotlin.String, lessonsMoveRequest: LessonsMoveRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = lessonsMoveWithHttpInfo(lessonId = lessonId, lessonsMoveRequest = lessonsMoveRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -311,14 +320,15 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * 
      * @param lessonId 
      * @param lessonsMoveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun lessonsMoveWithHttpInfo(lessonId: kotlin.String, lessonsMoveRequest: LessonsMoveRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = lessonsMoveRequestConfig(lessonId = lessonId, lessonsMoveRequest = lessonsMoveRequest)
+    fun lessonsMoveWithHttpInfo(lessonId: kotlin.String, lessonsMoveRequest: LessonsMoveRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = lessonsMoveRequestConfig(lessonId = lessonId, lessonsMoveRequest = lessonsMoveRequest, idempotencyKey = idempotencyKey)
 
         return request<LessonsMoveRequest, kotlin.Any>(
             localVariableConfig
@@ -330,12 +340,14 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      *
      * @param lessonId 
      * @param lessonsMoveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun lessonsMoveRequestConfig(lessonId: kotlin.String, lessonsMoveRequest: LessonsMoveRequest) : RequestConfig<LessonsMoveRequest> {
+    fun lessonsMoveRequestConfig(lessonId: kotlin.String, lessonsMoveRequest: LessonsMoveRequest, idempotencyKey: kotlin.String?) : RequestConfig<LessonsMoveRequest> {
         val localVariableBody = lessonsMoveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -355,6 +367,7 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * 
      * @param lessonId 
      * @param lessonsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -364,8 +377,8 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun lessonsUpdate(lessonId: kotlin.String, lessonsUpdateRequest: LessonsUpdateRequest) : kotlin.Any {
-        val localVarResponse = lessonsUpdateWithHttpInfo(lessonId = lessonId, lessonsUpdateRequest = lessonsUpdateRequest)
+    fun lessonsUpdate(lessonId: kotlin.String, lessonsUpdateRequest: LessonsUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = lessonsUpdateWithHttpInfo(lessonId = lessonId, lessonsUpdateRequest = lessonsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -388,14 +401,15 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * 
      * @param lessonId 
      * @param lessonsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun lessonsUpdateWithHttpInfo(lessonId: kotlin.String, lessonsUpdateRequest: LessonsUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = lessonsUpdateRequestConfig(lessonId = lessonId, lessonsUpdateRequest = lessonsUpdateRequest)
+    fun lessonsUpdateWithHttpInfo(lessonId: kotlin.String, lessonsUpdateRequest: LessonsUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = lessonsUpdateRequestConfig(lessonId = lessonId, lessonsUpdateRequest = lessonsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<LessonsUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -407,12 +421,14 @@ class LessonsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      *
      * @param lessonId 
      * @param lessonsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun lessonsUpdateRequestConfig(lessonId: kotlin.String, lessonsUpdateRequest: LessonsUpdateRequest) : RequestConfig<LessonsUpdateRequest> {
+    fun lessonsUpdateRequestConfig(lessonId: kotlin.String, lessonsUpdateRequest: LessonsUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<LessonsUpdateRequest> {
         val localVariableBody = lessonsUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

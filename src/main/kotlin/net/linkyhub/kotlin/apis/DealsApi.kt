@@ -55,6 +55,7 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Start tracking a brand deal.
      * 
      * @param dealsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -64,8 +65,8 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dealsCreate(dealsCreateRequest: DealsCreateRequest) : kotlin.Any {
-        val localVarResponse = dealsCreateWithHttpInfo(dealsCreateRequest = dealsCreateRequest)
+    fun dealsCreate(dealsCreateRequest: DealsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = dealsCreateWithHttpInfo(dealsCreateRequest = dealsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -87,14 +88,15 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Start tracking a brand deal.
      * 
      * @param dealsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun dealsCreateWithHttpInfo(dealsCreateRequest: DealsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = dealsCreateRequestConfig(dealsCreateRequest = dealsCreateRequest)
+    fun dealsCreateWithHttpInfo(dealsCreateRequest: DealsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = dealsCreateRequestConfig(dealsCreateRequest = dealsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<DealsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -105,12 +107,14 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation dealsCreate
      *
      * @param dealsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun dealsCreateRequestConfig(dealsCreateRequest: DealsCreateRequest) : RequestConfig<DealsCreateRequest> {
+    fun dealsCreateRequestConfig(dealsCreateRequest: DealsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<DealsCreateRequest> {
         val localVariableBody = dealsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -129,6 +133,7 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Delete a deal. An invoice raised from it stays.
      * 
      * @param dealId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -138,8 +143,8 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dealsDelete(dealId: kotlin.String) : kotlin.Any {
-        val localVarResponse = dealsDeleteWithHttpInfo(dealId = dealId)
+    fun dealsDelete(dealId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = dealsDeleteWithHttpInfo(dealId = dealId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -161,14 +166,15 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Delete a deal. An invoice raised from it stays.
      * 
      * @param dealId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun dealsDeleteWithHttpInfo(dealId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = dealsDeleteRequestConfig(dealId = dealId)
+    fun dealsDeleteWithHttpInfo(dealId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = dealsDeleteRequestConfig(dealId = dealId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -179,12 +185,14 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation dealsDelete
      *
      * @param dealId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun dealsDeleteRequestConfig(dealId: kotlin.String) : RequestConfig<Unit> {
+    fun dealsDeleteRequestConfig(dealId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -275,6 +283,7 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
      * 
      * @param dealId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -284,8 +293,8 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dealsInvoice(dealId: kotlin.String) : kotlin.Any {
-        val localVarResponse = dealsInvoiceWithHttpInfo(dealId = dealId)
+    fun dealsInvoice(dealId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = dealsInvoiceWithHttpInfo(dealId = dealId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -307,14 +316,15 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
      * 
      * @param dealId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun dealsInvoiceWithHttpInfo(dealId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = dealsInvoiceRequestConfig(dealId = dealId)
+    fun dealsInvoiceWithHttpInfo(dealId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = dealsInvoiceRequestConfig(dealId = dealId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -325,12 +335,14 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation dealsInvoice
      *
      * @param dealId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun dealsInvoiceRequestConfig(dealId: kotlin.String) : RequestConfig<Unit> {
+    fun dealsInvoiceRequestConfig(dealId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -419,6 +431,7 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param dealId 
      * @param dealsNotesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -428,8 +441,8 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dealsNotesCreate(dealId: kotlin.String, dealsNotesCreateRequest: DealsNotesCreateRequest) : kotlin.Any {
-        val localVarResponse = dealsNotesCreateWithHttpInfo(dealId = dealId, dealsNotesCreateRequest = dealsNotesCreateRequest)
+    fun dealsNotesCreate(dealId: kotlin.String, dealsNotesCreateRequest: DealsNotesCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = dealsNotesCreateWithHttpInfo(dealId = dealId, dealsNotesCreateRequest = dealsNotesCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -452,14 +465,15 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param dealId 
      * @param dealsNotesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun dealsNotesCreateWithHttpInfo(dealId: kotlin.String, dealsNotesCreateRequest: DealsNotesCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = dealsNotesCreateRequestConfig(dealId = dealId, dealsNotesCreateRequest = dealsNotesCreateRequest)
+    fun dealsNotesCreateWithHttpInfo(dealId: kotlin.String, dealsNotesCreateRequest: DealsNotesCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = dealsNotesCreateRequestConfig(dealId = dealId, dealsNotesCreateRequest = dealsNotesCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<DealsNotesCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -471,12 +485,14 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param dealId 
      * @param dealsNotesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun dealsNotesCreateRequestConfig(dealId: kotlin.String, dealsNotesCreateRequest: DealsNotesCreateRequest) : RequestConfig<DealsNotesCreateRequest> {
+    fun dealsNotesCreateRequestConfig(dealId: kotlin.String, dealsNotesCreateRequest: DealsNotesCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<DealsNotesCreateRequest> {
         val localVariableBody = dealsNotesCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -496,6 +512,7 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param dealId 
      * @param dealsReplaceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -505,8 +522,8 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dealsReplace(dealId: kotlin.String, dealsReplaceRequest: DealsReplaceRequest) : kotlin.Any {
-        val localVarResponse = dealsReplaceWithHttpInfo(dealId = dealId, dealsReplaceRequest = dealsReplaceRequest)
+    fun dealsReplace(dealId: kotlin.String, dealsReplaceRequest: DealsReplaceRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = dealsReplaceWithHttpInfo(dealId = dealId, dealsReplaceRequest = dealsReplaceRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -529,14 +546,15 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param dealId 
      * @param dealsReplaceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun dealsReplaceWithHttpInfo(dealId: kotlin.String, dealsReplaceRequest: DealsReplaceRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = dealsReplaceRequestConfig(dealId = dealId, dealsReplaceRequest = dealsReplaceRequest)
+    fun dealsReplaceWithHttpInfo(dealId: kotlin.String, dealsReplaceRequest: DealsReplaceRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = dealsReplaceRequestConfig(dealId = dealId, dealsReplaceRequest = dealsReplaceRequest, idempotencyKey = idempotencyKey)
 
         return request<DealsReplaceRequest, kotlin.Any>(
             localVariableConfig
@@ -548,12 +566,14 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param dealId 
      * @param dealsReplaceRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun dealsReplaceRequestConfig(dealId: kotlin.String, dealsReplaceRequest: DealsReplaceRequest) : RequestConfig<DealsReplaceRequest> {
+    fun dealsReplaceRequestConfig(dealId: kotlin.String, dealsReplaceRequest: DealsReplaceRequest, idempotencyKey: kotlin.String?) : RequestConfig<DealsReplaceRequest> {
         val localVariableBody = dealsReplaceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -573,6 +593,7 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param dealId 
      * @param dealsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -582,8 +603,8 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun dealsUpdate(dealId: kotlin.String, dealsUpdateRequest: DealsUpdateRequest) : kotlin.Any {
-        val localVarResponse = dealsUpdateWithHttpInfo(dealId = dealId, dealsUpdateRequest = dealsUpdateRequest)
+    fun dealsUpdate(dealId: kotlin.String, dealsUpdateRequest: DealsUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = dealsUpdateWithHttpInfo(dealId = dealId, dealsUpdateRequest = dealsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -606,14 +627,15 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param dealId 
      * @param dealsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun dealsUpdateWithHttpInfo(dealId: kotlin.String, dealsUpdateRequest: DealsUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = dealsUpdateRequestConfig(dealId = dealId, dealsUpdateRequest = dealsUpdateRequest)
+    fun dealsUpdateWithHttpInfo(dealId: kotlin.String, dealsUpdateRequest: DealsUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = dealsUpdateRequestConfig(dealId = dealId, dealsUpdateRequest = dealsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<DealsUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -625,12 +647,14 @@ class DealsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param dealId 
      * @param dealsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun dealsUpdateRequestConfig(dealId: kotlin.String, dealsUpdateRequest: DealsUpdateRequest) : RequestConfig<DealsUpdateRequest> {
+    fun dealsUpdateRequestConfig(dealId: kotlin.String, dealsUpdateRequest: DealsUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<DealsUpdateRequest> {
         val localVariableBody = dealsUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

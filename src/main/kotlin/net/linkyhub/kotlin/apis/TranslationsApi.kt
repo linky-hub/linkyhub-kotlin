@@ -22,6 +22,7 @@ import okhttp3.HttpUrl
 import net.linkyhub.kotlin.models.PagesList200Response
 import net.linkyhub.kotlin.models.ProfileGetDefaultResponse
 import net.linkyhub.kotlin.models.TranslationsSaveRequest
+import net.linkyhub.kotlin.models.TranslationsSetBlockRequest
 import net.linkyhub.kotlin.models.TranslationsSetDefaultRequest
 
 import com.squareup.moshi.Json
@@ -53,6 +54,7 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * Delete a translation.
      * 
      * @param locale 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -62,8 +64,8 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun translationsDelete(locale: kotlin.String) : kotlin.Any {
-        val localVarResponse = translationsDeleteWithHttpInfo(locale = locale)
+    fun translationsDelete(locale: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = translationsDeleteWithHttpInfo(locale = locale, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -85,14 +87,15 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * Delete a translation.
      * 
      * @param locale 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun translationsDeleteWithHttpInfo(locale: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = translationsDeleteRequestConfig(locale = locale)
+    fun translationsDeleteWithHttpInfo(locale: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = translationsDeleteRequestConfig(locale = locale, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -103,17 +106,95 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * To obtain the request config of the operation translationsDelete
      *
      * @param locale 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun translationsDeleteRequestConfig(locale: kotlin.String) : RequestConfig<Unit> {
+    fun translationsDeleteRequestConfig(locale: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/page/translations/{locale}".replace("{"+"locale"+"}", encodeURIComponent(locale.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /page/translations/{locale}/blocks/{blockId}
+     * One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+     * 
+     * @param locale 
+     * @param blockId 
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun translationsGetBlock(locale: kotlin.String, blockId: kotlin.String) : kotlin.Any {
+        val localVarResponse = translationsGetBlockWithHttpInfo(locale = locale, blockId = blockId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /page/translations/{locale}/blocks/{blockId}
+     * One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+     * 
+     * @param locale 
+     * @param blockId 
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun translationsGetBlockWithHttpInfo(locale: kotlin.String, blockId: kotlin.String) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = translationsGetBlockRequestConfig(locale = locale, blockId = blockId)
+
+        return request<Unit, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation translationsGetBlock
+     *
+     * @param locale 
+     * @param blockId 
+     * @return RequestConfig
+     */
+    fun translationsGetBlockRequestConfig(locale: kotlin.String, blockId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.DELETE,
-            path = "/page/translations/{locale}".replace("{"+"locale"+"}", encodeURIComponent(locale.toString())),
+            method = RequestMethod.GET,
+            path = "/page/translations/{locale}/blocks/{blockId}".replace("{"+"locale"+"}", encodeURIComponent(locale.toString())).replace("{"+"blockId"+"}", encodeURIComponent(blockId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -197,6 +278,7 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * 
      * @param locale 
      * @param translationsSaveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -206,8 +288,8 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun translationsSave(locale: kotlin.String, translationsSaveRequest: TranslationsSaveRequest) : kotlin.Any {
-        val localVarResponse = translationsSaveWithHttpInfo(locale = locale, translationsSaveRequest = translationsSaveRequest)
+    fun translationsSave(locale: kotlin.String, translationsSaveRequest: TranslationsSaveRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = translationsSaveWithHttpInfo(locale = locale, translationsSaveRequest = translationsSaveRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -230,14 +312,15 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * 
      * @param locale 
      * @param translationsSaveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun translationsSaveWithHttpInfo(locale: kotlin.String, translationsSaveRequest: TranslationsSaveRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = translationsSaveRequestConfig(locale = locale, translationsSaveRequest = translationsSaveRequest)
+    fun translationsSaveWithHttpInfo(locale: kotlin.String, translationsSaveRequest: TranslationsSaveRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = translationsSaveRequestConfig(locale = locale, translationsSaveRequest = translationsSaveRequest, idempotencyKey = idempotencyKey)
 
         return request<TranslationsSaveRequest, kotlin.Any>(
             localVariableConfig
@@ -249,12 +332,14 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      *
      * @param locale 
      * @param translationsSaveRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun translationsSaveRequestConfig(locale: kotlin.String, translationsSaveRequest: TranslationsSaveRequest) : RequestConfig<TranslationsSaveRequest> {
+    fun translationsSaveRequestConfig(locale: kotlin.String, translationsSaveRequest: TranslationsSaveRequest, idempotencyKey: kotlin.String?) : RequestConfig<TranslationsSaveRequest> {
         val localVariableBody = translationsSaveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -269,10 +354,13 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     }
 
     /**
-     * PUT /page/locale
-     * Set the language the main page is written in.
+     * PUT /page/translations/{locale}/blocks/{blockId}
+     * Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
      * 
-     * @param translationsSetDefaultRequest 
+     * @param locale 
+     * @param blockId 
+     * @param translationsSetBlockRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -282,8 +370,90 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun translationsSetDefault(translationsSetDefaultRequest: TranslationsSetDefaultRequest) : kotlin.Any {
-        val localVarResponse = translationsSetDefaultWithHttpInfo(translationsSetDefaultRequest = translationsSetDefaultRequest)
+    fun translationsSetBlock(locale: kotlin.String, blockId: kotlin.String, translationsSetBlockRequest: TranslationsSetBlockRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = translationsSetBlockWithHttpInfo(locale = locale, blockId = blockId, translationsSetBlockRequest = translationsSetBlockRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /page/translations/{locale}/blocks/{blockId}
+     * Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+     * 
+     * @param locale 
+     * @param blockId 
+     * @param translationsSetBlockRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun translationsSetBlockWithHttpInfo(locale: kotlin.String, blockId: kotlin.String, translationsSetBlockRequest: TranslationsSetBlockRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = translationsSetBlockRequestConfig(locale = locale, blockId = blockId, translationsSetBlockRequest = translationsSetBlockRequest, idempotencyKey = idempotencyKey)
+
+        return request<TranslationsSetBlockRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation translationsSetBlock
+     *
+     * @param locale 
+     * @param blockId 
+     * @param translationsSetBlockRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun translationsSetBlockRequestConfig(locale: kotlin.String, blockId: kotlin.String, translationsSetBlockRequest: TranslationsSetBlockRequest, idempotencyKey: kotlin.String?) : RequestConfig<TranslationsSetBlockRequest> {
+        val localVariableBody = translationsSetBlockRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/page/translations/{locale}/blocks/{blockId}".replace("{"+"locale"+"}", encodeURIComponent(locale.toString())).replace("{"+"blockId"+"}", encodeURIComponent(blockId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /page/locale
+     * Set the language the main page is written in.
+     * 
+     * @param translationsSetDefaultRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun translationsSetDefault(translationsSetDefaultRequest: TranslationsSetDefaultRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = translationsSetDefaultWithHttpInfo(translationsSetDefaultRequest = translationsSetDefaultRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -305,14 +475,15 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * Set the language the main page is written in.
      * 
      * @param translationsSetDefaultRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun translationsSetDefaultWithHttpInfo(translationsSetDefaultRequest: TranslationsSetDefaultRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = translationsSetDefaultRequestConfig(translationsSetDefaultRequest = translationsSetDefaultRequest)
+    fun translationsSetDefaultWithHttpInfo(translationsSetDefaultRequest: TranslationsSetDefaultRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = translationsSetDefaultRequestConfig(translationsSetDefaultRequest = translationsSetDefaultRequest, idempotencyKey = idempotencyKey)
 
         return request<TranslationsSetDefaultRequest, kotlin.Any>(
             localVariableConfig
@@ -323,12 +494,14 @@ class TranslationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * To obtain the request config of the operation translationsSetDefault
      *
      * @param translationsSetDefaultRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun translationsSetDefaultRequestConfig(translationsSetDefaultRequest: TranslationsSetDefaultRequest) : RequestConfig<TranslationsSetDefaultRequest> {
+    fun translationsSetDefaultRequestConfig(translationsSetDefaultRequest: TranslationsSetDefaultRequest, idempotencyKey: kotlin.String?) : RequestConfig<TranslationsSetDefaultRequest> {
         val localVariableBody = translationsSetDefaultRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

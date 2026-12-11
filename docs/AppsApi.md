@@ -20,7 +20,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="appsCreate"></a>
 # **appsCreate**
-> kotlin.Any appsCreate(appsCreateRequest)
+> kotlin.Any appsCreate(appsCreateRequest, idempotencyKey)
 
 Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
 
@@ -32,8 +32,9 @@ Register an OAuth app owned by this account. It starts in development. The respo
 
 val apiInstance = AppsApi()
 val appsCreateRequest : AppsCreateRequest =  // AppsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.appsCreate(appsCreateRequest)
+    val result : kotlin.Any = apiInstance.appsCreate(appsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppsApi#appsCreate")
@@ -45,9 +46,10 @@ try {
 ```
 
 ### Parameters
+| **appsCreateRequest** | [**AppsCreateRequest**](AppsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **appsCreateRequest** | [**AppsCreateRequest**](AppsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -66,7 +68,7 @@ Configure personalKey:
 
 <a id="appsDelete"></a>
 # **appsDelete**
-> kotlin.Any appsDelete(appId)
+> kotlin.Any appsDelete(appId, idempotencyKey)
 
 Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
 
@@ -78,8 +80,9 @@ Delete the app. Every token it holds stops working and every creator who connect
 
 val apiInstance = AppsApi()
 val appId : kotlin.String = appId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.appsDelete(appId)
+    val result : kotlin.Any = apiInstance.appsDelete(appId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppsApi#appsDelete")
@@ -91,9 +94,10 @@ try {
 ```
 
 ### Parameters
+| **appId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **appId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -201,7 +205,7 @@ Configure personalKey:
 
 <a id="appsRotateSecret"></a>
 # **appsRotateSecret**
-> kotlin.Any appsRotateSecret(appId)
+> kotlin.Any appsRotateSecret(appId, idempotencyKey)
 
 A new client secret, returned once. The old one keeps working for 24 hours.
 
@@ -213,8 +217,9 @@ A new client secret, returned once. The old one keeps working for 24 hours.
 
 val apiInstance = AppsApi()
 val appId : kotlin.String = appId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.appsRotateSecret(appId)
+    val result : kotlin.Any = apiInstance.appsRotateSecret(appId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppsApi#appsRotateSecret")
@@ -226,9 +231,10 @@ try {
 ```
 
 ### Parameters
+| **appId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **appId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -247,7 +253,7 @@ Configure personalKey:
 
 <a id="appsSubmit"></a>
 # **appsSubmit**
-> kotlin.Any appsSubmit(appId)
+> kotlin.Any appsSubmit(appId, idempotencyKey)
 
 Ask Linky Hub to review the app. Once approved, any creator can connect it.
 
@@ -259,8 +265,9 @@ Ask Linky Hub to review the app. Once approved, any creator can connect it.
 
 val apiInstance = AppsApi()
 val appId : kotlin.String = appId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.appsSubmit(appId)
+    val result : kotlin.Any = apiInstance.appsSubmit(appId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppsApi#appsSubmit")
@@ -272,9 +279,10 @@ try {
 ```
 
 ### Parameters
+| **appId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **appId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -293,7 +301,7 @@ Configure personalKey:
 
 <a id="appsUpdate"></a>
 # **appsUpdate**
-> kotlin.Any appsUpdate(appId, appsUpdateRequest)
+> kotlin.Any appsUpdate(appId, appsUpdateRequest, idempotencyKey)
 
 Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
 
@@ -306,8 +314,9 @@ Change an app’s listing and registration. Only the fields sent change; redirec
 val apiInstance = AppsApi()
 val appId : kotlin.String = appId_example // kotlin.String | 
 val appsUpdateRequest : AppsUpdateRequest =  // AppsUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.appsUpdate(appId, appsUpdateRequest)
+    val result : kotlin.Any = apiInstance.appsUpdate(appId, appsUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppsApi#appsUpdate")
@@ -320,9 +329,10 @@ try {
 
 ### Parameters
 | **appId** | **kotlin.String**|  | |
+| **appsUpdateRequest** | [**AppsUpdateRequest**](AppsUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **appsUpdateRequest** | [**AppsUpdateRequest**](AppsUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -341,7 +351,7 @@ Configure personalKey:
 
 <a id="appsWebhookDelete"></a>
 # **appsWebhookDelete**
-> kotlin.Any appsWebhookDelete(appId)
+> kotlin.Any appsWebhookDelete(appId, idempotencyKey)
 
 Remove the app’s webhook. Deliveries stop.
 
@@ -353,8 +363,9 @@ Remove the app’s webhook. Deliveries stop.
 
 val apiInstance = AppsApi()
 val appId : kotlin.String = appId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.appsWebhookDelete(appId)
+    val result : kotlin.Any = apiInstance.appsWebhookDelete(appId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppsApi#appsWebhookDelete")
@@ -366,9 +377,10 @@ try {
 ```
 
 ### Parameters
+| **appId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **appId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -433,7 +445,7 @@ Configure personalKey:
 
 <a id="appsWebhookRotateSecret"></a>
 # **appsWebhookRotateSecret**
-> kotlin.Any appsWebhookRotateSecret(appId)
+> kotlin.Any appsWebhookRotateSecret(appId, idempotencyKey)
 
 A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
 
@@ -445,8 +457,9 @@ A new signing secret, returned once. Deliveries are signed with both secrets unt
 
 val apiInstance = AppsApi()
 val appId : kotlin.String = appId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.appsWebhookRotateSecret(appId)
+    val result : kotlin.Any = apiInstance.appsWebhookRotateSecret(appId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppsApi#appsWebhookRotateSecret")
@@ -458,9 +471,10 @@ try {
 ```
 
 ### Parameters
+| **appId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **appId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -479,7 +493,7 @@ Configure personalKey:
 
 <a id="appsWebhookSet"></a>
 # **appsWebhookSet**
-> kotlin.Any appsWebhookSet(appId, appsWebhookSetRequest)
+> kotlin.Any appsWebhookSet(appId, appsWebhookSetRequest, idempotencyKey)
 
 Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
 
@@ -492,8 +506,9 @@ Set the app’s one webhook URL and events (https on a public host). The signing
 val apiInstance = AppsApi()
 val appId : kotlin.String = appId_example // kotlin.String | 
 val appsWebhookSetRequest : AppsWebhookSetRequest =  // AppsWebhookSetRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.appsWebhookSet(appId, appsWebhookSetRequest)
+    val result : kotlin.Any = apiInstance.appsWebhookSet(appId, appsWebhookSetRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppsApi#appsWebhookSet")
@@ -506,9 +521,10 @@ try {
 
 ### Parameters
 | **appId** | **kotlin.String**|  | |
+| **appsWebhookSetRequest** | [**AppsWebhookSetRequest**](AppsWebhookSetRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **appsWebhookSetRequest** | [**AppsWebhookSetRequest**](AppsWebhookSetRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -527,7 +543,7 @@ Configure personalKey:
 
 <a id="appsWebhookTest"></a>
 # **appsWebhookTest**
-> kotlin.Any appsWebhookTest(appId)
+> kotlin.Any appsWebhookTest(appId, idempotencyKey)
 
 Send one signed &#x60;ping&#x60; event to the webhook URL, about your own account. The answer describes the delivery attempt.
 
@@ -539,8 +555,9 @@ Send one signed &#x60;ping&#x60; event to the webhook URL, about your own accoun
 
 val apiInstance = AppsApi()
 val appId : kotlin.String = appId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.appsWebhookTest(appId)
+    val result : kotlin.Any = apiInstance.appsWebhookTest(appId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppsApi#appsWebhookTest")
@@ -552,9 +569,10 @@ try {
 ```
 
 ### Parameters
+| **appId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **appId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

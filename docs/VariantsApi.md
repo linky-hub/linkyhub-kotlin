@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="variantsCreate"></a>
 # **variantsCreate**
-> kotlin.Any variantsCreate(productId, productsCreateRequestVariantsInner)
+> kotlin.Any variantsCreate(productId, productsCreateRequestVariantsInner, idempotencyKey)
 
 Add a size, colour or other option. Buyers must then pick one at checkout.
 
@@ -25,8 +25,9 @@ Add a size, colour or other option. Buyers must then pick one at checkout.
 val apiInstance = VariantsApi()
 val productId : kotlin.String = productId_example // kotlin.String | 
 val productsCreateRequestVariantsInner : ProductsCreateRequestVariantsInner =  // ProductsCreateRequestVariantsInner | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.variantsCreate(productId, productsCreateRequestVariantsInner)
+    val result : kotlin.Any = apiInstance.variantsCreate(productId, productsCreateRequestVariantsInner, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VariantsApi#variantsCreate")
@@ -39,9 +40,10 @@ try {
 
 ### Parameters
 | **productId** | **kotlin.String**|  | |
+| **productsCreateRequestVariantsInner** | [**ProductsCreateRequestVariantsInner**](ProductsCreateRequestVariantsInner.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **productsCreateRequestVariantsInner** | [**ProductsCreateRequestVariantsInner**](ProductsCreateRequestVariantsInner.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -62,7 +64,7 @@ Configure atlas:
 
 <a id="variantsDelete"></a>
 # **variantsDelete**
-> kotlin.Any variantsDelete(variantId)
+> kotlin.Any variantsDelete(variantId, idempotencyKey)
 
 Delete a variant. Past orders keep their amounts.
 
@@ -74,8 +76,9 @@ Delete a variant. Past orders keep their amounts.
 
 val apiInstance = VariantsApi()
 val variantId : kotlin.String = variantId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.variantsDelete(variantId)
+    val result : kotlin.Any = apiInstance.variantsDelete(variantId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VariantsApi#variantsDelete")
@@ -87,9 +90,10 @@ try {
 ```
 
 ### Parameters
+| **variantId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **variantId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -110,7 +114,7 @@ Configure atlas:
 
 <a id="variantsInventory"></a>
 # **variantsInventory**
-> kotlin.Any variantsInventory(variantId, inventorySetRequest)
+> kotlin.Any variantsInventory(variantId, inventorySetRequest, idempotencyKey)
 
 Set one variant’s stock; null means untracked.
 
@@ -123,8 +127,9 @@ Set one variant’s stock; null means untracked.
 val apiInstance = VariantsApi()
 val variantId : kotlin.String = variantId_example // kotlin.String | 
 val inventorySetRequest : InventorySetRequest =  // InventorySetRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.variantsInventory(variantId, inventorySetRequest)
+    val result : kotlin.Any = apiInstance.variantsInventory(variantId, inventorySetRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VariantsApi#variantsInventory")
@@ -137,9 +142,10 @@ try {
 
 ### Parameters
 | **variantId** | **kotlin.String**|  | |
+| **inventorySetRequest** | [**InventorySetRequest**](InventorySetRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **inventorySetRequest** | [**InventorySetRequest**](InventorySetRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -160,7 +166,7 @@ Configure atlas:
 
 <a id="variantsUpdate"></a>
 # **variantsUpdate**
-> kotlin.Any variantsUpdate(variantId, variantsUpdateRequest)
+> kotlin.Any variantsUpdate(variantId, variantsUpdateRequest, idempotencyKey)
 
 Change a variant’s name, SKU, price, stock, order or availability.
 
@@ -173,8 +179,9 @@ Change a variant’s name, SKU, price, stock, order or availability.
 val apiInstance = VariantsApi()
 val variantId : kotlin.String = variantId_example // kotlin.String | 
 val variantsUpdateRequest : VariantsUpdateRequest =  // VariantsUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.variantsUpdate(variantId, variantsUpdateRequest)
+    val result : kotlin.Any = apiInstance.variantsUpdate(variantId, variantsUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VariantsApi#variantsUpdate")
@@ -187,9 +194,10 @@ try {
 
 ### Parameters
 | **variantId** | **kotlin.String**|  | |
+| **variantsUpdateRequest** | [**VariantsUpdateRequest**](VariantsUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **variantsUpdateRequest** | [**VariantsUpdateRequest**](VariantsUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
