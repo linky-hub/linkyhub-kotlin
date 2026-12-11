@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="discountsCreate"></a>
 # **discountsCreate**
-> kotlin.Any discountsCreate(discountsCreateRequest)
+> kotlin.Any discountsCreate(discountsCreateRequest, idempotencyKey)
 
 Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
 
@@ -24,8 +24,9 @@ Create a code buyers enter at checkout. Live immediately; it costs the creator r
 
 val apiInstance = DiscountsApi()
 val discountsCreateRequest : DiscountsCreateRequest =  // DiscountsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.discountsCreate(discountsCreateRequest)
+    val result : kotlin.Any = apiInstance.discountsCreate(discountsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DiscountsApi#discountsCreate")
@@ -37,9 +38,10 @@ try {
 ```
 
 ### Parameters
+| **discountsCreateRequest** | [**DiscountsCreateRequest**](DiscountsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **discountsCreateRequest** | [**DiscountsCreateRequest**](DiscountsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -60,7 +62,7 @@ Configure atlas:
 
 <a id="discountsDelete"></a>
 # **discountsDelete**
-> kotlin.Any discountsDelete(discountId)
+> kotlin.Any discountsDelete(discountId, idempotencyKey)
 
 Delete a code. Orders that used it keep their price.
 
@@ -72,8 +74,9 @@ Delete a code. Orders that used it keep their price.
 
 val apiInstance = DiscountsApi()
 val discountId : kotlin.String = discountId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.discountsDelete(discountId)
+    val result : kotlin.Any = apiInstance.discountsDelete(discountId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DiscountsApi#discountsDelete")
@@ -85,9 +88,10 @@ try {
 ```
 
 ### Parameters
+| **discountId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **discountId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -153,7 +157,7 @@ Configure atlas:
 
 <a id="discountsUpdate"></a>
 # **discountsUpdate**
-> kotlin.Any discountsUpdate(discountId, discountsUpdateRequest)
+> kotlin.Any discountsUpdate(discountId, discountsUpdateRequest, idempotencyKey)
 
 Switch a code on or off.
 
@@ -166,8 +170,9 @@ Switch a code on or off.
 val apiInstance = DiscountsApi()
 val discountId : kotlin.String = discountId_example // kotlin.String | 
 val discountsUpdateRequest : DiscountsUpdateRequest =  // DiscountsUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.discountsUpdate(discountId, discountsUpdateRequest)
+    val result : kotlin.Any = apiInstance.discountsUpdate(discountId, discountsUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DiscountsApi#discountsUpdate")
@@ -180,9 +185,10 @@ try {
 
 ### Parameters
 | **discountId** | **kotlin.String**|  | |
+| **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

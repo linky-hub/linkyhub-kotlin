@@ -15,16 +15,20 @@
 | **buttonStyle** | [**inline**](#ButtonStyle) |  |  |
 | **buttonRadius** | **kotlin.Int** |  |  |
 | **backgroundType** | [**inline**](#BackgroundType) |  |  |
+| **typography** | [**PagesThemeRequestThemeTypography**](PagesThemeRequestThemeTypography.md) |  |  [optional] |
 | **backgroundImageUrl** | [**java.net.URI**](java.net.URI.md) |  |  [optional] |
 | **backgroundVideoUrl** | [**java.net.URI**](java.net.URI.md) |  |  [optional] |
 | **backgroundConfig** | [**kotlin.Any**](.md) |  |  [optional] |
+| **motion** | [**PagesThemeRequestThemeMotion**](PagesThemeRequestThemeMotion.md) |  |  [optional] |
+| **responsive** | [**PagesThemeRequestThemeResponsive**](PagesThemeRequestThemeResponsive.md) |  |  [optional] |
+| **components** | [**PagesThemeRequestThemeComponents**](PagesThemeRequestThemeComponents.md) |  |  [optional] |
 
 
 <a id="FontSource"></a>
 ## Enum: fontSource
 | Name | Value |
 | ---- | ----- |
-| fontSource | system, google |
+| fontSource | system, google, custom |
 
 
 <a id="Layout"></a>

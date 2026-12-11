@@ -102,7 +102,7 @@ Configure atlas:
 
 <a id="templatesSubmit"></a>
 # **templatesSubmit**
-> kotlin.Any templatesSubmit(templatesSubmitRequest)
+> kotlin.Any templatesSubmit(templatesSubmitRequest, idempotencyKey)
 
 Submit the page’s layout and look to the template gallery. Links and text are stripped first.
 
@@ -114,8 +114,9 @@ Submit the page’s layout and look to the template gallery. Links and text are 
 
 val apiInstance = TemplatesApi()
 val templatesSubmitRequest : TemplatesSubmitRequest =  // TemplatesSubmitRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.templatesSubmit(templatesSubmitRequest)
+    val result : kotlin.Any = apiInstance.templatesSubmit(templatesSubmitRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TemplatesApi#templatesSubmit")
@@ -127,9 +128,10 @@ try {
 ```
 
 ### Parameters
+| **templatesSubmitRequest** | [**TemplatesSubmitRequest**](TemplatesSubmitRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **templatesSubmitRequest** | [**TemplatesSubmitRequest**](TemplatesSubmitRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -150,7 +152,7 @@ Configure atlas:
 
 <a id="templatesWithdraw"></a>
 # **templatesWithdraw**
-> kotlin.Any templatesWithdraw(templateId)
+> kotlin.Any templatesWithdraw(templateId, idempotencyKey)
 
 Withdraw a submission that is still waiting for review.
 
@@ -162,8 +164,9 @@ Withdraw a submission that is still waiting for review.
 
 val apiInstance = TemplatesApi()
 val templateId : kotlin.String = templateId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.templatesWithdraw(templateId)
+    val result : kotlin.Any = apiInstance.templatesWithdraw(templateId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TemplatesApi#templatesWithdraw")
@@ -175,9 +178,10 @@ try {
 ```
 
 ### Parameters
+| **templateId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **templateId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

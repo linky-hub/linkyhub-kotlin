@@ -188,6 +188,77 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
     }
 
     /**
+     * POST /link.clicked
+     * Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
+     * 
+     * @param webhookOrderPaidRequest  (optional)
+     * @return void
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun webhookLinkClicked(webhookOrderPaidRequest: WebhookOrderPaidRequest? = null) : Unit {
+        val localVarResponse = webhookLinkClickedWithHttpInfo(webhookOrderPaidRequest = webhookOrderPaidRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> Unit
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /link.clicked
+     * Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
+     * 
+     * @param webhookOrderPaidRequest  (optional)
+     * @return ApiResponse<Unit?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Throws(IllegalStateException::class, IOException::class)
+    fun webhookLinkClickedWithHttpInfo(webhookOrderPaidRequest: WebhookOrderPaidRequest?) : ApiResponse<Unit?> {
+        val localVariableConfig = webhookLinkClickedRequestConfig(webhookOrderPaidRequest = webhookOrderPaidRequest)
+
+        return request<WebhookOrderPaidRequest, Unit>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation webhookLinkClicked
+     *
+     * @param webhookOrderPaidRequest  (optional)
+     * @return RequestConfig
+     */
+    fun webhookLinkClickedRequestConfig(webhookOrderPaidRequest: WebhookOrderPaidRequest?) : RequestConfig<WebhookOrderPaidRequest> {
+        val localVariableBody = webhookOrderPaidRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/link.clicked",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = false,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * POST /order.fulfilled
      * Delivered by Atlas as &#x60;order.fulfilled&#x60; to apps granted orders:read.
      * 

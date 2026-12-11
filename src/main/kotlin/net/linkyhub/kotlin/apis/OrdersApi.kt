@@ -55,6 +55,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param orderId 
      * @param ordersFulfilRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -64,8 +65,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun ordersFulfil(orderId: kotlin.String, ordersFulfilRequest: OrdersFulfilRequest) : kotlin.Any {
-        val localVarResponse = ordersFulfilWithHttpInfo(orderId = orderId, ordersFulfilRequest = ordersFulfilRequest)
+    fun ordersFulfil(orderId: kotlin.String, ordersFulfilRequest: OrdersFulfilRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = ordersFulfilWithHttpInfo(orderId = orderId, ordersFulfilRequest = ordersFulfilRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -88,14 +89,15 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param orderId 
      * @param ordersFulfilRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun ordersFulfilWithHttpInfo(orderId: kotlin.String, ordersFulfilRequest: OrdersFulfilRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = ordersFulfilRequestConfig(orderId = orderId, ordersFulfilRequest = ordersFulfilRequest)
+    fun ordersFulfilWithHttpInfo(orderId: kotlin.String, ordersFulfilRequest: OrdersFulfilRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = ordersFulfilRequestConfig(orderId = orderId, ordersFulfilRequest = ordersFulfilRequest, idempotencyKey = idempotencyKey)
 
         return request<OrdersFulfilRequest, kotlin.Any>(
             localVariableConfig
@@ -107,12 +109,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      *
      * @param orderId 
      * @param ordersFulfilRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun ordersFulfilRequestConfig(orderId: kotlin.String, ordersFulfilRequest: OrdersFulfilRequest) : RequestConfig<OrdersFulfilRequest> {
+    fun ordersFulfilRequestConfig(orderId: kotlin.String, ordersFulfilRequest: OrdersFulfilRequest, idempotencyKey: kotlin.String?) : RequestConfig<OrdersFulfilRequest> {
         val localVariableBody = ordersFulfilRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -205,6 +209,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param orderId 
      * @param ordersGrantDownloadsRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -214,8 +219,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun ordersGrantDownloads(orderId: kotlin.String, ordersGrantDownloadsRequest: OrdersGrantDownloadsRequest) : kotlin.Any {
-        val localVarResponse = ordersGrantDownloadsWithHttpInfo(orderId = orderId, ordersGrantDownloadsRequest = ordersGrantDownloadsRequest)
+    fun ordersGrantDownloads(orderId: kotlin.String, ordersGrantDownloadsRequest: OrdersGrantDownloadsRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = ordersGrantDownloadsWithHttpInfo(orderId = orderId, ordersGrantDownloadsRequest = ordersGrantDownloadsRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -238,14 +243,15 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param orderId 
      * @param ordersGrantDownloadsRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun ordersGrantDownloadsWithHttpInfo(orderId: kotlin.String, ordersGrantDownloadsRequest: OrdersGrantDownloadsRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = ordersGrantDownloadsRequestConfig(orderId = orderId, ordersGrantDownloadsRequest = ordersGrantDownloadsRequest)
+    fun ordersGrantDownloadsWithHttpInfo(orderId: kotlin.String, ordersGrantDownloadsRequest: OrdersGrantDownloadsRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = ordersGrantDownloadsRequestConfig(orderId = orderId, ordersGrantDownloadsRequest = ordersGrantDownloadsRequest, idempotencyKey = idempotencyKey)
 
         return request<OrdersGrantDownloadsRequest, kotlin.Any>(
             localVariableConfig
@@ -257,12 +263,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      *
      * @param orderId 
      * @param ordersGrantDownloadsRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun ordersGrantDownloadsRequestConfig(orderId: kotlin.String, ordersGrantDownloadsRequest: OrdersGrantDownloadsRequest) : RequestConfig<OrdersGrantDownloadsRequest> {
+    fun ordersGrantDownloadsRequestConfig(orderId: kotlin.String, ordersGrantDownloadsRequest: OrdersGrantDownloadsRequest, idempotencyKey: kotlin.String?) : RequestConfig<OrdersGrantDownloadsRequest> {
         val localVariableBody = ordersGrantDownloadsRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -565,6 +573,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Email the buyer their receipt again.
      * 
      * @param orderId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -574,8 +583,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun ordersResendReceipt(orderId: kotlin.String) : kotlin.Any {
-        val localVarResponse = ordersResendReceiptWithHttpInfo(orderId = orderId)
+    fun ordersResendReceipt(orderId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = ordersResendReceiptWithHttpInfo(orderId = orderId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -597,14 +606,15 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Email the buyer their receipt again.
      * 
      * @param orderId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun ordersResendReceiptWithHttpInfo(orderId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = ordersResendReceiptRequestConfig(orderId = orderId)
+    fun ordersResendReceiptWithHttpInfo(orderId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = ordersResendReceiptRequestConfig(orderId = orderId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -615,12 +625,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation ordersResendReceipt
      *
      * @param orderId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun ordersResendReceiptRequestConfig(orderId: kotlin.String) : RequestConfig<Unit> {
+    fun ordersResendReceiptRequestConfig(orderId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

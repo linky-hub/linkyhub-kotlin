@@ -51,6 +51,7 @@ class AiApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      * Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
      * 
      * @param aiBioRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -60,8 +61,8 @@ class AiApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun aiBio(aiBioRequest: AiBioRequest) : kotlin.Any {
-        val localVarResponse = aiBioWithHttpInfo(aiBioRequest = aiBioRequest)
+    fun aiBio(aiBioRequest: AiBioRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = aiBioWithHttpInfo(aiBioRequest = aiBioRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -83,14 +84,15 @@ class AiApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      * Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
      * 
      * @param aiBioRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun aiBioWithHttpInfo(aiBioRequest: AiBioRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = aiBioRequestConfig(aiBioRequest = aiBioRequest)
+    fun aiBioWithHttpInfo(aiBioRequest: AiBioRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = aiBioRequestConfig(aiBioRequest = aiBioRequest, idempotencyKey = idempotencyKey)
 
         return request<AiBioRequest, kotlin.Any>(
             localVariableConfig
@@ -101,12 +103,14 @@ class AiApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      * To obtain the request config of the operation aiBio
      *
      * @param aiBioRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun aiBioRequestConfig(aiBioRequest: AiBioRequest) : RequestConfig<AiBioRequest> {
+    fun aiBioRequestConfig(aiBioRequest: AiBioRequest, idempotencyKey: kotlin.String?) : RequestConfig<AiBioRequest> {
         val localVariableBody = aiBioRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -124,6 +128,7 @@ class AiApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      * POST /ai/optimize
      * Review the creator’s page and suggest improvements. Nothing is changed.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -133,8 +138,8 @@ class AiApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun aiOptimize() : kotlin.Any {
-        val localVarResponse = aiOptimizeWithHttpInfo()
+    fun aiOptimize(idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = aiOptimizeWithHttpInfo(idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -155,14 +160,15 @@ class AiApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      * POST /ai/optimize
      * Review the creator’s page and suggest improvements. Nothing is changed.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun aiOptimizeWithHttpInfo() : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = aiOptimizeRequestConfig()
+    fun aiOptimizeWithHttpInfo(idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = aiOptimizeRequestConfig(idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -172,12 +178,14 @@ class AiApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
     /**
      * To obtain the request config of the operation aiOptimize
      *
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun aiOptimizeRequestConfig() : RequestConfig<Unit> {
+    fun aiOptimizeRequestConfig(idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

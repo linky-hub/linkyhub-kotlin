@@ -12,7 +12,7 @@
 ## Enum: events
 | Name | Value |
 | ---- | ----- |
-| events | order.paid, order.refunded, order.fulfilled, product.updated, inventory.low, subscriber.created, event.registration, grant.revoked, user.updated, user.deleted |
+| events | order.paid, order.refunded, order.fulfilled, product.updated, inventory.low, subscriber.created, event.registration, link.clicked, grant.revoked, user.updated, user.deleted |
 
 
 

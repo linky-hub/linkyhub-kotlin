@@ -120,6 +120,7 @@ class MediaKitApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * POST /media-kit/rotate-link
      * Give the media kit a new private link. Links already sent stop working.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -129,8 +130,8 @@ class MediaKitApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun mediaKitRotateLink() : kotlin.Any {
-        val localVarResponse = mediaKitRotateLinkWithHttpInfo()
+    fun mediaKitRotateLink(idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = mediaKitRotateLinkWithHttpInfo(idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -151,14 +152,15 @@ class MediaKitApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * POST /media-kit/rotate-link
      * Give the media kit a new private link. Links already sent stop working.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun mediaKitRotateLinkWithHttpInfo() : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = mediaKitRotateLinkRequestConfig()
+    fun mediaKitRotateLinkWithHttpInfo(idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = mediaKitRotateLinkRequestConfig(idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -168,12 +170,14 @@ class MediaKitApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
     /**
      * To obtain the request config of the operation mediaKitRotateLink
      *
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun mediaKitRotateLinkRequestConfig() : RequestConfig<Unit> {
+    fun mediaKitRotateLinkRequestConfig(idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -191,6 +195,7 @@ class MediaKitApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Replace the media kit’s copy and switches. Publishing it needs a paid plan.
      * 
      * @param mediaKitUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -200,8 +205,8 @@ class MediaKitApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun mediaKitUpdate(mediaKitUpdateRequest: MediaKitUpdateRequest) : kotlin.Any {
-        val localVarResponse = mediaKitUpdateWithHttpInfo(mediaKitUpdateRequest = mediaKitUpdateRequest)
+    fun mediaKitUpdate(mediaKitUpdateRequest: MediaKitUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = mediaKitUpdateWithHttpInfo(mediaKitUpdateRequest = mediaKitUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -223,14 +228,15 @@ class MediaKitApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Replace the media kit’s copy and switches. Publishing it needs a paid plan.
      * 
      * @param mediaKitUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun mediaKitUpdateWithHttpInfo(mediaKitUpdateRequest: MediaKitUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = mediaKitUpdateRequestConfig(mediaKitUpdateRequest = mediaKitUpdateRequest)
+    fun mediaKitUpdateWithHttpInfo(mediaKitUpdateRequest: MediaKitUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = mediaKitUpdateRequestConfig(mediaKitUpdateRequest = mediaKitUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<MediaKitUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -241,12 +247,14 @@ class MediaKitApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * To obtain the request config of the operation mediaKitUpdate
      *
      * @param mediaKitUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun mediaKitUpdateRequestConfig(mediaKitUpdateRequest: MediaKitUpdateRequest) : RequestConfig<MediaKitUpdateRequest> {
+    fun mediaKitUpdateRequestConfig(mediaKitUpdateRequest: MediaKitUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<MediaKitUpdateRequest> {
         val localVariableBody = mediaKitUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

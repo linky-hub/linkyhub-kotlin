@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="dealsCreate"></a>
 # **dealsCreate**
-> kotlin.Any dealsCreate(dealsCreateRequest)
+> kotlin.Any dealsCreate(dealsCreateRequest, idempotencyKey)
 
 Start tracking a brand deal.
 
@@ -28,8 +28,9 @@ Start tracking a brand deal.
 
 val apiInstance = DealsApi()
 val dealsCreateRequest : DealsCreateRequest =  // DealsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.dealsCreate(dealsCreateRequest)
+    val result : kotlin.Any = apiInstance.dealsCreate(dealsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DealsApi#dealsCreate")
@@ -41,9 +42,10 @@ try {
 ```
 
 ### Parameters
+| **dealsCreateRequest** | [**DealsCreateRequest**](DealsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **dealsCreateRequest** | [**DealsCreateRequest**](DealsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -64,7 +66,7 @@ Configure atlas:
 
 <a id="dealsDelete"></a>
 # **dealsDelete**
-> kotlin.Any dealsDelete(dealId)
+> kotlin.Any dealsDelete(dealId, idempotencyKey)
 
 Delete a deal. An invoice raised from it stays.
 
@@ -76,8 +78,9 @@ Delete a deal. An invoice raised from it stays.
 
 val apiInstance = DealsApi()
 val dealId : kotlin.String = dealId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.dealsDelete(dealId)
+    val result : kotlin.Any = apiInstance.dealsDelete(dealId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DealsApi#dealsDelete")
@@ -89,9 +92,10 @@ try {
 ```
 
 ### Parameters
+| **dealId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **dealId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -160,7 +164,7 @@ Configure atlas:
 
 <a id="dealsInvoice"></a>
 # **dealsInvoice**
-> kotlin.Any dealsInvoice(dealId)
+> kotlin.Any dealsInvoice(dealId, idempotencyKey)
 
 Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
 
@@ -172,8 +176,9 @@ Raise a draft invoice from a deal’s brand, contact, value and deliverables. On
 
 val apiInstance = DealsApi()
 val dealId : kotlin.String = dealId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.dealsInvoice(dealId)
+    val result : kotlin.Any = apiInstance.dealsInvoice(dealId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DealsApi#dealsInvoice")
@@ -185,9 +190,10 @@ try {
 ```
 
 ### Parameters
+| **dealId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **dealId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -253,7 +259,7 @@ Configure atlas:
 
 <a id="dealsNotesCreate"></a>
 # **dealsNotesCreate**
-> kotlin.Any dealsNotesCreate(dealId, dealsNotesCreateRequest)
+> kotlin.Any dealsNotesCreate(dealId, dealsNotesCreateRequest, idempotencyKey)
 
 Add a note to a deal.
 
@@ -266,8 +272,9 @@ Add a note to a deal.
 val apiInstance = DealsApi()
 val dealId : kotlin.String = dealId_example // kotlin.String | 
 val dealsNotesCreateRequest : DealsNotesCreateRequest =  // DealsNotesCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.dealsNotesCreate(dealId, dealsNotesCreateRequest)
+    val result : kotlin.Any = apiInstance.dealsNotesCreate(dealId, dealsNotesCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DealsApi#dealsNotesCreate")
@@ -280,9 +287,10 @@ try {
 
 ### Parameters
 | **dealId** | **kotlin.String**|  | |
+| **dealsNotesCreateRequest** | [**DealsNotesCreateRequest**](DealsNotesCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **dealsNotesCreateRequest** | [**DealsNotesCreateRequest**](DealsNotesCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -303,7 +311,7 @@ Configure atlas:
 
 <a id="dealsReplace"></a>
 # **dealsReplace**
-> kotlin.Any dealsReplace(dealId, dealsReplaceRequest)
+> kotlin.Any dealsReplace(dealId, dealsReplaceRequest, idempotencyKey)
 
 Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
 
@@ -316,8 +324,9 @@ Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept u
 val apiInstance = DealsApi()
 val dealId : kotlin.String = dealId_example // kotlin.String | 
 val dealsReplaceRequest : DealsReplaceRequest =  // DealsReplaceRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.dealsReplace(dealId, dealsReplaceRequest)
+    val result : kotlin.Any = apiInstance.dealsReplace(dealId, dealsReplaceRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DealsApi#dealsReplace")
@@ -330,9 +339,10 @@ try {
 
 ### Parameters
 | **dealId** | **kotlin.String**|  | |
+| **dealsReplaceRequest** | [**DealsReplaceRequest**](DealsReplaceRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **dealsReplaceRequest** | [**DealsReplaceRequest**](DealsReplaceRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -353,7 +363,7 @@ Configure atlas:
 
 <a id="dealsUpdate"></a>
 # **dealsUpdate**
-> kotlin.Any dealsUpdate(dealId, dealsUpdateRequest)
+> kotlin.Any dealsUpdate(dealId, dealsUpdateRequest, idempotencyKey)
 
 Move a deal to another stage.
 
@@ -366,8 +376,9 @@ Move a deal to another stage.
 val apiInstance = DealsApi()
 val dealId : kotlin.String = dealId_example // kotlin.String | 
 val dealsUpdateRequest : DealsUpdateRequest =  // DealsUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.dealsUpdate(dealId, dealsUpdateRequest)
+    val result : kotlin.Any = apiInstance.dealsUpdate(dealId, dealsUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DealsApi#dealsUpdate")
@@ -380,9 +391,10 @@ try {
 
 ### Parameters
 | **dealId** | **kotlin.String**|  | |
+| **dealsUpdateRequest** | [**DealsUpdateRequest**](DealsUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **dealsUpdateRequest** | [**DealsUpdateRequest**](DealsUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

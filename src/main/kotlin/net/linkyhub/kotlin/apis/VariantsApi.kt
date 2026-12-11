@@ -54,6 +54,7 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param productId 
      * @param productsCreateRequestVariantsInner 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +64,8 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun variantsCreate(productId: kotlin.String, productsCreateRequestVariantsInner: ProductsCreateRequestVariantsInner) : kotlin.Any {
-        val localVarResponse = variantsCreateWithHttpInfo(productId = productId, productsCreateRequestVariantsInner = productsCreateRequestVariantsInner)
+    fun variantsCreate(productId: kotlin.String, productsCreateRequestVariantsInner: ProductsCreateRequestVariantsInner, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = variantsCreateWithHttpInfo(productId = productId, productsCreateRequestVariantsInner = productsCreateRequestVariantsInner, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -87,14 +88,15 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param productId 
      * @param productsCreateRequestVariantsInner 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun variantsCreateWithHttpInfo(productId: kotlin.String, productsCreateRequestVariantsInner: ProductsCreateRequestVariantsInner) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = variantsCreateRequestConfig(productId = productId, productsCreateRequestVariantsInner = productsCreateRequestVariantsInner)
+    fun variantsCreateWithHttpInfo(productId: kotlin.String, productsCreateRequestVariantsInner: ProductsCreateRequestVariantsInner, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = variantsCreateRequestConfig(productId = productId, productsCreateRequestVariantsInner = productsCreateRequestVariantsInner, idempotencyKey = idempotencyKey)
 
         return request<ProductsCreateRequestVariantsInner, kotlin.Any>(
             localVariableConfig
@@ -106,12 +108,14 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      *
      * @param productId 
      * @param productsCreateRequestVariantsInner 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun variantsCreateRequestConfig(productId: kotlin.String, productsCreateRequestVariantsInner: ProductsCreateRequestVariantsInner) : RequestConfig<ProductsCreateRequestVariantsInner> {
+    fun variantsCreateRequestConfig(productId: kotlin.String, productsCreateRequestVariantsInner: ProductsCreateRequestVariantsInner, idempotencyKey: kotlin.String?) : RequestConfig<ProductsCreateRequestVariantsInner> {
         val localVariableBody = productsCreateRequestVariantsInner
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -130,6 +134,7 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Delete a variant. Past orders keep their amounts.
      * 
      * @param variantId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -139,8 +144,8 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun variantsDelete(variantId: kotlin.String) : kotlin.Any {
-        val localVarResponse = variantsDeleteWithHttpInfo(variantId = variantId)
+    fun variantsDelete(variantId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = variantsDeleteWithHttpInfo(variantId = variantId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -162,14 +167,15 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Delete a variant. Past orders keep their amounts.
      * 
      * @param variantId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun variantsDeleteWithHttpInfo(variantId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = variantsDeleteRequestConfig(variantId = variantId)
+    fun variantsDeleteWithHttpInfo(variantId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = variantsDeleteRequestConfig(variantId = variantId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -180,12 +186,14 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * To obtain the request config of the operation variantsDelete
      *
      * @param variantId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun variantsDeleteRequestConfig(variantId: kotlin.String) : RequestConfig<Unit> {
+    fun variantsDeleteRequestConfig(variantId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -204,6 +212,7 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param variantId 
      * @param inventorySetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -213,8 +222,8 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun variantsInventory(variantId: kotlin.String, inventorySetRequest: InventorySetRequest) : kotlin.Any {
-        val localVarResponse = variantsInventoryWithHttpInfo(variantId = variantId, inventorySetRequest = inventorySetRequest)
+    fun variantsInventory(variantId: kotlin.String, inventorySetRequest: InventorySetRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = variantsInventoryWithHttpInfo(variantId = variantId, inventorySetRequest = inventorySetRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -237,14 +246,15 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param variantId 
      * @param inventorySetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun variantsInventoryWithHttpInfo(variantId: kotlin.String, inventorySetRequest: InventorySetRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = variantsInventoryRequestConfig(variantId = variantId, inventorySetRequest = inventorySetRequest)
+    fun variantsInventoryWithHttpInfo(variantId: kotlin.String, inventorySetRequest: InventorySetRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = variantsInventoryRequestConfig(variantId = variantId, inventorySetRequest = inventorySetRequest, idempotencyKey = idempotencyKey)
 
         return request<InventorySetRequest, kotlin.Any>(
             localVariableConfig
@@ -256,12 +266,14 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      *
      * @param variantId 
      * @param inventorySetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun variantsInventoryRequestConfig(variantId: kotlin.String, inventorySetRequest: InventorySetRequest) : RequestConfig<InventorySetRequest> {
+    fun variantsInventoryRequestConfig(variantId: kotlin.String, inventorySetRequest: InventorySetRequest, idempotencyKey: kotlin.String?) : RequestConfig<InventorySetRequest> {
         val localVariableBody = inventorySetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -281,6 +293,7 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param variantId 
      * @param variantsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -290,8 +303,8 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun variantsUpdate(variantId: kotlin.String, variantsUpdateRequest: VariantsUpdateRequest) : kotlin.Any {
-        val localVarResponse = variantsUpdateWithHttpInfo(variantId = variantId, variantsUpdateRequest = variantsUpdateRequest)
+    fun variantsUpdate(variantId: kotlin.String, variantsUpdateRequest: VariantsUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = variantsUpdateWithHttpInfo(variantId = variantId, variantsUpdateRequest = variantsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -314,14 +327,15 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param variantId 
      * @param variantsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun variantsUpdateWithHttpInfo(variantId: kotlin.String, variantsUpdateRequest: VariantsUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = variantsUpdateRequestConfig(variantId = variantId, variantsUpdateRequest = variantsUpdateRequest)
+    fun variantsUpdateWithHttpInfo(variantId: kotlin.String, variantsUpdateRequest: VariantsUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = variantsUpdateRequestConfig(variantId = variantId, variantsUpdateRequest = variantsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<VariantsUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -333,12 +347,14 @@ class VariantsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      *
      * @param variantId 
      * @param variantsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun variantsUpdateRequestConfig(variantId: kotlin.String, variantsUpdateRequest: VariantsUpdateRequest) : RequestConfig<VariantsUpdateRequest> {
+    fun variantsUpdateRequestConfig(variantId: kotlin.String, variantsUpdateRequest: VariantsUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<VariantsUpdateRequest> {
         val localVariableBody = variantsUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

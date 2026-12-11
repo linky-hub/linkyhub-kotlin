@@ -46,10 +46,12 @@ class MediaApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
     }
 
     /**
-     * POST /media
-     * Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
+     * POST /media/fonts
+     * Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
      * 
      * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param family Echoed back, for customFonts. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -59,8 +61,89 @@ class MediaApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun mediaUpload(file: kotlin.String) : kotlin.Any {
-        val localVarResponse = mediaUploadWithHttpInfo(file = file)
+    fun mediaFonts(file: kotlin.String, idempotencyKey: kotlin.String? = null, family: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = mediaFontsWithHttpInfo(file = file, idempotencyKey = idempotencyKey, family = family)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /media/fonts
+     * Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+     * 
+     * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param family Echoed back, for customFonts. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun mediaFontsWithHttpInfo(file: kotlin.String, idempotencyKey: kotlin.String?, family: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = mediaFontsRequestConfig(file = file, idempotencyKey = idempotencyKey, family = family)
+
+        return request<Map<String, PartConfig<*>>, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation mediaFonts
+     *
+     * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param family Echoed back, for customFonts. (optional)
+     * @return RequestConfig
+     */
+    fun mediaFontsRequestConfig(file: kotlin.String, idempotencyKey: kotlin.String?, family: kotlin.String?) : RequestConfig<Map<String, PartConfig<*>>> {
+        val localVariableBody = mapOf(
+            "file" to PartConfig(body = file, headers = mutableMapOf()),
+            "family" to PartConfig(body = family, headers = mutableMapOf()),)
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("Content-Type" to "multipart/form-data")
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/media/fonts",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /media
+     * Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
+     * 
+     * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun mediaUpload(file: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = mediaUploadWithHttpInfo(file = file, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -82,14 +165,15 @@ class MediaApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
      * 
      * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun mediaUploadWithHttpInfo(file: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = mediaUploadRequestConfig(file = file)
+    fun mediaUploadWithHttpInfo(file: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = mediaUploadRequestConfig(file = file, idempotencyKey = idempotencyKey)
 
         return request<Map<String, PartConfig<*>>, kotlin.Any>(
             localVariableConfig
@@ -100,18 +184,114 @@ class MediaApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation mediaUpload
      *
      * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun mediaUploadRequestConfig(file: kotlin.String) : RequestConfig<Map<String, PartConfig<*>>> {
+    fun mediaUploadRequestConfig(file: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Map<String, PartConfig<*>>> {
         val localVariableBody = mapOf(
             "file" to PartConfig(body = file, headers = mutableMapOf()),)
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf("Content-Type" to "multipart/form-data")
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/media",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /media/videos
+     * Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+     * 
+     * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param width Longest side of the output in px (default 720). (optional)
+     * @param start Seconds to skip from the start. (optional)
+     * @param duration Seconds to keep (max 120). (optional)
+     * @param mute Drop the audio track. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun mediaVideos(file: kotlin.String, idempotencyKey: kotlin.String? = null, width: kotlin.Int? = null, start: java.math.BigDecimal? = null, duration: java.math.BigDecimal? = null, mute: kotlin.Boolean? = null) : kotlin.Any {
+        val localVarResponse = mediaVideosWithHttpInfo(file = file, idempotencyKey = idempotencyKey, width = width, start = start, duration = duration, mute = mute)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /media/videos
+     * Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+     * 
+     * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param width Longest side of the output in px (default 720). (optional)
+     * @param start Seconds to skip from the start. (optional)
+     * @param duration Seconds to keep (max 120). (optional)
+     * @param mute Drop the audio track. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun mediaVideosWithHttpInfo(file: kotlin.String, idempotencyKey: kotlin.String?, width: kotlin.Int?, start: java.math.BigDecimal?, duration: java.math.BigDecimal?, mute: kotlin.Boolean?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = mediaVideosRequestConfig(file = file, idempotencyKey = idempotencyKey, width = width, start = start, duration = duration, mute = mute)
+
+        return request<Map<String, PartConfig<*>>, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation mediaVideos
+     *
+     * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @param width Longest side of the output in px (default 720). (optional)
+     * @param start Seconds to skip from the start. (optional)
+     * @param duration Seconds to keep (max 120). (optional)
+     * @param mute Drop the audio track. (optional)
+     * @return RequestConfig
+     */
+    fun mediaVideosRequestConfig(file: kotlin.String, idempotencyKey: kotlin.String?, width: kotlin.Int?, start: java.math.BigDecimal?, duration: java.math.BigDecimal?, mute: kotlin.Boolean?) : RequestConfig<Map<String, PartConfig<*>>> {
+        val localVariableBody = mapOf(
+            "file" to PartConfig(body = file, headers = mutableMapOf()),
+            "width" to PartConfig(body = width, headers = mutableMapOf()),
+            "start" to PartConfig(body = start, headers = mutableMapOf()),
+            "duration" to PartConfig(body = duration, headers = mutableMapOf()),
+            "mute" to PartConfig(body = mute, headers = mutableMapOf()),)
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("Content-Type" to "multipart/form-data")
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/media/videos",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

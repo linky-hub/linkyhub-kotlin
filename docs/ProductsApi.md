@@ -66,7 +66,7 @@ Configure atlas:
 
 <a id="productsDelete"></a>
 # **productsDelete**
-> kotlin.Any productsDelete(productId)
+> kotlin.Any productsDelete(productId, idempotencyKey)
 
 Delete a product that has never sold, and its block. Sold products can only be deactivated.
 
@@ -78,8 +78,9 @@ Delete a product that has never sold, and its block. Sold products can only be d
 
 val apiInstance = ProductsApi()
 val productId : kotlin.String = productId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.productsDelete(productId)
+    val result : kotlin.Any = apiInstance.productsDelete(productId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductsApi#productsDelete")
@@ -91,9 +92,10 @@ try {
 ```
 
 ### Parameters
+| **productId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **productId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -114,7 +116,7 @@ Configure atlas:
 
 <a id="productsFilesAdd"></a>
 # **productsFilesAdd**
-> kotlin.Any productsFilesAdd(productId, file)
+> kotlin.Any productsFilesAdd(productId, file, idempotencyKey)
 
 Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
 
@@ -127,8 +129,9 @@ Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
 val apiInstance = ProductsApi()
 val productId : kotlin.String = productId_example // kotlin.String | 
 val file : kotlin.String = file_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.productsFilesAdd(productId, file)
+    val result : kotlin.Any = apiInstance.productsFilesAdd(productId, file, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductsApi#productsFilesAdd")
@@ -141,9 +144,10 @@ try {
 
 ### Parameters
 | **productId** | **kotlin.String**|  | |
+| **file** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **file** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -164,7 +168,7 @@ Configure atlas:
 
 <a id="productsFilesDelete"></a>
 # **productsFilesDelete**
-> kotlin.Any productsFilesDelete(productId, assetId)
+> kotlin.Any productsFilesDelete(productId, assetId, idempotencyKey)
 
 Remove a delivered file. Buyers who already downloaded it keep their copy.
 
@@ -177,8 +181,9 @@ Remove a delivered file. Buyers who already downloaded it keep their copy.
 val apiInstance = ProductsApi()
 val productId : kotlin.String = productId_example // kotlin.String | 
 val assetId : kotlin.String = assetId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.productsFilesDelete(productId, assetId)
+    val result : kotlin.Any = apiInstance.productsFilesDelete(productId, assetId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductsApi#productsFilesDelete")
@@ -191,9 +196,10 @@ try {
 
 ### Parameters
 | **productId** | **kotlin.String**|  | |
+| **assetId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **assetId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -316,7 +322,7 @@ Configure atlas:
 
 <a id="productsMakeCourse"></a>
 # **productsMakeCourse**
-> kotlin.Any productsMakeCourse(productId)
+> kotlin.Any productsMakeCourse(productId, idempotencyKey)
 
 Turn a product into a course, so buyers get its lessons.
 
@@ -328,8 +334,9 @@ Turn a product into a course, so buyers get its lessons.
 
 val apiInstance = ProductsApi()
 val productId : kotlin.String = productId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.productsMakeCourse(productId)
+    val result : kotlin.Any = apiInstance.productsMakeCourse(productId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductsApi#productsMakeCourse")
@@ -341,9 +348,10 @@ try {
 ```
 
 ### Parameters
+| **productId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **productId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -364,7 +372,7 @@ Configure atlas:
 
 <a id="productsUpdate"></a>
 # **productsUpdate**
-> ProductsList200ResponseDataInner productsUpdate(productId, productsUpdateRequest)
+> ProductsList200ResponseDataInner productsUpdate(productId, productsUpdateRequest, idempotencyKey)
 
 Change a product. Only the fields sent change; images replace the whole gallery.
 
@@ -377,8 +385,9 @@ Change a product. Only the fields sent change; images replace the whole gallery.
 val apiInstance = ProductsApi()
 val productId : kotlin.String = productId_example // kotlin.String | 
 val productsUpdateRequest : ProductsUpdateRequest =  // ProductsUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : ProductsList200ResponseDataInner = apiInstance.productsUpdate(productId, productsUpdateRequest)
+    val result : ProductsList200ResponseDataInner = apiInstance.productsUpdate(productId, productsUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductsApi#productsUpdate")
@@ -391,9 +400,10 @@ try {
 
 ### Parameters
 | **productId** | **kotlin.String**|  | |
+| **productsUpdateRequest** | [**ProductsUpdateRequest**](ProductsUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **productsUpdateRequest** | [**ProductsUpdateRequest**](ProductsUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

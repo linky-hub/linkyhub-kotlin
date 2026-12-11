@@ -53,6 +53,7 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Offer one of the creator’s products as a checkout add-on.
      * 
      * @param bumpsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -62,8 +63,8 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun bumpsCreate(bumpsCreateRequest: BumpsCreateRequest) : kotlin.Any {
-        val localVarResponse = bumpsCreateWithHttpInfo(bumpsCreateRequest = bumpsCreateRequest)
+    fun bumpsCreate(bumpsCreateRequest: BumpsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = bumpsCreateWithHttpInfo(bumpsCreateRequest = bumpsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -85,14 +86,15 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Offer one of the creator’s products as a checkout add-on.
      * 
      * @param bumpsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun bumpsCreateWithHttpInfo(bumpsCreateRequest: BumpsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = bumpsCreateRequestConfig(bumpsCreateRequest = bumpsCreateRequest)
+    fun bumpsCreateWithHttpInfo(bumpsCreateRequest: BumpsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = bumpsCreateRequestConfig(bumpsCreateRequest = bumpsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<BumpsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -103,12 +105,14 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation bumpsCreate
      *
      * @param bumpsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun bumpsCreateRequestConfig(bumpsCreateRequest: BumpsCreateRequest) : RequestConfig<BumpsCreateRequest> {
+    fun bumpsCreateRequestConfig(bumpsCreateRequest: BumpsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<BumpsCreateRequest> {
         val localVariableBody = bumpsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -127,6 +131,7 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Delete an order bump.
      * 
      * @param bumpId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -136,8 +141,8 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun bumpsDelete(bumpId: kotlin.String) : kotlin.Any {
-        val localVarResponse = bumpsDeleteWithHttpInfo(bumpId = bumpId)
+    fun bumpsDelete(bumpId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = bumpsDeleteWithHttpInfo(bumpId = bumpId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -159,14 +164,15 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Delete an order bump.
      * 
      * @param bumpId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun bumpsDeleteWithHttpInfo(bumpId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = bumpsDeleteRequestConfig(bumpId = bumpId)
+    fun bumpsDeleteWithHttpInfo(bumpId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = bumpsDeleteRequestConfig(bumpId = bumpId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -177,12 +183,14 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation bumpsDelete
      *
      * @param bumpId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun bumpsDeleteRequestConfig(bumpId: kotlin.String) : RequestConfig<Unit> {
+    fun bumpsDeleteRequestConfig(bumpId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -271,6 +279,7 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param bumpId 
      * @param discountsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -280,8 +289,8 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun bumpsUpdate(bumpId: kotlin.String, discountsUpdateRequest: DiscountsUpdateRequest) : kotlin.Any {
-        val localVarResponse = bumpsUpdateWithHttpInfo(bumpId = bumpId, discountsUpdateRequest = discountsUpdateRequest)
+    fun bumpsUpdate(bumpId: kotlin.String, discountsUpdateRequest: DiscountsUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = bumpsUpdateWithHttpInfo(bumpId = bumpId, discountsUpdateRequest = discountsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -304,14 +313,15 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param bumpId 
      * @param discountsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun bumpsUpdateWithHttpInfo(bumpId: kotlin.String, discountsUpdateRequest: DiscountsUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = bumpsUpdateRequestConfig(bumpId = bumpId, discountsUpdateRequest = discountsUpdateRequest)
+    fun bumpsUpdateWithHttpInfo(bumpId: kotlin.String, discountsUpdateRequest: DiscountsUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = bumpsUpdateRequestConfig(bumpId = bumpId, discountsUpdateRequest = discountsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<DiscountsUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -323,12 +333,14 @@ class BumpsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param bumpId 
      * @param discountsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun bumpsUpdateRequestConfig(bumpId: kotlin.String, discountsUpdateRequest: DiscountsUpdateRequest) : RequestConfig<DiscountsUpdateRequest> {
+    fun bumpsUpdateRequestConfig(bumpId: kotlin.String, discountsUpdateRequest: DiscountsUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<DiscountsUpdateRequest> {
         val localVariableBody = discountsUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

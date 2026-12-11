@@ -52,6 +52,7 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
      * 
      * @param socialConnectRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -61,8 +62,8 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun socialConnect(socialConnectRequest: SocialConnectRequest) : kotlin.Any {
-        val localVarResponse = socialConnectWithHttpInfo(socialConnectRequest = socialConnectRequest)
+    fun socialConnect(socialConnectRequest: SocialConnectRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = socialConnectWithHttpInfo(socialConnectRequest = socialConnectRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -84,14 +85,15 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
      * 
      * @param socialConnectRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun socialConnectWithHttpInfo(socialConnectRequest: SocialConnectRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = socialConnectRequestConfig(socialConnectRequest = socialConnectRequest)
+    fun socialConnectWithHttpInfo(socialConnectRequest: SocialConnectRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = socialConnectRequestConfig(socialConnectRequest = socialConnectRequest, idempotencyKey = idempotencyKey)
 
         return request<SocialConnectRequest, kotlin.Any>(
             localVariableConfig
@@ -102,12 +104,14 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation socialConnect
      *
      * @param socialConnectRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun socialConnectRequestConfig(socialConnectRequest: SocialConnectRequest) : RequestConfig<SocialConnectRequest> {
+    fun socialConnectRequestConfig(socialConnectRequest: SocialConnectRequest, idempotencyKey: kotlin.String?) : RequestConfig<SocialConnectRequest> {
         val localVariableBody = socialConnectRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -126,6 +130,7 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Remove a connected account and its synced posts.
      * 
      * @param accountId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -135,8 +140,8 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun socialDisconnect(accountId: kotlin.String) : kotlin.Any {
-        val localVarResponse = socialDisconnectWithHttpInfo(accountId = accountId)
+    fun socialDisconnect(accountId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = socialDisconnectWithHttpInfo(accountId = accountId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -158,14 +163,15 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Remove a connected account and its synced posts.
      * 
      * @param accountId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun socialDisconnectWithHttpInfo(accountId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = socialDisconnectRequestConfig(accountId = accountId)
+    fun socialDisconnectWithHttpInfo(accountId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = socialDisconnectRequestConfig(accountId = accountId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -176,12 +182,14 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation socialDisconnect
      *
      * @param accountId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun socialDisconnectRequestConfig(accountId: kotlin.String) : RequestConfig<Unit> {
+    fun socialDisconnectRequestConfig(accountId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -269,6 +277,7 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Refresh a connected account now. It also refreshes hourly on its own.
      * 
      * @param accountId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -278,8 +287,8 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun socialSync(accountId: kotlin.String) : kotlin.Any {
-        val localVarResponse = socialSyncWithHttpInfo(accountId = accountId)
+    fun socialSync(accountId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = socialSyncWithHttpInfo(accountId = accountId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -301,14 +310,15 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Refresh a connected account now. It also refreshes hourly on its own.
      * 
      * @param accountId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun socialSyncWithHttpInfo(accountId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = socialSyncRequestConfig(accountId = accountId)
+    fun socialSyncWithHttpInfo(accountId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = socialSyncRequestConfig(accountId = accountId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -319,12 +329,14 @@ class SocialApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation socialSync
      *
      * @param accountId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun socialSyncRequestConfig(accountId: kotlin.String) : RequestConfig<Unit> {
+    fun socialSyncRequestConfig(accountId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

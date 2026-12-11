@@ -15,6 +15,7 @@
 
 package net.linkyhub.kotlin.models
 
+import net.linkyhub.kotlin.models.BlocksCreateRequestStyle
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -25,6 +26,9 @@ import com.squareup.moshi.JsonClass
  * @param type A block type, e.g. LINK, TEXT, PRODUCT.
  * @param afterBlockId 
  * @param settings Checked against the block type’s schema.
+ * @param style 
+ * @param dryRun Validate only: returns the settings as they would be saved, and creates nothing.
+ * @param allowEmpty Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing.
  */
 
 
@@ -39,7 +43,18 @@ data class BlocksCreateRequest (
 
     /* Checked against the block type’s schema. */
     @Json(name = "settings")
-    val settings: kotlin.Any? = null
+    val settings: kotlin.Any? = null,
+
+    @Json(name = "style")
+    val style: BlocksCreateRequestStyle? = null,
+
+    /* Validate only: returns the settings as they would be saved, and creates nothing. */
+    @Json(name = "dryRun")
+    val dryRun: kotlin.Boolean? = null,
+
+    /* Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing. */
+    @Json(name = "allowEmpty")
+    val allowEmpty: kotlin.Boolean? = null
 
 ) {
 

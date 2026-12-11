@@ -24,13 +24,18 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param theme 
+ * @param draft Write the theme into the page’s draft instead of the live page; see drafts.publish.
  */
 
 
 data class PagesThemeRequest (
 
     @Json(name = "theme")
-    val theme: PagesThemeRequestTheme
+    val theme: PagesThemeRequestTheme,
+
+    /* Write the theme into the page’s draft instead of the live page; see drafts.publish. */
+    @Json(name = "draft")
+    val draft: kotlin.Boolean? = null
 
 ) {
 

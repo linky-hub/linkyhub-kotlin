@@ -41,7 +41,7 @@ data class AppsWebhookSetRequest (
     /**
      * 
      *
-     * Values: orderPeriodPaid,orderPeriodRefunded,orderPeriodFulfilled,productPeriodUpdated,inventoryPeriodLow,subscriberPeriodCreated,eventPeriodRegistration,grantPeriodRevoked,userPeriodUpdated,userPeriodDeleted
+     * Values: orderPeriodPaid,orderPeriodRefunded,orderPeriodFulfilled,productPeriodUpdated,inventoryPeriodLow,subscriberPeriodCreated,eventPeriodRegistration,linkPeriodClicked,grantPeriodRevoked,userPeriodUpdated,userPeriodDeleted
      */
     @JsonClass(generateAdapter = false)
     enum class Events(val value: kotlin.String) {
@@ -52,6 +52,7 @@ data class AppsWebhookSetRequest (
         @Json(name = "inventory.low") inventoryPeriodLow("inventory.low"),
         @Json(name = "subscriber.created") subscriberPeriodCreated("subscriber.created"),
         @Json(name = "event.registration") eventPeriodRegistration("event.registration"),
+        @Json(name = "link.clicked") linkPeriodClicked("link.clicked"),
         @Json(name = "grant.revoked") grantPeriodRevoked("grant.revoked"),
         @Json(name = "user.updated") userPeriodUpdated("user.updated"),
         @Json(name = "user.deleted") userPeriodDeleted("user.deleted");

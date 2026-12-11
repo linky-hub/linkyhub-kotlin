@@ -13,7 +13,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="lessonsCreate"></a>
 # **lessonsCreate**
-> kotlin.Any lessonsCreate(productId, lessonsCreateRequest)
+> kotlin.Any lessonsCreate(productId, lessonsCreateRequest, idempotencyKey)
 
 Add a lesson at the end. A digital download becomes a course.
 
@@ -26,8 +26,9 @@ Add a lesson at the end. A digital download becomes a course.
 val apiInstance = LessonsApi()
 val productId : kotlin.String = productId_example // kotlin.String | 
 val lessonsCreateRequest : LessonsCreateRequest =  // LessonsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.lessonsCreate(productId, lessonsCreateRequest)
+    val result : kotlin.Any = apiInstance.lessonsCreate(productId, lessonsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LessonsApi#lessonsCreate")
@@ -40,9 +41,10 @@ try {
 
 ### Parameters
 | **productId** | **kotlin.String**|  | |
+| **lessonsCreateRequest** | [**LessonsCreateRequest**](LessonsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **lessonsCreateRequest** | [**LessonsCreateRequest**](LessonsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -63,7 +65,7 @@ Configure atlas:
 
 <a id="lessonsDelete"></a>
 # **lessonsDelete**
-> kotlin.Any lessonsDelete(lessonId)
+> kotlin.Any lessonsDelete(lessonId, idempotencyKey)
 
 Delete a lesson.
 
@@ -75,8 +77,9 @@ Delete a lesson.
 
 val apiInstance = LessonsApi()
 val lessonId : kotlin.String = lessonId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.lessonsDelete(lessonId)
+    val result : kotlin.Any = apiInstance.lessonsDelete(lessonId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LessonsApi#lessonsDelete")
@@ -88,9 +91,10 @@ try {
 ```
 
 ### Parameters
+| **lessonId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **lessonId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -159,7 +163,7 @@ Configure atlas:
 
 <a id="lessonsMove"></a>
 # **lessonsMove**
-> kotlin.Any lessonsMove(lessonId, lessonsMoveRequest)
+> kotlin.Any lessonsMove(lessonId, lessonsMoveRequest, idempotencyKey)
 
 Move a lesson between two others of the same course (null for either end).
 
@@ -172,8 +176,9 @@ Move a lesson between two others of the same course (null for either end).
 val apiInstance = LessonsApi()
 val lessonId : kotlin.String = lessonId_example // kotlin.String | 
 val lessonsMoveRequest : LessonsMoveRequest =  // LessonsMoveRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.lessonsMove(lessonId, lessonsMoveRequest)
+    val result : kotlin.Any = apiInstance.lessonsMove(lessonId, lessonsMoveRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LessonsApi#lessonsMove")
@@ -186,9 +191,10 @@ try {
 
 ### Parameters
 | **lessonId** | **kotlin.String**|  | |
+| **lessonsMoveRequest** | [**LessonsMoveRequest**](LessonsMoveRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **lessonsMoveRequest** | [**LessonsMoveRequest**](LessonsMoveRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -209,7 +215,7 @@ Configure atlas:
 
 <a id="lessonsUpdate"></a>
 # **lessonsUpdate**
-> kotlin.Any lessonsUpdate(lessonId, lessonsUpdateRequest)
+> kotlin.Any lessonsUpdate(lessonId, lessonsUpdateRequest, idempotencyKey)
 
 Change a lesson. Only the fields sent change; null clears body or video.
 
@@ -222,8 +228,9 @@ Change a lesson. Only the fields sent change; null clears body or video.
 val apiInstance = LessonsApi()
 val lessonId : kotlin.String = lessonId_example // kotlin.String | 
 val lessonsUpdateRequest : LessonsUpdateRequest =  // LessonsUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.lessonsUpdate(lessonId, lessonsUpdateRequest)
+    val result : kotlin.Any = apiInstance.lessonsUpdate(lessonId, lessonsUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LessonsApi#lessonsUpdate")
@@ -236,9 +243,10 @@ try {
 
 ### Parameters
 | **lessonId** | **kotlin.String**|  | |
+| **lessonsUpdateRequest** | [**LessonsUpdateRequest**](LessonsUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **lessonsUpdateRequest** | [**LessonsUpdateRequest**](LessonsUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="broadcastsCancel"></a>
 # **broadcastsCancel**
-> kotlin.Any broadcastsCancel(broadcastId)
+> kotlin.Any broadcastsCancel(broadcastId, idempotencyKey)
 
 Stop a broadcast that has not started going out.
 
@@ -27,8 +27,9 @@ Stop a broadcast that has not started going out.
 
 val apiInstance = BroadcastsApi()
 val broadcastId : kotlin.String = broadcastId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.broadcastsCancel(broadcastId)
+    val result : kotlin.Any = apiInstance.broadcastsCancel(broadcastId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BroadcastsApi#broadcastsCancel")
@@ -40,9 +41,10 @@ try {
 ```
 
 ### Parameters
+| **broadcastId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **broadcastId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -63,7 +65,7 @@ Configure atlas:
 
 <a id="broadcastsCreate"></a>
 # **broadcastsCreate**
-> kotlin.Any broadcastsCreate(broadcastsCreateRequest)
+> kotlin.Any broadcastsCreate(broadcastsCreateRequest, idempotencyKey)
 
 Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
 
@@ -75,8 +77,9 @@ Draft an email to the creator’s subscribers. Nothing is sent until it is sched
 
 val apiInstance = BroadcastsApi()
 val broadcastsCreateRequest : BroadcastsCreateRequest =  // BroadcastsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.broadcastsCreate(broadcastsCreateRequest)
+    val result : kotlin.Any = apiInstance.broadcastsCreate(broadcastsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BroadcastsApi#broadcastsCreate")
@@ -88,9 +91,10 @@ try {
 ```
 
 ### Parameters
+| **broadcastsCreateRequest** | [**BroadcastsCreateRequest**](BroadcastsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **broadcastsCreateRequest** | [**BroadcastsCreateRequest**](BroadcastsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -204,7 +208,7 @@ Configure atlas:
 
 <a id="broadcastsSchedule"></a>
 # **broadcastsSchedule**
-> kotlin.Any broadcastsSchedule(broadcastId, broadcastsScheduleRequest)
+> kotlin.Any broadcastsSchedule(broadcastId, broadcastsScheduleRequest, idempotencyKey)
 
 Send a broadcast now, or at a time. It goes to every subscribed address.
 
@@ -217,8 +221,9 @@ Send a broadcast now, or at a time. It goes to every subscribed address.
 val apiInstance = BroadcastsApi()
 val broadcastId : kotlin.String = broadcastId_example // kotlin.String | 
 val broadcastsScheduleRequest : BroadcastsScheduleRequest =  // BroadcastsScheduleRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.broadcastsSchedule(broadcastId, broadcastsScheduleRequest)
+    val result : kotlin.Any = apiInstance.broadcastsSchedule(broadcastId, broadcastsScheduleRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BroadcastsApi#broadcastsSchedule")
@@ -231,9 +236,10 @@ try {
 
 ### Parameters
 | **broadcastId** | **kotlin.String**|  | |
+| **broadcastsScheduleRequest** | [**BroadcastsScheduleRequest**](BroadcastsScheduleRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **broadcastsScheduleRequest** | [**BroadcastsScheduleRequest**](BroadcastsScheduleRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -254,7 +260,7 @@ Configure atlas:
 
 <a id="broadcastsTest"></a>
 # **broadcastsTest**
-> kotlin.Any broadcastsTest(broadcastId)
+> kotlin.Any broadcastsTest(broadcastId, idempotencyKey)
 
 Email a broadcast to the creator’s own address only, marked as a test.
 
@@ -266,8 +272,9 @@ Email a broadcast to the creator’s own address only, marked as a test.
 
 val apiInstance = BroadcastsApi()
 val broadcastId : kotlin.String = broadcastId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.broadcastsTest(broadcastId)
+    val result : kotlin.Any = apiInstance.broadcastsTest(broadcastId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BroadcastsApi#broadcastsTest")
@@ -279,9 +286,10 @@ try {
 ```
 
 ### Parameters
+| **broadcastId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **broadcastId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -302,7 +310,7 @@ Configure atlas:
 
 <a id="broadcastsUpdate"></a>
 # **broadcastsUpdate**
-> kotlin.Any broadcastsUpdate(broadcastId, broadcastsUpdateRequest)
+> kotlin.Any broadcastsUpdate(broadcastId, broadcastsUpdateRequest, idempotencyKey)
 
 Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
 
@@ -315,8 +323,9 @@ Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
 val apiInstance = BroadcastsApi()
 val broadcastId : kotlin.String = broadcastId_example // kotlin.String | 
 val broadcastsUpdateRequest : BroadcastsUpdateRequest =  // BroadcastsUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.broadcastsUpdate(broadcastId, broadcastsUpdateRequest)
+    val result : kotlin.Any = apiInstance.broadcastsUpdate(broadcastId, broadcastsUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BroadcastsApi#broadcastsUpdate")
@@ -329,9 +338,10 @@ try {
 
 ### Parameters
 | **broadcastId** | **kotlin.String**|  | |
+| **broadcastsUpdateRequest** | [**BroadcastsUpdateRequest**](BroadcastsUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **broadcastsUpdateRequest** | [**BroadcastsUpdateRequest**](BroadcastsUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

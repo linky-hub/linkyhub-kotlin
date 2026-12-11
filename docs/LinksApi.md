@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="linksCreate"></a>
 # **linksCreate**
-> kotlin.Any linksCreate(linksCreateRequest)
+> kotlin.Any linksCreate(linksCreateRequest, idempotencyKey)
 
 Create a short link to a public URL. The slug is generated unless given.
 
@@ -24,8 +24,9 @@ Create a short link to a public URL. The slug is generated unless given.
 
 val apiInstance = LinksApi()
 val linksCreateRequest : LinksCreateRequest =  // LinksCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.linksCreate(linksCreateRequest)
+    val result : kotlin.Any = apiInstance.linksCreate(linksCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LinksApi#linksCreate")
@@ -37,9 +38,10 @@ try {
 ```
 
 ### Parameters
+| **linksCreateRequest** | [**LinksCreateRequest**](LinksCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **linksCreateRequest** | [**LinksCreateRequest**](LinksCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -60,7 +62,7 @@ Configure atlas:
 
 <a id="linksDelete"></a>
 # **linksDelete**
-> kotlin.Any linksDelete(linkId)
+> kotlin.Any linksDelete(linkId, idempotencyKey)
 
 Delete a short link. Anyone following it afterwards gets a 404.
 
@@ -72,8 +74,9 @@ Delete a short link. Anyone following it afterwards gets a 404.
 
 val apiInstance = LinksApi()
 val linkId : kotlin.String = linkId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.linksDelete(linkId)
+    val result : kotlin.Any = apiInstance.linksDelete(linkId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LinksApi#linksDelete")
@@ -85,9 +88,10 @@ try {
 ```
 
 ### Parameters
+| **linkId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **linkId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -153,7 +157,7 @@ Configure atlas:
 
 <a id="linksUpdate"></a>
 # **linksUpdate**
-> kotlin.Any linksUpdate(linkId, linksUpdateRequest)
+> kotlin.Any linksUpdate(linkId, linksUpdateRequest, idempotencyKey)
 
 Change where a short link points, its title, or switch it off.
 
@@ -166,8 +170,9 @@ Change where a short link points, its title, or switch it off.
 val apiInstance = LinksApi()
 val linkId : kotlin.String = linkId_example // kotlin.String | 
 val linksUpdateRequest : LinksUpdateRequest =  // LinksUpdateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.linksUpdate(linkId, linksUpdateRequest)
+    val result : kotlin.Any = apiInstance.linksUpdate(linkId, linksUpdateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LinksApi#linksUpdate")
@@ -180,9 +185,10 @@ try {
 
 ### Parameters
 | **linkId** | **kotlin.String**|  | |
+| **linksUpdateRequest** | [**LinksUpdateRequest**](LinksUpdateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **linksUpdateRequest** | [**LinksUpdateRequest**](LinksUpdateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

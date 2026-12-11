@@ -15,6 +15,10 @@
 
 package net.linkyhub.kotlin.models
 
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeComponents
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeMotion
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsive
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeTypography
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -33,9 +37,13 @@ import com.squareup.moshi.JsonClass
  * @param buttonStyle 
  * @param buttonRadius 
  * @param backgroundType 
+ * @param typography 
  * @param backgroundImageUrl 
  * @param backgroundVideoUrl 
  * @param backgroundConfig 
+ * @param motion 
+ * @param responsive 
+ * @param components 
  */
 
 
@@ -74,6 +82,9 @@ data class PagesThemeRequestTheme (
     @Json(name = "backgroundType")
     val backgroundType: PagesThemeRequestTheme.BackgroundType,
 
+    @Json(name = "typography")
+    val typography: PagesThemeRequestThemeTypography? = null,
+
     @Json(name = "backgroundImageUrl")
     val backgroundImageUrl: java.net.URI? = null,
 
@@ -81,19 +92,29 @@ data class PagesThemeRequestTheme (
     val backgroundVideoUrl: java.net.URI? = null,
 
     @Json(name = "backgroundConfig")
-    val backgroundConfig: kotlin.Any? = null
+    val backgroundConfig: kotlin.Any? = null,
+
+    @Json(name = "motion")
+    val motion: PagesThemeRequestThemeMotion? = null,
+
+    @Json(name = "responsive")
+    val responsive: PagesThemeRequestThemeResponsive? = null,
+
+    @Json(name = "components")
+    val components: PagesThemeRequestThemeComponents? = null
 
 ) {
 
     /**
      * 
      *
-     * Values: system,google
+     * Values: system,google,custom
      */
     @JsonClass(generateAdapter = false)
     enum class FontSource(val value: kotlin.String) {
         @Json(name = "system") system("system"),
-        @Json(name = "google") google("google");
+        @Json(name = "google") google("google"),
+        @Json(name = "custom") custom("custom");
     }
     /**
      * 

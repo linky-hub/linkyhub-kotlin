@@ -20,6 +20,7 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import net.linkyhub.kotlin.models.ProfileGetDefaultResponse
+import net.linkyhub.kotlin.models.ShopifyConnectRequest
 
 import com.squareup.moshi.Json
 
@@ -46,9 +47,11 @@ class ShopifyApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
     }
 
     /**
-     * DELETE /shopify
-     * Disconnect Shopify and delete the products it created.
+     * PUT /shopify
+     * Connect a Shopify store with a custom app’s Admin API token (paid plans), then call shopify.sync.
      * 
+     * @param shopifyConnectRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -58,8 +61,85 @@ class ShopifyApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun shopifyDisconnect() : kotlin.Any {
-        val localVarResponse = shopifyDisconnectWithHttpInfo()
+    fun shopifyConnect(shopifyConnectRequest: ShopifyConnectRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = shopifyConnectWithHttpInfo(shopifyConnectRequest = shopifyConnectRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /shopify
+     * Connect a Shopify store with a custom app’s Admin API token (paid plans), then call shopify.sync.
+     * 
+     * @param shopifyConnectRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun shopifyConnectWithHttpInfo(shopifyConnectRequest: ShopifyConnectRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = shopifyConnectRequestConfig(shopifyConnectRequest = shopifyConnectRequest, idempotencyKey = idempotencyKey)
+
+        return request<ShopifyConnectRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation shopifyConnect
+     *
+     * @param shopifyConnectRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun shopifyConnectRequestConfig(shopifyConnectRequest: ShopifyConnectRequest, idempotencyKey: kotlin.String?) : RequestConfig<ShopifyConnectRequest> {
+        val localVariableBody = shopifyConnectRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/shopify",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * DELETE /shopify
+     * Disconnect Shopify and delete the products it created.
+     * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun shopifyDisconnect(idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = shopifyDisconnectWithHttpInfo(idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -80,14 +160,15 @@ class ShopifyApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * DELETE /shopify
      * Disconnect Shopify and delete the products it created.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun shopifyDisconnectWithHttpInfo() : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = shopifyDisconnectRequestConfig()
+    fun shopifyDisconnectWithHttpInfo(idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = shopifyDisconnectRequestConfig(idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -97,12 +178,14 @@ class ShopifyApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
     /**
      * To obtain the request config of the operation shopifyDisconnect
      *
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun shopifyDisconnectRequestConfig() : RequestConfig<Unit> {
+    fun shopifyDisconnectRequestConfig(idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -189,6 +272,7 @@ class ShopifyApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * POST /shopify/sync
      * Pull the Shopify store’s products in, updating ones already synced.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -198,8 +282,8 @@ class ShopifyApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun shopifySync() : kotlin.Any {
-        val localVarResponse = shopifySyncWithHttpInfo()
+    fun shopifySync(idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = shopifySyncWithHttpInfo(idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -220,14 +304,15 @@ class ShopifyApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * POST /shopify/sync
      * Pull the Shopify store’s products in, updating ones already synced.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun shopifySyncWithHttpInfo() : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = shopifySyncRequestConfig()
+    fun shopifySyncWithHttpInfo(idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = shopifySyncRequestConfig(idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -237,12 +322,14 @@ class ShopifyApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
     /**
      * To obtain the request config of the operation shopifySync
      *
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun shopifySyncRequestConfig() : RequestConfig<Unit> {
+    fun shopifySyncRequestConfig(idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

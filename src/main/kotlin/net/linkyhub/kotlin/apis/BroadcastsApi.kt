@@ -54,6 +54,7 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Stop a broadcast that has not started going out.
      * 
      * @param broadcastId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +64,8 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun broadcastsCancel(broadcastId: kotlin.String) : kotlin.Any {
-        val localVarResponse = broadcastsCancelWithHttpInfo(broadcastId = broadcastId)
+    fun broadcastsCancel(broadcastId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = broadcastsCancelWithHttpInfo(broadcastId = broadcastId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -86,14 +87,15 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Stop a broadcast that has not started going out.
      * 
      * @param broadcastId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun broadcastsCancelWithHttpInfo(broadcastId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = broadcastsCancelRequestConfig(broadcastId = broadcastId)
+    fun broadcastsCancelWithHttpInfo(broadcastId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = broadcastsCancelRequestConfig(broadcastId = broadcastId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -104,12 +106,14 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * To obtain the request config of the operation broadcastsCancel
      *
      * @param broadcastId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun broadcastsCancelRequestConfig(broadcastId: kotlin.String) : RequestConfig<Unit> {
+    fun broadcastsCancelRequestConfig(broadcastId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -127,6 +131,7 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
      * 
      * @param broadcastsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -136,8 +141,8 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun broadcastsCreate(broadcastsCreateRequest: BroadcastsCreateRequest) : kotlin.Any {
-        val localVarResponse = broadcastsCreateWithHttpInfo(broadcastsCreateRequest = broadcastsCreateRequest)
+    fun broadcastsCreate(broadcastsCreateRequest: BroadcastsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = broadcastsCreateWithHttpInfo(broadcastsCreateRequest = broadcastsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -159,14 +164,15 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
      * 
      * @param broadcastsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun broadcastsCreateWithHttpInfo(broadcastsCreateRequest: BroadcastsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = broadcastsCreateRequestConfig(broadcastsCreateRequest = broadcastsCreateRequest)
+    fun broadcastsCreateWithHttpInfo(broadcastsCreateRequest: BroadcastsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = broadcastsCreateRequestConfig(broadcastsCreateRequest = broadcastsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<BroadcastsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -177,12 +183,14 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * To obtain the request config of the operation broadcastsCreate
      *
      * @param broadcastsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun broadcastsCreateRequestConfig(broadcastsCreateRequest: BroadcastsCreateRequest) : RequestConfig<BroadcastsCreateRequest> {
+    fun broadcastsCreateRequestConfig(broadcastsCreateRequest: BroadcastsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<BroadcastsCreateRequest> {
         val localVariableBody = broadcastsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -345,6 +353,7 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param broadcastId 
      * @param broadcastsScheduleRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -354,8 +363,8 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun broadcastsSchedule(broadcastId: kotlin.String, broadcastsScheduleRequest: BroadcastsScheduleRequest) : kotlin.Any {
-        val localVarResponse = broadcastsScheduleWithHttpInfo(broadcastId = broadcastId, broadcastsScheduleRequest = broadcastsScheduleRequest)
+    fun broadcastsSchedule(broadcastId: kotlin.String, broadcastsScheduleRequest: BroadcastsScheduleRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = broadcastsScheduleWithHttpInfo(broadcastId = broadcastId, broadcastsScheduleRequest = broadcastsScheduleRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -378,14 +387,15 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param broadcastId 
      * @param broadcastsScheduleRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun broadcastsScheduleWithHttpInfo(broadcastId: kotlin.String, broadcastsScheduleRequest: BroadcastsScheduleRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = broadcastsScheduleRequestConfig(broadcastId = broadcastId, broadcastsScheduleRequest = broadcastsScheduleRequest)
+    fun broadcastsScheduleWithHttpInfo(broadcastId: kotlin.String, broadcastsScheduleRequest: BroadcastsScheduleRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = broadcastsScheduleRequestConfig(broadcastId = broadcastId, broadcastsScheduleRequest = broadcastsScheduleRequest, idempotencyKey = idempotencyKey)
 
         return request<BroadcastsScheduleRequest, kotlin.Any>(
             localVariableConfig
@@ -397,12 +407,14 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      *
      * @param broadcastId 
      * @param broadcastsScheduleRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun broadcastsScheduleRequestConfig(broadcastId: kotlin.String, broadcastsScheduleRequest: BroadcastsScheduleRequest) : RequestConfig<BroadcastsScheduleRequest> {
+    fun broadcastsScheduleRequestConfig(broadcastId: kotlin.String, broadcastsScheduleRequest: BroadcastsScheduleRequest, idempotencyKey: kotlin.String?) : RequestConfig<BroadcastsScheduleRequest> {
         val localVariableBody = broadcastsScheduleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -421,6 +433,7 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Email a broadcast to the creator’s own address only, marked as a test.
      * 
      * @param broadcastId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -430,8 +443,8 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun broadcastsTest(broadcastId: kotlin.String) : kotlin.Any {
-        val localVarResponse = broadcastsTestWithHttpInfo(broadcastId = broadcastId)
+    fun broadcastsTest(broadcastId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = broadcastsTestWithHttpInfo(broadcastId = broadcastId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -453,14 +466,15 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Email a broadcast to the creator’s own address only, marked as a test.
      * 
      * @param broadcastId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun broadcastsTestWithHttpInfo(broadcastId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = broadcastsTestRequestConfig(broadcastId = broadcastId)
+    fun broadcastsTestWithHttpInfo(broadcastId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = broadcastsTestRequestConfig(broadcastId = broadcastId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -471,12 +485,14 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * To obtain the request config of the operation broadcastsTest
      *
      * @param broadcastId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun broadcastsTestRequestConfig(broadcastId: kotlin.String) : RequestConfig<Unit> {
+    fun broadcastsTestRequestConfig(broadcastId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -495,6 +511,7 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param broadcastId 
      * @param broadcastsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -504,8 +521,8 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun broadcastsUpdate(broadcastId: kotlin.String, broadcastsUpdateRequest: BroadcastsUpdateRequest) : kotlin.Any {
-        val localVarResponse = broadcastsUpdateWithHttpInfo(broadcastId = broadcastId, broadcastsUpdateRequest = broadcastsUpdateRequest)
+    fun broadcastsUpdate(broadcastId: kotlin.String, broadcastsUpdateRequest: BroadcastsUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = broadcastsUpdateWithHttpInfo(broadcastId = broadcastId, broadcastsUpdateRequest = broadcastsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -528,14 +545,15 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param broadcastId 
      * @param broadcastsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun broadcastsUpdateWithHttpInfo(broadcastId: kotlin.String, broadcastsUpdateRequest: BroadcastsUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = broadcastsUpdateRequestConfig(broadcastId = broadcastId, broadcastsUpdateRequest = broadcastsUpdateRequest)
+    fun broadcastsUpdateWithHttpInfo(broadcastId: kotlin.String, broadcastsUpdateRequest: BroadcastsUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = broadcastsUpdateRequestConfig(broadcastId = broadcastId, broadcastsUpdateRequest = broadcastsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<BroadcastsUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -547,12 +565,14 @@ class BroadcastsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      *
      * @param broadcastId 
      * @param broadcastsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun broadcastsUpdateRequestConfig(broadcastId: kotlin.String, broadcastsUpdateRequest: BroadcastsUpdateRequest) : RequestConfig<BroadcastsUpdateRequest> {
+    fun broadcastsUpdateRequestConfig(broadcastId: kotlin.String, broadcastsUpdateRequest: BroadcastsUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<BroadcastsUpdateRequest> {
         val localVariableBody = broadcastsUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

@@ -53,6 +53,7 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * DELETE /me/avatar
      * Remove the avatar.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -62,8 +63,8 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun profileAvatarDelete() : kotlin.Any {
-        val localVarResponse = profileAvatarDeleteWithHttpInfo()
+    fun profileAvatarDelete(idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = profileAvatarDeleteWithHttpInfo(idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -84,14 +85,15 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * DELETE /me/avatar
      * Remove the avatar.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun profileAvatarDeleteWithHttpInfo() : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = profileAvatarDeleteRequestConfig()
+    fun profileAvatarDeleteWithHttpInfo(idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = profileAvatarDeleteRequestConfig(idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -101,12 +103,14 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
     /**
      * To obtain the request config of the operation profileAvatarDelete
      *
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun profileAvatarDeleteRequestConfig() : RequestConfig<Unit> {
+    fun profileAvatarDeleteRequestConfig(idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -124,6 +128,7 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Replace the avatar (multipart, part \&quot;file\&quot;).
      * 
      * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -133,8 +138,8 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun profileAvatarUpload(file: kotlin.String) : kotlin.Any {
-        val localVarResponse = profileAvatarUploadWithHttpInfo(file = file)
+    fun profileAvatarUpload(file: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = profileAvatarUploadWithHttpInfo(file = file, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -156,14 +161,15 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Replace the avatar (multipart, part \&quot;file\&quot;).
      * 
      * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun profileAvatarUploadWithHttpInfo(file: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = profileAvatarUploadRequestConfig(file = file)
+    fun profileAvatarUploadWithHttpInfo(file: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = profileAvatarUploadRequestConfig(file = file, idempotencyKey = idempotencyKey)
 
         return request<Map<String, PartConfig<*>>, kotlin.Any>(
             localVariableConfig
@@ -174,13 +180,15 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * To obtain the request config of the operation profileAvatarUpload
      *
      * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun profileAvatarUploadRequestConfig(file: kotlin.String) : RequestConfig<Map<String, PartConfig<*>>> {
+    fun profileAvatarUploadRequestConfig(file: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Map<String, PartConfig<*>>> {
         val localVariableBody = mapOf(
             "file" to PartConfig(body = file, headers = mutableMapOf()),)
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf("Content-Type" to "multipart/form-data")
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -338,6 +346,7 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Change the timezone or language. Name, bio and social links are PATCH /me.
      * 
      * @param profileSettingsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -347,8 +356,8 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun profileSettingsUpdate(profileSettingsUpdateRequest: ProfileSettingsUpdateRequest) : kotlin.Any {
-        val localVarResponse = profileSettingsUpdateWithHttpInfo(profileSettingsUpdateRequest = profileSettingsUpdateRequest)
+    fun profileSettingsUpdate(profileSettingsUpdateRequest: ProfileSettingsUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = profileSettingsUpdateWithHttpInfo(profileSettingsUpdateRequest = profileSettingsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -370,14 +379,15 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Change the timezone or language. Name, bio and social links are PATCH /me.
      * 
      * @param profileSettingsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun profileSettingsUpdateWithHttpInfo(profileSettingsUpdateRequest: ProfileSettingsUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = profileSettingsUpdateRequestConfig(profileSettingsUpdateRequest = profileSettingsUpdateRequest)
+    fun profileSettingsUpdateWithHttpInfo(profileSettingsUpdateRequest: ProfileSettingsUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = profileSettingsUpdateRequestConfig(profileSettingsUpdateRequest = profileSettingsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<ProfileSettingsUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -388,12 +398,14 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * To obtain the request config of the operation profileSettingsUpdate
      *
      * @param profileSettingsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun profileSettingsUpdateRequestConfig(profileSettingsUpdateRequest: ProfileSettingsUpdateRequest) : RequestConfig<ProfileSettingsUpdateRequest> {
+    fun profileSettingsUpdateRequestConfig(profileSettingsUpdateRequest: ProfileSettingsUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<ProfileSettingsUpdateRequest> {
         val localVariableBody = profileSettingsUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -412,6 +424,7 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Change the display name, bio or social links. Social links replace the whole set.
      * 
      * @param profileUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -421,8 +434,8 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun profileUpdate(profileUpdateRequest: ProfileUpdateRequest) : kotlin.Any {
-        val localVarResponse = profileUpdateWithHttpInfo(profileUpdateRequest = profileUpdateRequest)
+    fun profileUpdate(profileUpdateRequest: ProfileUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = profileUpdateWithHttpInfo(profileUpdateRequest = profileUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -444,14 +457,15 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Change the display name, bio or social links. Social links replace the whole set.
      * 
      * @param profileUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun profileUpdateWithHttpInfo(profileUpdateRequest: ProfileUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = profileUpdateRequestConfig(profileUpdateRequest = profileUpdateRequest)
+    fun profileUpdateWithHttpInfo(profileUpdateRequest: ProfileUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = profileUpdateRequestConfig(profileUpdateRequest = profileUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<ProfileUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -462,12 +476,14 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * To obtain the request config of the operation profileUpdate
      *
      * @param profileUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun profileUpdateRequestConfig(profileUpdateRequest: ProfileUpdateRequest) : RequestConfig<ProfileUpdateRequest> {
+    fun profileUpdateRequestConfig(profileUpdateRequest: ProfileUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<ProfileUpdateRequest> {
         val localVariableBody = profileUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -562,6 +578,7 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Change the username. The page moves to the new address and old links to it stop working.
      * 
      * @param profileUsernameUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -571,8 +588,8 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun profileUsernameUpdate(profileUsernameUpdateRequest: ProfileUsernameUpdateRequest) : kotlin.Any {
-        val localVarResponse = profileUsernameUpdateWithHttpInfo(profileUsernameUpdateRequest = profileUsernameUpdateRequest)
+    fun profileUsernameUpdate(profileUsernameUpdateRequest: ProfileUsernameUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = profileUsernameUpdateWithHttpInfo(profileUsernameUpdateRequest = profileUsernameUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -594,14 +611,15 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Change the username. The page moves to the new address and old links to it stop working.
      * 
      * @param profileUsernameUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun profileUsernameUpdateWithHttpInfo(profileUsernameUpdateRequest: ProfileUsernameUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = profileUsernameUpdateRequestConfig(profileUsernameUpdateRequest = profileUsernameUpdateRequest)
+    fun profileUsernameUpdateWithHttpInfo(profileUsernameUpdateRequest: ProfileUsernameUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = profileUsernameUpdateRequestConfig(profileUsernameUpdateRequest = profileUsernameUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<ProfileUsernameUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -612,12 +630,14 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * To obtain the request config of the operation profileUsernameUpdate
      *
      * @param profileUsernameUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun profileUsernameUpdateRequestConfig(profileUsernameUpdateRequest: ProfileUsernameUpdateRequest) : RequestConfig<ProfileUsernameUpdateRequest> {
+    fun profileUsernameUpdateRequestConfig(profileUsernameUpdateRequest: ProfileUsernameUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<ProfileUsernameUpdateRequest> {
         val localVariableBody = profileUsernameUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

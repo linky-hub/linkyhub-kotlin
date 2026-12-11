@@ -130,6 +130,7 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param teamsBrandingUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -139,8 +140,8 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsBrandingUpdate(teamId: kotlin.String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest) : kotlin.Any {
-        val localVarResponse = teamsBrandingUpdateWithHttpInfo(teamId = teamId, teamsBrandingUpdateRequest = teamsBrandingUpdateRequest)
+    fun teamsBrandingUpdate(teamId: kotlin.String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = teamsBrandingUpdateWithHttpInfo(teamId = teamId, teamsBrandingUpdateRequest = teamsBrandingUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -163,14 +164,15 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param teamsBrandingUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsBrandingUpdateWithHttpInfo(teamId: kotlin.String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = teamsBrandingUpdateRequestConfig(teamId = teamId, teamsBrandingUpdateRequest = teamsBrandingUpdateRequest)
+    fun teamsBrandingUpdateWithHttpInfo(teamId: kotlin.String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = teamsBrandingUpdateRequestConfig(teamId = teamId, teamsBrandingUpdateRequest = teamsBrandingUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<TeamsBrandingUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -182,12 +184,14 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param teamId 
      * @param teamsBrandingUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun teamsBrandingUpdateRequestConfig(teamId: kotlin.String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest) : RequestConfig<TeamsBrandingUpdateRequest> {
+    fun teamsBrandingUpdateRequestConfig(teamId: kotlin.String, teamsBrandingUpdateRequest: TeamsBrandingUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<TeamsBrandingUpdateRequest> {
         val localVariableBody = teamsBrandingUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -206,6 +210,7 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Create a team, owned by the creator (Business).
      * 
      * @param teamsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -215,8 +220,8 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsCreate(teamsCreateRequest: TeamsCreateRequest) : kotlin.Any {
-        val localVarResponse = teamsCreateWithHttpInfo(teamsCreateRequest = teamsCreateRequest)
+    fun teamsCreate(teamsCreateRequest: TeamsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = teamsCreateWithHttpInfo(teamsCreateRequest = teamsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -238,14 +243,15 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Create a team, owned by the creator (Business).
      * 
      * @param teamsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsCreateWithHttpInfo(teamsCreateRequest: TeamsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = teamsCreateRequestConfig(teamsCreateRequest = teamsCreateRequest)
+    fun teamsCreateWithHttpInfo(teamsCreateRequest: TeamsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = teamsCreateRequestConfig(teamsCreateRequest = teamsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<TeamsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -256,12 +262,14 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation teamsCreate
      *
      * @param teamsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun teamsCreateRequestConfig(teamsCreateRequest: TeamsCreateRequest) : RequestConfig<TeamsCreateRequest> {
+    fun teamsCreateRequestConfig(teamsCreateRequest: TeamsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<TeamsCreateRequest> {
         val localVariableBody = teamsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -280,6 +288,7 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Delete a team. Its profiles survive, detached from it.
      * 
      * @param teamId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -289,8 +298,8 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsDelete(teamId: kotlin.String) : kotlin.Any {
-        val localVarResponse = teamsDeleteWithHttpInfo(teamId = teamId)
+    fun teamsDelete(teamId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = teamsDeleteWithHttpInfo(teamId = teamId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -312,14 +321,15 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Delete a team. Its profiles survive, detached from it.
      * 
      * @param teamId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsDeleteWithHttpInfo(teamId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = teamsDeleteRequestConfig(teamId = teamId)
+    fun teamsDeleteWithHttpInfo(teamId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = teamsDeleteRequestConfig(teamId = teamId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -330,12 +340,14 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation teamsDelete
      *
      * @param teamId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun teamsDeleteRequestConfig(teamId: kotlin.String) : RequestConfig<Unit> {
+    fun teamsDeleteRequestConfig(teamId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -427,6 +439,7 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param teamsInvitesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -436,8 +449,8 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsInvitesCreate(teamId: kotlin.String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest) : kotlin.Any {
-        val localVarResponse = teamsInvitesCreateWithHttpInfo(teamId = teamId, teamsInvitesCreateRequest = teamsInvitesCreateRequest)
+    fun teamsInvitesCreate(teamId: kotlin.String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = teamsInvitesCreateWithHttpInfo(teamId = teamId, teamsInvitesCreateRequest = teamsInvitesCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -460,14 +473,15 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param teamsInvitesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsInvitesCreateWithHttpInfo(teamId: kotlin.String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = teamsInvitesCreateRequestConfig(teamId = teamId, teamsInvitesCreateRequest = teamsInvitesCreateRequest)
+    fun teamsInvitesCreateWithHttpInfo(teamId: kotlin.String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = teamsInvitesCreateRequestConfig(teamId = teamId, teamsInvitesCreateRequest = teamsInvitesCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<TeamsInvitesCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -479,12 +493,14 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param teamId 
      * @param teamsInvitesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun teamsInvitesCreateRequestConfig(teamId: kotlin.String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest) : RequestConfig<TeamsInvitesCreateRequest> {
+    fun teamsInvitesCreateRequestConfig(teamId: kotlin.String, teamsInvitesCreateRequest: TeamsInvitesCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<TeamsInvitesCreateRequest> {
         val localVariableBody = teamsInvitesCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -504,6 +520,7 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param inviteId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -513,8 +530,8 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsInvitesDelete(teamId: kotlin.String, inviteId: kotlin.String) : kotlin.Any {
-        val localVarResponse = teamsInvitesDeleteWithHttpInfo(teamId = teamId, inviteId = inviteId)
+    fun teamsInvitesDelete(teamId: kotlin.String, inviteId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = teamsInvitesDeleteWithHttpInfo(teamId = teamId, inviteId = inviteId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -537,14 +554,15 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param inviteId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsInvitesDeleteWithHttpInfo(teamId: kotlin.String, inviteId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = teamsInvitesDeleteRequestConfig(teamId = teamId, inviteId = inviteId)
+    fun teamsInvitesDeleteWithHttpInfo(teamId: kotlin.String, inviteId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = teamsInvitesDeleteRequestConfig(teamId = teamId, inviteId = inviteId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -556,12 +574,14 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param teamId 
      * @param inviteId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun teamsInvitesDeleteRequestConfig(teamId: kotlin.String, inviteId: kotlin.String) : RequestConfig<Unit> {
+    fun teamsInvitesDeleteRequestConfig(teamId: kotlin.String, inviteId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -650,6 +670,7 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param memberUserId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -659,8 +680,8 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsMembersDelete(teamId: kotlin.String, memberUserId: kotlin.String) : kotlin.Any {
-        val localVarResponse = teamsMembersDeleteWithHttpInfo(teamId = teamId, memberUserId = memberUserId)
+    fun teamsMembersDelete(teamId: kotlin.String, memberUserId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = teamsMembersDeleteWithHttpInfo(teamId = teamId, memberUserId = memberUserId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -683,14 +704,15 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param memberUserId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsMembersDeleteWithHttpInfo(teamId: kotlin.String, memberUserId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = teamsMembersDeleteRequestConfig(teamId = teamId, memberUserId = memberUserId)
+    fun teamsMembersDeleteWithHttpInfo(teamId: kotlin.String, memberUserId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = teamsMembersDeleteRequestConfig(teamId = teamId, memberUserId = memberUserId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -702,12 +724,14 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param teamId 
      * @param memberUserId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun teamsMembersDeleteRequestConfig(teamId: kotlin.String, memberUserId: kotlin.String) : RequestConfig<Unit> {
+    fun teamsMembersDeleteRequestConfig(teamId: kotlin.String, memberUserId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -727,6 +751,7 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * @param teamId 
      * @param memberUserId 
      * @param teamsMembersUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -736,8 +761,8 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsMembersUpdate(teamId: kotlin.String, memberUserId: kotlin.String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest) : kotlin.Any {
-        val localVarResponse = teamsMembersUpdateWithHttpInfo(teamId = teamId, memberUserId = memberUserId, teamsMembersUpdateRequest = teamsMembersUpdateRequest)
+    fun teamsMembersUpdate(teamId: kotlin.String, memberUserId: kotlin.String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = teamsMembersUpdateWithHttpInfo(teamId = teamId, memberUserId = memberUserId, teamsMembersUpdateRequest = teamsMembersUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -761,14 +786,15 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * @param teamId 
      * @param memberUserId 
      * @param teamsMembersUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsMembersUpdateWithHttpInfo(teamId: kotlin.String, memberUserId: kotlin.String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = teamsMembersUpdateRequestConfig(teamId = teamId, memberUserId = memberUserId, teamsMembersUpdateRequest = teamsMembersUpdateRequest)
+    fun teamsMembersUpdateWithHttpInfo(teamId: kotlin.String, memberUserId: kotlin.String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = teamsMembersUpdateRequestConfig(teamId = teamId, memberUserId = memberUserId, teamsMembersUpdateRequest = teamsMembersUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<TeamsMembersUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -781,12 +807,14 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * @param teamId 
      * @param memberUserId 
      * @param teamsMembersUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun teamsMembersUpdateRequestConfig(teamId: kotlin.String, memberUserId: kotlin.String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest) : RequestConfig<TeamsMembersUpdateRequest> {
+    fun teamsMembersUpdateRequestConfig(teamId: kotlin.String, memberUserId: kotlin.String, teamsMembersUpdateRequest: TeamsMembersUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<TeamsMembersUpdateRequest> {
         val localVariableBody = teamsMembersUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -806,6 +834,7 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param teamsProfilesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -815,8 +844,8 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsProfilesCreate(teamId: kotlin.String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest) : kotlin.Any {
-        val localVarResponse = teamsProfilesCreateWithHttpInfo(teamId = teamId, teamsProfilesCreateRequest = teamsProfilesCreateRequest)
+    fun teamsProfilesCreate(teamId: kotlin.String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = teamsProfilesCreateWithHttpInfo(teamId = teamId, teamsProfilesCreateRequest = teamsProfilesCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -839,14 +868,15 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param teamsProfilesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsProfilesCreateWithHttpInfo(teamId: kotlin.String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = teamsProfilesCreateRequestConfig(teamId = teamId, teamsProfilesCreateRequest = teamsProfilesCreateRequest)
+    fun teamsProfilesCreateWithHttpInfo(teamId: kotlin.String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = teamsProfilesCreateRequestConfig(teamId = teamId, teamsProfilesCreateRequest = teamsProfilesCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<TeamsProfilesCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -858,12 +888,14 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param teamId 
      * @param teamsProfilesCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun teamsProfilesCreateRequestConfig(teamId: kotlin.String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest) : RequestConfig<TeamsProfilesCreateRequest> {
+    fun teamsProfilesCreateRequestConfig(teamId: kotlin.String, teamsProfilesCreateRequest: TeamsProfilesCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<TeamsProfilesCreateRequest> {
         val localVariableBody = teamsProfilesCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -956,6 +988,7 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param teamsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -965,8 +998,8 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsUpdate(teamId: kotlin.String, teamsCreateRequest: TeamsCreateRequest) : kotlin.Any {
-        val localVarResponse = teamsUpdateWithHttpInfo(teamId = teamId, teamsCreateRequest = teamsCreateRequest)
+    fun teamsUpdate(teamId: kotlin.String, teamsCreateRequest: TeamsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = teamsUpdateWithHttpInfo(teamId = teamId, teamsCreateRequest = teamsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -989,14 +1022,15 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param teamId 
      * @param teamsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsUpdateWithHttpInfo(teamId: kotlin.String, teamsCreateRequest: TeamsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = teamsUpdateRequestConfig(teamId = teamId, teamsCreateRequest = teamsCreateRequest)
+    fun teamsUpdateWithHttpInfo(teamId: kotlin.String, teamsCreateRequest: TeamsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = teamsUpdateRequestConfig(teamId = teamId, teamsCreateRequest = teamsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<TeamsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -1008,12 +1042,14 @@ class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param teamId 
      * @param teamsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun teamsUpdateRequestConfig(teamId: kotlin.String, teamsCreateRequest: TeamsCreateRequest) : RequestConfig<TeamsCreateRequest> {
+    fun teamsUpdateRequestConfig(teamId: kotlin.String, teamsCreateRequest: TeamsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<TeamsCreateRequest> {
         val localVariableBody = teamsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

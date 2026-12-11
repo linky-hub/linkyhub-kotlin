@@ -19,6 +19,7 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
+import net.linkyhub.kotlin.models.PrintOnDemandConnectRequest
 import net.linkyhub.kotlin.models.ProfileGetDefaultResponse
 
 import com.squareup.moshi.Json
@@ -46,9 +47,11 @@ class PrintOnDemandApi(basePath: kotlin.String = defaultBasePath, client: Call.F
     }
 
     /**
-     * DELETE /print-on-demand
-     * Disconnect the print provider and delete the products it created.
+     * PUT /print-on-demand
+     * Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
      * 
+     * @param printOnDemandConnectRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -58,8 +61,85 @@ class PrintOnDemandApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun printOnDemandDisconnect() : kotlin.Any {
-        val localVarResponse = printOnDemandDisconnectWithHttpInfo()
+    fun printOnDemandConnect(printOnDemandConnectRequest: PrintOnDemandConnectRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = printOnDemandConnectWithHttpInfo(printOnDemandConnectRequest = printOnDemandConnectRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /print-on-demand
+     * Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+     * 
+     * @param printOnDemandConnectRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun printOnDemandConnectWithHttpInfo(printOnDemandConnectRequest: PrintOnDemandConnectRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = printOnDemandConnectRequestConfig(printOnDemandConnectRequest = printOnDemandConnectRequest, idempotencyKey = idempotencyKey)
+
+        return request<PrintOnDemandConnectRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation printOnDemandConnect
+     *
+     * @param printOnDemandConnectRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun printOnDemandConnectRequestConfig(printOnDemandConnectRequest: PrintOnDemandConnectRequest, idempotencyKey: kotlin.String?) : RequestConfig<PrintOnDemandConnectRequest> {
+        val localVariableBody = printOnDemandConnectRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/print-on-demand",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * DELETE /print-on-demand
+     * Disconnect the print provider and delete the products it created.
+     * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun printOnDemandDisconnect(idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = printOnDemandDisconnectWithHttpInfo(idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -80,14 +160,15 @@ class PrintOnDemandApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * DELETE /print-on-demand
      * Disconnect the print provider and delete the products it created.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun printOnDemandDisconnectWithHttpInfo() : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = printOnDemandDisconnectRequestConfig()
+    fun printOnDemandDisconnectWithHttpInfo(idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = printOnDemandDisconnectRequestConfig(idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -97,12 +178,14 @@ class PrintOnDemandApi(basePath: kotlin.String = defaultBasePath, client: Call.F
     /**
      * To obtain the request config of the operation printOnDemandDisconnect
      *
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun printOnDemandDisconnectRequestConfig() : RequestConfig<Unit> {
+    fun printOnDemandDisconnectRequestConfig(idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -189,6 +272,7 @@ class PrintOnDemandApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * POST /print-on-demand/sync
      * Pull the print provider’s catalogue into products, updating ones already synced.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -198,8 +282,8 @@ class PrintOnDemandApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun printOnDemandSync() : kotlin.Any {
-        val localVarResponse = printOnDemandSyncWithHttpInfo()
+    fun printOnDemandSync(idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = printOnDemandSyncWithHttpInfo(idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -220,14 +304,15 @@ class PrintOnDemandApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * POST /print-on-demand/sync
      * Pull the print provider’s catalogue into products, updating ones already synced.
      * 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun printOnDemandSyncWithHttpInfo() : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = printOnDemandSyncRequestConfig()
+    fun printOnDemandSyncWithHttpInfo(idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = printOnDemandSyncRequestConfig(idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -237,12 +322,14 @@ class PrintOnDemandApi(basePath: kotlin.String = defaultBasePath, client: Call.F
     /**
      * To obtain the request config of the operation printOnDemandSync
      *
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun printOnDemandSyncRequestConfig() : RequestConfig<Unit> {
+    fun printOnDemandSyncRequestConfig(idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

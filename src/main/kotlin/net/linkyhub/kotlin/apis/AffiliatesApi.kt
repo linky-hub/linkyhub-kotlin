@@ -123,6 +123,7 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
      * 
      * @param affiliateId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -132,8 +133,8 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun affiliatesMarkPaid(affiliateId: kotlin.String) : kotlin.Any {
-        val localVarResponse = affiliatesMarkPaidWithHttpInfo(affiliateId = affiliateId)
+    fun affiliatesMarkPaid(affiliateId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = affiliatesMarkPaidWithHttpInfo(affiliateId = affiliateId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -155,14 +156,15 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
      * 
      * @param affiliateId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun affiliatesMarkPaidWithHttpInfo(affiliateId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = affiliatesMarkPaidRequestConfig(affiliateId = affiliateId)
+    fun affiliatesMarkPaidWithHttpInfo(affiliateId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = affiliatesMarkPaidRequestConfig(affiliateId = affiliateId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -173,12 +175,14 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * To obtain the request config of the operation affiliatesMarkPaid
      *
      * @param affiliateId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun affiliatesMarkPaidRequestConfig(affiliateId: kotlin.String) : RequestConfig<Unit> {
+    fun affiliatesMarkPaidRequestConfig(affiliateId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -266,6 +270,7 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
      * 
      * @param affiliatesProgramSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -275,8 +280,8 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun affiliatesProgramSet(affiliatesProgramSetRequest: AffiliatesProgramSetRequest) : kotlin.Any {
-        val localVarResponse = affiliatesProgramSetWithHttpInfo(affiliatesProgramSetRequest = affiliatesProgramSetRequest)
+    fun affiliatesProgramSet(affiliatesProgramSetRequest: AffiliatesProgramSetRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = affiliatesProgramSetWithHttpInfo(affiliatesProgramSetRequest = affiliatesProgramSetRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -298,14 +303,15 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
      * 
      * @param affiliatesProgramSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun affiliatesProgramSetWithHttpInfo(affiliatesProgramSetRequest: AffiliatesProgramSetRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = affiliatesProgramSetRequestConfig(affiliatesProgramSetRequest = affiliatesProgramSetRequest)
+    fun affiliatesProgramSetWithHttpInfo(affiliatesProgramSetRequest: AffiliatesProgramSetRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = affiliatesProgramSetRequestConfig(affiliatesProgramSetRequest = affiliatesProgramSetRequest, idempotencyKey = idempotencyKey)
 
         return request<AffiliatesProgramSetRequest, kotlin.Any>(
             localVariableConfig
@@ -316,12 +322,14 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * To obtain the request config of the operation affiliatesProgramSet
      *
      * @param affiliatesProgramSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun affiliatesProgramSetRequestConfig(affiliatesProgramSetRequest: AffiliatesProgramSetRequest) : RequestConfig<AffiliatesProgramSetRequest> {
+    fun affiliatesProgramSetRequestConfig(affiliatesProgramSetRequest: AffiliatesProgramSetRequest, idempotencyKey: kotlin.String?) : RequestConfig<AffiliatesProgramSetRequest> {
         val localVariableBody = affiliatesProgramSetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -341,6 +349,7 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param affiliateId 
      * @param affiliatesUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -350,8 +359,8 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun affiliatesUpdate(affiliateId: kotlin.String, affiliatesUpdateRequest: AffiliatesUpdateRequest) : kotlin.Any {
-        val localVarResponse = affiliatesUpdateWithHttpInfo(affiliateId = affiliateId, affiliatesUpdateRequest = affiliatesUpdateRequest)
+    fun affiliatesUpdate(affiliateId: kotlin.String, affiliatesUpdateRequest: AffiliatesUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = affiliatesUpdateWithHttpInfo(affiliateId = affiliateId, affiliatesUpdateRequest = affiliatesUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -374,14 +383,15 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param affiliateId 
      * @param affiliatesUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun affiliatesUpdateWithHttpInfo(affiliateId: kotlin.String, affiliatesUpdateRequest: AffiliatesUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = affiliatesUpdateRequestConfig(affiliateId = affiliateId, affiliatesUpdateRequest = affiliatesUpdateRequest)
+    fun affiliatesUpdateWithHttpInfo(affiliateId: kotlin.String, affiliatesUpdateRequest: AffiliatesUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = affiliatesUpdateRequestConfig(affiliateId = affiliateId, affiliatesUpdateRequest = affiliatesUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<AffiliatesUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -393,12 +403,14 @@ class AffiliatesApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      *
      * @param affiliateId 
      * @param affiliatesUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun affiliatesUpdateRequestConfig(affiliateId: kotlin.String, affiliatesUpdateRequest: AffiliatesUpdateRequest) : RequestConfig<AffiliatesUpdateRequest> {
+    fun affiliatesUpdateRequestConfig(affiliateId: kotlin.String, affiliatesUpdateRequest: AffiliatesUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<AffiliatesUpdateRequest> {
         val localVariableBody = affiliatesUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

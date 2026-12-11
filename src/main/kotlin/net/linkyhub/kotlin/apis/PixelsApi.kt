@@ -73,6 +73,7 @@ class PixelsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Remove a provider’s pixel from the page.
      * 
      * @param provider 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -82,8 +83,8 @@ class PixelsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun pixelsDelete(provider: ProviderPixelsDelete) : kotlin.Any {
-        val localVarResponse = pixelsDeleteWithHttpInfo(provider = provider)
+    fun pixelsDelete(provider: ProviderPixelsDelete, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pixelsDeleteWithHttpInfo(provider = provider, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -105,14 +106,15 @@ class PixelsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * Remove a provider’s pixel from the page.
      * 
      * @param provider 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun pixelsDeleteWithHttpInfo(provider: ProviderPixelsDelete) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = pixelsDeleteRequestConfig(provider = provider)
+    fun pixelsDeleteWithHttpInfo(provider: ProviderPixelsDelete, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pixelsDeleteRequestConfig(provider = provider, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -123,12 +125,14 @@ class PixelsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * To obtain the request config of the operation pixelsDelete
      *
      * @param provider 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun pixelsDeleteRequestConfig(provider: ProviderPixelsDelete) : RequestConfig<Unit> {
+    fun pixelsDeleteRequestConfig(provider: ProviderPixelsDelete, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -238,6 +242,7 @@ class PixelsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param provider 
      * @param pixelsSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -247,8 +252,8 @@ class PixelsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun pixelsSet(provider: ProviderPixelsSet, pixelsSetRequest: PixelsSetRequest) : kotlin.Any {
-        val localVarResponse = pixelsSetWithHttpInfo(provider = provider, pixelsSetRequest = pixelsSetRequest)
+    fun pixelsSet(provider: ProviderPixelsSet, pixelsSetRequest: PixelsSetRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = pixelsSetWithHttpInfo(provider = provider, pixelsSetRequest = pixelsSetRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -271,14 +276,15 @@ class PixelsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * 
      * @param provider 
      * @param pixelsSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun pixelsSetWithHttpInfo(provider: ProviderPixelsSet, pixelsSetRequest: PixelsSetRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = pixelsSetRequestConfig(provider = provider, pixelsSetRequest = pixelsSetRequest)
+    fun pixelsSetWithHttpInfo(provider: ProviderPixelsSet, pixelsSetRequest: PixelsSetRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = pixelsSetRequestConfig(provider = provider, pixelsSetRequest = pixelsSetRequest, idempotencyKey = idempotencyKey)
 
         return request<PixelsSetRequest, kotlin.Any>(
             localVariableConfig
@@ -290,12 +296,14 @@ class PixelsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      *
      * @param provider 
      * @param pixelsSetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun pixelsSetRequestConfig(provider: ProviderPixelsSet, pixelsSetRequest: PixelsSetRequest) : RequestConfig<PixelsSetRequest> {
+    fun pixelsSetRequestConfig(provider: ProviderPixelsSet, pixelsSetRequest: PixelsSetRequest, idempotencyKey: kotlin.String?) : RequestConfig<PixelsSetRequest> {
         val localVariableBody = pixelsSetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

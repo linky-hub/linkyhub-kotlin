@@ -122,6 +122,7 @@ class BookingsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
      * 
      * @param bookingsAvailabilitySetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -131,8 +132,8 @@ class BookingsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun bookingsAvailabilitySet(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest) : kotlin.Any {
-        val localVarResponse = bookingsAvailabilitySetWithHttpInfo(bookingsAvailabilitySetRequest = bookingsAvailabilitySetRequest)
+    fun bookingsAvailabilitySet(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = bookingsAvailabilitySetWithHttpInfo(bookingsAvailabilitySetRequest = bookingsAvailabilitySetRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -154,14 +155,15 @@ class BookingsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
      * 
      * @param bookingsAvailabilitySetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun bookingsAvailabilitySetWithHttpInfo(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = bookingsAvailabilitySetRequestConfig(bookingsAvailabilitySetRequest = bookingsAvailabilitySetRequest)
+    fun bookingsAvailabilitySetWithHttpInfo(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = bookingsAvailabilitySetRequestConfig(bookingsAvailabilitySetRequest = bookingsAvailabilitySetRequest, idempotencyKey = idempotencyKey)
 
         return request<BookingsAvailabilitySetRequest, kotlin.Any>(
             localVariableConfig
@@ -172,12 +174,14 @@ class BookingsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * To obtain the request config of the operation bookingsAvailabilitySet
      *
      * @param bookingsAvailabilitySetRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun bookingsAvailabilitySetRequestConfig(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest) : RequestConfig<BookingsAvailabilitySetRequest> {
+    fun bookingsAvailabilitySetRequestConfig(bookingsAvailabilitySetRequest: BookingsAvailabilitySetRequest, idempotencyKey: kotlin.String?) : RequestConfig<BookingsAvailabilitySetRequest> {
         val localVariableBody = bookingsAvailabilitySetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

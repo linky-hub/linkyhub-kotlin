@@ -16,7 +16,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="eventsCancel"></a>
 # **eventsCancel**
-> kotlin.Any eventsCancel(eventId)
+> kotlin.Any eventsCancel(eventId, idempotencyKey)
 
 Mark an event cancelled. Use this instead of delete once people have registered.
 
@@ -28,8 +28,9 @@ Mark an event cancelled. Use this instead of delete once people have registered.
 
 val apiInstance = EventsApi()
 val eventId : kotlin.String = eventId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.eventsCancel(eventId)
+    val result : kotlin.Any = apiInstance.eventsCancel(eventId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling EventsApi#eventsCancel")
@@ -41,9 +42,10 @@ try {
 ```
 
 ### Parameters
+| **eventId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **eventId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -64,7 +66,7 @@ Configure atlas:
 
 <a id="eventsCreate"></a>
 # **eventsCreate**
-> kotlin.Any eventsCreate(eventsCreateRequest)
+> kotlin.Any eventsCreate(eventsCreateRequest, idempotencyKey)
 
 Create an event. Drafts are private until published.
 
@@ -76,8 +78,9 @@ Create an event. Drafts are private until published.
 
 val apiInstance = EventsApi()
 val eventsCreateRequest : EventsCreateRequest =  // EventsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.eventsCreate(eventsCreateRequest)
+    val result : kotlin.Any = apiInstance.eventsCreate(eventsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling EventsApi#eventsCreate")
@@ -89,9 +92,10 @@ try {
 ```
 
 ### Parameters
+| **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -112,7 +116,7 @@ Configure atlas:
 
 <a id="eventsDelete"></a>
 # **eventsDelete**
-> kotlin.Any eventsDelete(eventId)
+> kotlin.Any eventsDelete(eventId, idempotencyKey)
 
 Delete an event.
 
@@ -124,8 +128,9 @@ Delete an event.
 
 val apiInstance = EventsApi()
 val eventId : kotlin.String = eventId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.eventsDelete(eventId)
+    val result : kotlin.Any = apiInstance.eventsDelete(eventId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling EventsApi#eventsDelete")
@@ -137,9 +142,10 @@ try {
 ```
 
 ### Parameters
+| **eventId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **eventId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -301,7 +307,7 @@ Configure atlas:
 
 <a id="eventsStatus"></a>
 # **eventsStatus**
-> kotlin.Any eventsStatus(eventId, eventsStatusRequest)
+> kotlin.Any eventsStatus(eventId, eventsStatusRequest, idempotencyKey)
 
 Publish, go live, end or cancel an event, without resending its details.
 
@@ -314,8 +320,9 @@ Publish, go live, end or cancel an event, without resending its details.
 val apiInstance = EventsApi()
 val eventId : kotlin.String = eventId_example // kotlin.String | 
 val eventsStatusRequest : EventsStatusRequest =  // EventsStatusRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.eventsStatus(eventId, eventsStatusRequest)
+    val result : kotlin.Any = apiInstance.eventsStatus(eventId, eventsStatusRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling EventsApi#eventsStatus")
@@ -328,9 +335,10 @@ try {
 
 ### Parameters
 | **eventId** | **kotlin.String**|  | |
+| **eventsStatusRequest** | [**EventsStatusRequest**](EventsStatusRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **eventsStatusRequest** | [**EventsStatusRequest**](EventsStatusRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -351,7 +359,7 @@ Configure atlas:
 
 <a id="eventsUpdate"></a>
 # **eventsUpdate**
-> kotlin.Any eventsUpdate(eventId, eventsCreateRequest)
+> kotlin.Any eventsUpdate(eventId, eventsCreateRequest, idempotencyKey)
 
 Replace an event’s details. Registrants see the change immediately.
 
@@ -364,8 +372,9 @@ Replace an event’s details. Registrants see the change immediately.
 val apiInstance = EventsApi()
 val eventId : kotlin.String = eventId_example // kotlin.String | 
 val eventsCreateRequest : EventsCreateRequest =  // EventsCreateRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.eventsUpdate(eventId, eventsCreateRequest)
+    val result : kotlin.Any = apiInstance.eventsUpdate(eventId, eventsCreateRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling EventsApi#eventsUpdate")
@@ -378,9 +387,10 @@ try {
 
 ### Parameters
 | **eventId** | **kotlin.String**|  | |
+| **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

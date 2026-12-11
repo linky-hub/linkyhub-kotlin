@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="socialConnect"></a>
 # **socialConnect**
-> kotlin.Any socialConnect(socialConnectRequest)
+> kotlin.Any socialConnect(socialConnectRequest, idempotencyKey)
 
 Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
 
@@ -24,8 +24,9 @@ Connect a public profile by handle. It is synced once straight away; a handle th
 
 val apiInstance = SocialApi()
 val socialConnectRequest : SocialConnectRequest =  // SocialConnectRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.socialConnect(socialConnectRequest)
+    val result : kotlin.Any = apiInstance.socialConnect(socialConnectRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SocialApi#socialConnect")
@@ -37,9 +38,10 @@ try {
 ```
 
 ### Parameters
+| **socialConnectRequest** | [**SocialConnectRequest**](SocialConnectRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **socialConnectRequest** | [**SocialConnectRequest**](SocialConnectRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -60,7 +62,7 @@ Configure atlas:
 
 <a id="socialDisconnect"></a>
 # **socialDisconnect**
-> kotlin.Any socialDisconnect(accountId)
+> kotlin.Any socialDisconnect(accountId, idempotencyKey)
 
 Remove a connected account and its synced posts.
 
@@ -72,8 +74,9 @@ Remove a connected account and its synced posts.
 
 val apiInstance = SocialApi()
 val accountId : kotlin.String = accountId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.socialDisconnect(accountId)
+    val result : kotlin.Any = apiInstance.socialDisconnect(accountId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SocialApi#socialDisconnect")
@@ -85,9 +88,10 @@ try {
 ```
 
 ### Parameters
+| **accountId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **accountId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -153,7 +157,7 @@ Configure atlas:
 
 <a id="socialSync"></a>
 # **socialSync**
-> kotlin.Any socialSync(accountId)
+> kotlin.Any socialSync(accountId, idempotencyKey)
 
 Refresh a connected account now. It also refreshes hourly on its own.
 
@@ -165,8 +169,9 @@ Refresh a connected account now. It also refreshes hourly on its own.
 
 val apiInstance = SocialApi()
 val accountId : kotlin.String = accountId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.socialSync(accountId)
+    val result : kotlin.Any = apiInstance.socialSync(accountId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SocialApi#socialSync")
@@ -178,9 +183,10 @@ try {
 ```
 
 ### Parameters
+| **accountId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **accountId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

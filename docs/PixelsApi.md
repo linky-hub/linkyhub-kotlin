@@ -11,7 +11,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="pixelsDelete"></a>
 # **pixelsDelete**
-> kotlin.Any pixelsDelete(provider)
+> kotlin.Any pixelsDelete(provider, idempotencyKey)
 
 Remove a provider’s pixel from the page.
 
@@ -23,8 +23,9 @@ Remove a provider’s pixel from the page.
 
 val apiInstance = PixelsApi()
 val provider : kotlin.String = provider_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.pixelsDelete(provider)
+    val result : kotlin.Any = apiInstance.pixelsDelete(provider, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling PixelsApi#pixelsDelete")
@@ -36,9 +37,10 @@ try {
 ```
 
 ### Parameters
+| **provider** | **kotlin.String**|  | [enum: META, GA4, TIKTOK, PINTEREST, SNAP, LINKEDIN] |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **provider** | **kotlin.String**|  | [enum: META, GA4, TIKTOK, PINTEREST, SNAP, LINKEDIN] |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -104,7 +106,7 @@ Configure atlas:
 
 <a id="pixelsSet"></a>
 # **pixelsSet**
-> kotlin.Any pixelsSet(provider, pixelsSetRequest)
+> kotlin.Any pixelsSet(provider, pixelsSetRequest, idempotencyKey)
 
 Add or change a provider’s pixel id (paid plans). An empty id removes it.
 
@@ -117,8 +119,9 @@ Add or change a provider’s pixel id (paid plans). An empty id removes it.
 val apiInstance = PixelsApi()
 val provider : kotlin.String = provider_example // kotlin.String | 
 val pixelsSetRequest : PixelsSetRequest =  // PixelsSetRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.pixelsSet(provider, pixelsSetRequest)
+    val result : kotlin.Any = apiInstance.pixelsSet(provider, pixelsSetRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling PixelsApi#pixelsSet")
@@ -131,9 +134,10 @@ try {
 
 ### Parameters
 | **provider** | **kotlin.String**|  | [enum: META, GA4, TIKTOK, PINTEREST, SNAP, LINKEDIN] |
+| **pixelsSetRequest** | [**PixelsSetRequest**](PixelsSetRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **pixelsSetRequest** | [**PixelsSetRequest**](PixelsSetRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

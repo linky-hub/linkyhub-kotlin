@@ -55,6 +55,7 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Draft a text broadcast to the text list.
      * 
      * @param textsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -64,8 +65,8 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun textsCreate(textsCreateRequest: TextsCreateRequest) : kotlin.Any {
-        val localVarResponse = textsCreateWithHttpInfo(textsCreateRequest = textsCreateRequest)
+    fun textsCreate(textsCreateRequest: TextsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = textsCreateWithHttpInfo(textsCreateRequest = textsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -87,14 +88,15 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Draft a text broadcast to the text list.
      * 
      * @param textsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun textsCreateWithHttpInfo(textsCreateRequest: TextsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = textsCreateRequestConfig(textsCreateRequest = textsCreateRequest)
+    fun textsCreateWithHttpInfo(textsCreateRequest: TextsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = textsCreateRequestConfig(textsCreateRequest = textsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<TextsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -105,12 +107,14 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation textsCreate
      *
      * @param textsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun textsCreateRequestConfig(textsCreateRequest: TextsCreateRequest) : RequestConfig<TextsCreateRequest> {
+    fun textsCreateRequestConfig(textsCreateRequest: TextsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<TextsCreateRequest> {
         val localVariableBody = textsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -129,6 +133,7 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Delete a text broadcast that has not been sent. Sent ones stay as a record.
      * 
      * @param textId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -138,8 +143,8 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun textsDelete(textId: kotlin.String) : kotlin.Any {
-        val localVarResponse = textsDeleteWithHttpInfo(textId = textId)
+    fun textsDelete(textId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = textsDeleteWithHttpInfo(textId = textId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -161,14 +166,15 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Delete a text broadcast that has not been sent. Sent ones stay as a record.
      * 
      * @param textId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun textsDeleteWithHttpInfo(textId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = textsDeleteRequestConfig(textId = textId)
+    fun textsDeleteWithHttpInfo(textId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = textsDeleteRequestConfig(textId = textId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -179,12 +185,14 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation textsDelete
      *
      * @param textId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun textsDeleteRequestConfig(textId: kotlin.String) : RequestConfig<Unit> {
+    fun textsDeleteRequestConfig(textId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -272,6 +280,7 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * How many SMS segments a message takes, before anything is saved.
      * 
      * @param textsMeasureRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -281,8 +290,8 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun textsMeasure(textsMeasureRequest: TextsMeasureRequest) : kotlin.Any {
-        val localVarResponse = textsMeasureWithHttpInfo(textsMeasureRequest = textsMeasureRequest)
+    fun textsMeasure(textsMeasureRequest: TextsMeasureRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = textsMeasureWithHttpInfo(textsMeasureRequest = textsMeasureRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -304,14 +313,15 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * How many SMS segments a message takes, before anything is saved.
      * 
      * @param textsMeasureRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun textsMeasureWithHttpInfo(textsMeasureRequest: TextsMeasureRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = textsMeasureRequestConfig(textsMeasureRequest = textsMeasureRequest)
+    fun textsMeasureWithHttpInfo(textsMeasureRequest: TextsMeasureRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = textsMeasureRequestConfig(textsMeasureRequest = textsMeasureRequest, idempotencyKey = idempotencyKey)
 
         return request<TextsMeasureRequest, kotlin.Any>(
             localVariableConfig
@@ -322,12 +332,14 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation textsMeasure
      *
      * @param textsMeasureRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun textsMeasureRequestConfig(textsMeasureRequest: TextsMeasureRequest) : RequestConfig<TextsMeasureRequest> {
+    fun textsMeasureRequestConfig(textsMeasureRequest: TextsMeasureRequest, idempotencyKey: kotlin.String?) : RequestConfig<TextsMeasureRequest> {
         val localVariableBody = textsMeasureRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -346,6 +358,7 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Send a drafted text broadcast through Hermetica.
      * 
      * @param textId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -355,8 +368,8 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun textsSend(textId: kotlin.String) : kotlin.Any {
-        val localVarResponse = textsSendWithHttpInfo(textId = textId)
+    fun textsSend(textId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = textsSendWithHttpInfo(textId = textId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -378,14 +391,15 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Send a drafted text broadcast through Hermetica.
      * 
      * @param textId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun textsSendWithHttpInfo(textId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = textsSendRequestConfig(textId = textId)
+    fun textsSendWithHttpInfo(textId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = textsSendRequestConfig(textId = textId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -396,12 +410,14 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation textsSend
      *
      * @param textId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun textsSendRequestConfig(textId: kotlin.String) : RequestConfig<Unit> {
+    fun textsSendRequestConfig(textId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -419,6 +435,7 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Add a phone number to the text list, recording the consent wording the person agreed to.
      * 
      * @param textsSubscribersCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -428,8 +445,8 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun textsSubscribersCreate(textsSubscribersCreateRequest: TextsSubscribersCreateRequest) : kotlin.Any {
-        val localVarResponse = textsSubscribersCreateWithHttpInfo(textsSubscribersCreateRequest = textsSubscribersCreateRequest)
+    fun textsSubscribersCreate(textsSubscribersCreateRequest: TextsSubscribersCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = textsSubscribersCreateWithHttpInfo(textsSubscribersCreateRequest = textsSubscribersCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -451,14 +468,15 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Add a phone number to the text list, recording the consent wording the person agreed to.
      * 
      * @param textsSubscribersCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun textsSubscribersCreateWithHttpInfo(textsSubscribersCreateRequest: TextsSubscribersCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = textsSubscribersCreateRequestConfig(textsSubscribersCreateRequest = textsSubscribersCreateRequest)
+    fun textsSubscribersCreateWithHttpInfo(textsSubscribersCreateRequest: TextsSubscribersCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = textsSubscribersCreateRequestConfig(textsSubscribersCreateRequest = textsSubscribersCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<TextsSubscribersCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -469,12 +487,14 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation textsSubscribersCreate
      *
      * @param textsSubscribersCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun textsSubscribersCreateRequestConfig(textsSubscribersCreateRequest: TextsSubscribersCreateRequest) : RequestConfig<TextsSubscribersCreateRequest> {
+    fun textsSubscribersCreateRequestConfig(textsSubscribersCreateRequest: TextsSubscribersCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<TextsSubscribersCreateRequest> {
         val localVariableBody = textsSubscribersCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -563,6 +583,7 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Stop texting a number. Idempotent; the consent record is kept.
      * 
      * @param textsSubscribersOptOutRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -572,8 +593,8 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun textsSubscribersOptOut(textsSubscribersOptOutRequest: TextsSubscribersOptOutRequest) : kotlin.Any {
-        val localVarResponse = textsSubscribersOptOutWithHttpInfo(textsSubscribersOptOutRequest = textsSubscribersOptOutRequest)
+    fun textsSubscribersOptOut(textsSubscribersOptOutRequest: TextsSubscribersOptOutRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = textsSubscribersOptOutWithHttpInfo(textsSubscribersOptOutRequest = textsSubscribersOptOutRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -595,14 +616,15 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Stop texting a number. Idempotent; the consent record is kept.
      * 
      * @param textsSubscribersOptOutRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun textsSubscribersOptOutWithHttpInfo(textsSubscribersOptOutRequest: TextsSubscribersOptOutRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = textsSubscribersOptOutRequestConfig(textsSubscribersOptOutRequest = textsSubscribersOptOutRequest)
+    fun textsSubscribersOptOutWithHttpInfo(textsSubscribersOptOutRequest: TextsSubscribersOptOutRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = textsSubscribersOptOutRequestConfig(textsSubscribersOptOutRequest = textsSubscribersOptOutRequest, idempotencyKey = idempotencyKey)
 
         return request<TextsSubscribersOptOutRequest, kotlin.Any>(
             localVariableConfig
@@ -613,12 +635,14 @@ class TextsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation textsSubscribersOptOut
      *
      * @param textsSubscribersOptOutRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun textsSubscribersOptOutRequestConfig(textsSubscribersOptOutRequest: TextsSubscribersOptOutRequest) : RequestConfig<TextsSubscribersOptOutRequest> {
+    fun textsSubscribersOptOutRequestConfig(textsSubscribersOptOutRequest: TextsSubscribersOptOutRequest, idempotencyKey: kotlin.String?) : RequestConfig<TextsSubscribersOptOutRequest> {
         val localVariableBody = textsSubscribersOptOutRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

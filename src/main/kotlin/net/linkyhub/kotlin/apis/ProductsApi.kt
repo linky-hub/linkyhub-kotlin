@@ -132,6 +132,7 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Delete a product that has never sold, and its block. Sold products can only be deactivated.
      * 
      * @param productId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -141,8 +142,8 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun productsDelete(productId: kotlin.String) : kotlin.Any {
-        val localVarResponse = productsDeleteWithHttpInfo(productId = productId)
+    fun productsDelete(productId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = productsDeleteWithHttpInfo(productId = productId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -164,14 +165,15 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Delete a product that has never sold, and its block. Sold products can only be deactivated.
      * 
      * @param productId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun productsDeleteWithHttpInfo(productId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = productsDeleteRequestConfig(productId = productId)
+    fun productsDeleteWithHttpInfo(productId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = productsDeleteRequestConfig(productId = productId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -182,12 +184,14 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * To obtain the request config of the operation productsDelete
      *
      * @param productId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun productsDeleteRequestConfig(productId: kotlin.String) : RequestConfig<Unit> {
+    fun productsDeleteRequestConfig(productId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -206,6 +210,7 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param productId 
      * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -215,8 +220,8 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun productsFilesAdd(productId: kotlin.String, file: kotlin.String) : kotlin.Any {
-        val localVarResponse = productsFilesAddWithHttpInfo(productId = productId, file = file)
+    fun productsFilesAdd(productId: kotlin.String, file: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = productsFilesAddWithHttpInfo(productId = productId, file = file, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -239,14 +244,15 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param productId 
      * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun productsFilesAddWithHttpInfo(productId: kotlin.String, file: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = productsFilesAddRequestConfig(productId = productId, file = file)
+    fun productsFilesAddWithHttpInfo(productId: kotlin.String, file: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = productsFilesAddRequestConfig(productId = productId, file = file, idempotencyKey = idempotencyKey)
 
         return request<Map<String, PartConfig<*>>, kotlin.Any>(
             localVariableConfig
@@ -258,13 +264,15 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      *
      * @param productId 
      * @param file 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun productsFilesAddRequestConfig(productId: kotlin.String, file: kotlin.String) : RequestConfig<Map<String, PartConfig<*>>> {
+    fun productsFilesAddRequestConfig(productId: kotlin.String, file: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Map<String, PartConfig<*>>> {
         val localVariableBody = mapOf(
             "file" to PartConfig(body = file, headers = mutableMapOf()),)
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf("Content-Type" to "multipart/form-data")
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -283,6 +291,7 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param productId 
      * @param assetId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -292,8 +301,8 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun productsFilesDelete(productId: kotlin.String, assetId: kotlin.String) : kotlin.Any {
-        val localVarResponse = productsFilesDeleteWithHttpInfo(productId = productId, assetId = assetId)
+    fun productsFilesDelete(productId: kotlin.String, assetId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = productsFilesDeleteWithHttpInfo(productId = productId, assetId = assetId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -316,14 +325,15 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param productId 
      * @param assetId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun productsFilesDeleteWithHttpInfo(productId: kotlin.String, assetId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = productsFilesDeleteRequestConfig(productId = productId, assetId = assetId)
+    fun productsFilesDeleteWithHttpInfo(productId: kotlin.String, assetId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = productsFilesDeleteRequestConfig(productId = productId, assetId = assetId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -335,12 +345,14 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      *
      * @param productId 
      * @param assetId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun productsFilesDeleteRequestConfig(productId: kotlin.String, assetId: kotlin.String) : RequestConfig<Unit> {
+    fun productsFilesDeleteRequestConfig(productId: kotlin.String, assetId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -527,6 +539,7 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Turn a product into a course, so buyers get its lessons.
      * 
      * @param productId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -536,8 +549,8 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun productsMakeCourse(productId: kotlin.String) : kotlin.Any {
-        val localVarResponse = productsMakeCourseWithHttpInfo(productId = productId)
+    fun productsMakeCourse(productId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = productsMakeCourseWithHttpInfo(productId = productId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -559,14 +572,15 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * Turn a product into a course, so buyers get its lessons.
      * 
      * @param productId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun productsMakeCourseWithHttpInfo(productId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = productsMakeCourseRequestConfig(productId = productId)
+    fun productsMakeCourseWithHttpInfo(productId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = productsMakeCourseRequestConfig(productId = productId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -577,12 +591,14 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * To obtain the request config of the operation productsMakeCourse
      *
      * @param productId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun productsMakeCourseRequestConfig(productId: kotlin.String) : RequestConfig<Unit> {
+    fun productsMakeCourseRequestConfig(productId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -601,6 +617,7 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param productId 
      * @param productsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ProductsList200ResponseDataInner
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -610,8 +627,8 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun productsUpdate(productId: kotlin.String, productsUpdateRequest: ProductsUpdateRequest) : ProductsList200ResponseDataInner {
-        val localVarResponse = productsUpdateWithHttpInfo(productId = productId, productsUpdateRequest = productsUpdateRequest)
+    fun productsUpdate(productId: kotlin.String, productsUpdateRequest: ProductsUpdateRequest, idempotencyKey: kotlin.String? = null) : ProductsList200ResponseDataInner {
+        val localVarResponse = productsUpdateWithHttpInfo(productId = productId, productsUpdateRequest = productsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ProductsList200ResponseDataInner
@@ -634,14 +651,15 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      * 
      * @param productId 
      * @param productsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<ProductsList200ResponseDataInner?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun productsUpdateWithHttpInfo(productId: kotlin.String, productsUpdateRequest: ProductsUpdateRequest) : ApiResponse<ProductsList200ResponseDataInner?> {
-        val localVariableConfig = productsUpdateRequestConfig(productId = productId, productsUpdateRequest = productsUpdateRequest)
+    fun productsUpdateWithHttpInfo(productId: kotlin.String, productsUpdateRequest: ProductsUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<ProductsList200ResponseDataInner?> {
+        val localVariableConfig = productsUpdateRequestConfig(productId = productId, productsUpdateRequest = productsUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<ProductsUpdateRequest, ProductsList200ResponseDataInner>(
             localVariableConfig
@@ -653,12 +671,14 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
      *
      * @param productId 
      * @param productsUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun productsUpdateRequestConfig(productId: kotlin.String, productsUpdateRequest: ProductsUpdateRequest) : RequestConfig<ProductsUpdateRequest> {
+    fun productsUpdateRequestConfig(productId: kotlin.String, productsUpdateRequest: ProductsUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<ProductsUpdateRequest> {
         val localVariableBody = productsUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

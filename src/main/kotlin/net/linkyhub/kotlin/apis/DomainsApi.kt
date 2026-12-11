@@ -49,9 +49,10 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
 
     /**
      * POST /domains
-     * Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+     * Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
      * 
      * @param domainsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -61,8 +62,8 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun domainsCreate(domainsCreateRequest: DomainsCreateRequest) : kotlin.Any {
-        val localVarResponse = domainsCreateWithHttpInfo(domainsCreateRequest = domainsCreateRequest)
+    fun domainsCreate(domainsCreateRequest: DomainsCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = domainsCreateWithHttpInfo(domainsCreateRequest = domainsCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -81,17 +82,18 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
 
     /**
      * POST /domains
-     * Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+     * Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
      * 
      * @param domainsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun domainsCreateWithHttpInfo(domainsCreateRequest: DomainsCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = domainsCreateRequestConfig(domainsCreateRequest = domainsCreateRequest)
+    fun domainsCreateWithHttpInfo(domainsCreateRequest: DomainsCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = domainsCreateRequestConfig(domainsCreateRequest = domainsCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<DomainsCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -102,12 +104,14 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * To obtain the request config of the operation domainsCreate
      *
      * @param domainsCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun domainsCreateRequestConfig(domainsCreateRequest: DomainsCreateRequest) : RequestConfig<DomainsCreateRequest> {
+    fun domainsCreateRequestConfig(domainsCreateRequest: DomainsCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<DomainsCreateRequest> {
         val localVariableBody = domainsCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -126,6 +130,7 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Disconnect a custom domain. The page stays at its Linky Hub address.
      * 
      * @param domainId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -135,8 +140,8 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun domainsDelete(domainId: kotlin.String) : kotlin.Any {
-        val localVarResponse = domainsDeleteWithHttpInfo(domainId = domainId)
+    fun domainsDelete(domainId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = domainsDeleteWithHttpInfo(domainId = domainId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -158,14 +163,15 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Disconnect a custom domain. The page stays at its Linky Hub address.
      * 
      * @param domainId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun domainsDeleteWithHttpInfo(domainId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = domainsDeleteRequestConfig(domainId = domainId)
+    fun domainsDeleteWithHttpInfo(domainId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = domainsDeleteRequestConfig(domainId = domainId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -176,12 +182,14 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * To obtain the request config of the operation domainsDelete
      *
      * @param domainId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun domainsDeleteRequestConfig(domainId: kotlin.String) : RequestConfig<Unit> {
+    fun domainsDeleteRequestConfig(domainId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -269,6 +277,7 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Check the domain’s TXT and CNAME records and advance its status.
      * 
      * @param domainId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -278,8 +287,8 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun domainsVerify(domainId: kotlin.String) : kotlin.Any {
-        val localVarResponse = domainsVerifyWithHttpInfo(domainId = domainId)
+    fun domainsVerify(domainId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = domainsVerifyWithHttpInfo(domainId = domainId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -301,14 +310,15 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * Check the domain’s TXT and CNAME records and advance its status.
      * 
      * @param domainId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun domainsVerifyWithHttpInfo(domainId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = domainsVerifyRequestConfig(domainId = domainId)
+    fun domainsVerifyWithHttpInfo(domainId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = domainsVerifyRequestConfig(domainId = domainId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -319,12 +329,14 @@ class DomainsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
      * To obtain the request config of the operation domainsVerify
      *
      * @param domainId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun domainsVerifyRequestConfig(domainId: kotlin.String) : RequestConfig<Unit> {
+    fun domainsVerifyRequestConfig(domainId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

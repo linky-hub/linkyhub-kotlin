@@ -53,6 +53,7 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Create a short link to a public URL. The slug is generated unless given.
      * 
      * @param linksCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -62,8 +63,8 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun linksCreate(linksCreateRequest: LinksCreateRequest) : kotlin.Any {
-        val localVarResponse = linksCreateWithHttpInfo(linksCreateRequest = linksCreateRequest)
+    fun linksCreate(linksCreateRequest: LinksCreateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = linksCreateWithHttpInfo(linksCreateRequest = linksCreateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -85,14 +86,15 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Create a short link to a public URL. The slug is generated unless given.
      * 
      * @param linksCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun linksCreateWithHttpInfo(linksCreateRequest: LinksCreateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = linksCreateRequestConfig(linksCreateRequest = linksCreateRequest)
+    fun linksCreateWithHttpInfo(linksCreateRequest: LinksCreateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = linksCreateRequestConfig(linksCreateRequest = linksCreateRequest, idempotencyKey = idempotencyKey)
 
         return request<LinksCreateRequest, kotlin.Any>(
             localVariableConfig
@@ -103,12 +105,14 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation linksCreate
      *
      * @param linksCreateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun linksCreateRequestConfig(linksCreateRequest: LinksCreateRequest) : RequestConfig<LinksCreateRequest> {
+    fun linksCreateRequestConfig(linksCreateRequest: LinksCreateRequest, idempotencyKey: kotlin.String?) : RequestConfig<LinksCreateRequest> {
         val localVariableBody = linksCreateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
@@ -127,6 +131,7 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Delete a short link. Anyone following it afterwards gets a 404.
      * 
      * @param linkId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -136,8 +141,8 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun linksDelete(linkId: kotlin.String) : kotlin.Any {
-        val localVarResponse = linksDeleteWithHttpInfo(linkId = linkId)
+    fun linksDelete(linkId: kotlin.String, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = linksDeleteWithHttpInfo(linkId = linkId, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -159,14 +164,15 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * Delete a short link. Anyone following it afterwards gets a 404.
      * 
      * @param linkId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun linksDeleteWithHttpInfo(linkId: kotlin.String) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = linksDeleteRequestConfig(linkId = linkId)
+    fun linksDeleteWithHttpInfo(linkId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = linksDeleteRequestConfig(linkId = linkId, idempotencyKey = idempotencyKey)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -177,12 +183,14 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * To obtain the request config of the operation linksDelete
      *
      * @param linkId 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun linksDeleteRequestConfig(linkId: kotlin.String) : RequestConfig<Unit> {
+    fun linksDeleteRequestConfig(linkId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -271,6 +279,7 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param linkId 
      * @param linksUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -280,8 +289,8 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun linksUpdate(linkId: kotlin.String, linksUpdateRequest: LinksUpdateRequest) : kotlin.Any {
-        val localVarResponse = linksUpdateWithHttpInfo(linkId = linkId, linksUpdateRequest = linksUpdateRequest)
+    fun linksUpdate(linkId: kotlin.String, linksUpdateRequest: LinksUpdateRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = linksUpdateWithHttpInfo(linkId = linkId, linksUpdateRequest = linksUpdateRequest, idempotencyKey = idempotencyKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -304,14 +313,15 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      * 
      * @param linkId 
      * @param linksUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun linksUpdateWithHttpInfo(linkId: kotlin.String, linksUpdateRequest: LinksUpdateRequest) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = linksUpdateRequestConfig(linkId = linkId, linksUpdateRequest = linksUpdateRequest)
+    fun linksUpdateWithHttpInfo(linkId: kotlin.String, linksUpdateRequest: LinksUpdateRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = linksUpdateRequestConfig(linkId = linkId, linksUpdateRequest = linksUpdateRequest, idempotencyKey = idempotencyKey)
 
         return request<LinksUpdateRequest, kotlin.Any>(
             localVariableConfig
@@ -323,12 +333,14 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
      *
      * @param linkId 
      * @param linksUpdateRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
      * @return RequestConfig
      */
-    fun linksUpdateRequestConfig(linkId: kotlin.String, linksUpdateRequest: LinksUpdateRequest) : RequestConfig<LinksUpdateRequest> {
+    fun linksUpdateRequestConfig(linkId: kotlin.String, linksUpdateRequest: LinksUpdateRequest, idempotencyKey: kotlin.String?) : RequestConfig<LinksUpdateRequest> {
         val localVariableBody = linksUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 

@@ -9,7 +9,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="registrationsAttendance"></a>
 # **registrationsAttendance**
-> kotlin.Any registrationsAttendance(registrationId, registrationsAttendanceRequest)
+> kotlin.Any registrationsAttendance(registrationId, registrationsAttendanceRequest, idempotencyKey)
 
 Check someone in at the door, or undo it.
 
@@ -22,8 +22,9 @@ Check someone in at the door, or undo it.
 val apiInstance = RegistrationsApi()
 val registrationId : kotlin.String = registrationId_example // kotlin.String | 
 val registrationsAttendanceRequest : RegistrationsAttendanceRequest =  // RegistrationsAttendanceRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.registrationsAttendance(registrationId, registrationsAttendanceRequest)
+    val result : kotlin.Any = apiInstance.registrationsAttendance(registrationId, registrationsAttendanceRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling RegistrationsApi#registrationsAttendance")
@@ -36,9 +37,10 @@ try {
 
 ### Parameters
 | **registrationId** | **kotlin.String**|  | |
+| **registrationsAttendanceRequest** | [**RegistrationsAttendanceRequest**](RegistrationsAttendanceRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **registrationsAttendanceRequest** | [**RegistrationsAttendanceRequest**](RegistrationsAttendanceRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 

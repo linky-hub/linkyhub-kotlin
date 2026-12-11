@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="ordersFulfil"></a>
 # **ordersFulfil**
-> kotlin.Any ordersFulfil(orderId, ordersFulfilRequest)
+> kotlin.Any ordersFulfil(orderId, ordersFulfilRequest, idempotencyKey)
 
 Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
 
@@ -28,8 +28,9 @@ Mark a paid order fulfilled (shipped), with optional tracking. Calling it again 
 val apiInstance = OrdersApi()
 val orderId : kotlin.String = orderId_example // kotlin.String | 
 val ordersFulfilRequest : OrdersFulfilRequest =  // OrdersFulfilRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.ordersFulfil(orderId, ordersFulfilRequest)
+    val result : kotlin.Any = apiInstance.ordersFulfil(orderId, ordersFulfilRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#ordersFulfil")
@@ -42,9 +43,10 @@ try {
 
 ### Parameters
 | **orderId** | **kotlin.String**|  | |
+| **ordersFulfilRequest** | [**OrdersFulfilRequest**](OrdersFulfilRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **ordersFulfilRequest** | [**OrdersFulfilRequest**](OrdersFulfilRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -113,7 +115,7 @@ Configure atlas:
 
 <a id="ordersGrantDownloads"></a>
 # **ordersGrantDownloads**
-> kotlin.Any ordersGrantDownloads(orderId, ordersGrantDownloadsRequest)
+> kotlin.Any ordersGrantDownloads(orderId, ordersGrantDownloadsRequest, idempotencyKey)
 
 Give a buyer more downloads and a fresh 30-day window.
 
@@ -126,8 +128,9 @@ Give a buyer more downloads and a fresh 30-day window.
 val apiInstance = OrdersApi()
 val orderId : kotlin.String = orderId_example // kotlin.String | 
 val ordersGrantDownloadsRequest : OrdersGrantDownloadsRequest =  // OrdersGrantDownloadsRequest | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.ordersGrantDownloads(orderId, ordersGrantDownloadsRequest)
+    val result : kotlin.Any = apiInstance.ordersGrantDownloads(orderId, ordersGrantDownloadsRequest, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#ordersGrantDownloads")
@@ -140,9 +143,10 @@ try {
 
 ### Parameters
 | **orderId** | **kotlin.String**|  | |
+| **ordersGrantDownloadsRequest** | [**OrdersGrantDownloadsRequest**](OrdersGrantDownloadsRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **ordersGrantDownloadsRequest** | [**OrdersGrantDownloadsRequest**](OrdersGrantDownloadsRequest.md)|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
@@ -321,7 +325,7 @@ Configure atlas:
 
 <a id="ordersResendReceipt"></a>
 # **ordersResendReceipt**
-> kotlin.Any ordersResendReceipt(orderId)
+> kotlin.Any ordersResendReceipt(orderId, idempotencyKey)
 
 Email the buyer their receipt again.
 
@@ -333,8 +337,9 @@ Email the buyer their receipt again.
 
 val apiInstance = OrdersApi()
 val orderId : kotlin.String = orderId_example // kotlin.String | 
+val idempotencyKey : kotlin.String = idempotencyKey_example // kotlin.String | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
 try {
-    val result : kotlin.Any = apiInstance.ordersResendReceipt(orderId)
+    val result : kotlin.Any = apiInstance.ordersResendReceipt(orderId, idempotencyKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#ordersResendReceipt")
@@ -346,9 +351,10 @@ try {
 ```
 
 ### Parameters
+| **orderId** | **kotlin.String**|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **orderId** | **kotlin.String**|  | |
+| **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
 
 ### Return type
 
