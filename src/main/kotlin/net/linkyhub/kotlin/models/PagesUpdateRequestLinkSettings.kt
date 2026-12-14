@@ -32,6 +32,8 @@ import com.squareup.moshi.JsonClass
  * @param sponsoredDomains 
  * @param followDomains 
  * @param nofollowDomains 
+ * @param defaultGate Mark every link on the page as sensitive or age-restricted (links can override).
+ * @param attributionDays Credit a sale to the last link clicked within this many days (0 = off).
  */
 
 
@@ -65,7 +67,15 @@ data class PagesUpdateRequestLinkSettings (
     val followDomains: kotlin.collections.List<kotlin.String>? = null,
 
     @Json(name = "nofollowDomains")
-    val nofollowDomains: kotlin.collections.List<kotlin.String>? = null
+    val nofollowDomains: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Mark every link on the page as sensitive or age-restricted (links can override). */
+    @Json(name = "defaultGate")
+    val defaultGate: PagesUpdateRequestLinkSettings.DefaultGate? = null,
+
+    /* Credit a sale to the last link clicked within this many days (0 = off). */
+    @Json(name = "attributionDays")
+    val attributionDays: kotlin.Int? = null
 
 ) {
 
@@ -88,6 +98,17 @@ data class PagesUpdateRequestLinkSettings (
     enum class DefaultFollow(val value: kotlin.String) {
         @Json(name = "nofollow") nofollow("nofollow"),
         @Json(name = "follow") follow("follow");
+    }
+    /**
+     * Mark every link on the page as sensitive or age-restricted (links can override).
+     *
+     * Values: none,sensitive,age
+     */
+    @JsonClass(generateAdapter = false)
+    enum class DefaultGate(val value: kotlin.String) {
+        @Json(name = "none") none("none"),
+        @Json(name = "sensitive") sensitive("sensitive"),
+        @Json(name = "age") age("age");
     }
 
 }

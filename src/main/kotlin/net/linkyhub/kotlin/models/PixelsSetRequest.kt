@@ -23,13 +23,18 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param pixelId 
+ * @param extra Provider fields (see pixels.list `fields`) and `category`: analytics | marketing.
  */
 
 
 data class PixelsSetRequest (
 
     @Json(name = "pixelId")
-    val pixelId: kotlin.String
+    val pixelId: kotlin.String,
+
+    /* Provider fields (see pixels.list `fields`) and `category`: analytics | marketing. */
+    @Json(name = "extra")
+    val extra: kotlin.collections.Map<kotlin.String, kotlin.String>? = null
 
 ) {
 

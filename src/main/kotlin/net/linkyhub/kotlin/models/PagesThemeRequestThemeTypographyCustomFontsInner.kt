@@ -24,6 +24,8 @@ import com.squareup.moshi.JsonClass
  *
  * @param family 
  * @param url 
+ * @param weight The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent = 400.
+ * @param style Absent = normal.
  */
 
 
@@ -33,10 +35,28 @@ data class PagesThemeRequestThemeTypographyCustomFontsInner (
     val family: kotlin.String,
 
     @Json(name = "url")
-    val url: java.net.URI
+    val url: java.net.URI,
+
+    /* The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent = 400. */
+    @Json(name = "weight")
+    val weight: kotlin.Int? = null,
+
+    /* Absent = normal. */
+    @Json(name = "style")
+    val style: PagesThemeRequestThemeTypographyCustomFontsInner.Style? = null
 
 ) {
 
+    /**
+     * Absent = normal.
+     *
+     * Values: normal,italic
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Style(val value: kotlin.String) {
+        @Json(name = "normal") normal("normal"),
+        @Json(name = "italic") italic("italic");
+    }
 
 }
 

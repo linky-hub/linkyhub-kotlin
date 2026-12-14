@@ -25,20 +25,28 @@ import com.squareup.moshi.JsonClass
  * @param arrowBg Carousel arrow background
  * @param arrowText Carousel arrow icon
  * @param arrowBorder Carousel arrow border
- * @param arrowRadius Carousel arrow radius (px)
+ * @param arrowRadius Carousel arrow radius (px, 0 to 32)
+ * @param arrowSize Carousel arrow size (px, 24 to 64)
  * @param dot Carousel dot
  * @param dotActive Carousel active dot
- * @param dotSize Carousel dot size (px)
+ * @param dotSize Carousel dot size (px, 4 to 16)
  * @param tabActiveText Active tab text
  * @param chevronTurn Accordion chevron
  * @param star Star rating
  * @param starOff Star rating (empty)
  * @param progressTrack Progress track
  * @param progressFill Progress fill
- * @param progressHeight Progress height (px)
- * @param progressRadius Progress radius (px)
+ * @param progressHeight Progress height (px, 2 to 24)
+ * @param progressRadius Progress radius (px, 0 to 24)
+ * @param handleBg Slider handle background
+ * @param handleText Slider handle icon
+ * @param liveBg Live badge background
+ * @param liveText Live badge text
+ * @param deviceFrame Device mockup frame
+ * @param playButtonSize Video play button size (unset = each player's own)
+ * @param playButtonShape Video play button shape
  * @param avatarShape Testimonial avatar
- * @param iconSize Icon size (px)
+ * @param iconSize Icon size (px, 12 to 48)
  * @param iconStroke Icon stroke
  */
 
@@ -57,9 +65,13 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsWidgets (
     @Json(name = "arrowBorder")
     val arrowBorder: kotlin.String? = null,
 
-    /* Carousel arrow radius (px) */
+    /* Carousel arrow radius (px, 0 to 32) */
     @Json(name = "arrowRadius")
     val arrowRadius: kotlin.Int? = null,
+
+    /* Carousel arrow size (px, 24 to 64) */
+    @Json(name = "arrowSize")
+    val arrowSize: kotlin.Int? = null,
 
     /* Carousel dot */
     @Json(name = "dot")
@@ -69,7 +81,7 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsWidgets (
     @Json(name = "dotActive")
     val dotActive: kotlin.String? = null,
 
-    /* Carousel dot size (px) */
+    /* Carousel dot size (px, 4 to 16) */
     @Json(name = "dotSize")
     val dotSize: kotlin.Int? = null,
 
@@ -97,19 +109,47 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsWidgets (
     @Json(name = "progressFill")
     val progressFill: kotlin.String? = null,
 
-    /* Progress height (px) */
+    /* Progress height (px, 2 to 24) */
     @Json(name = "progressHeight")
     val progressHeight: kotlin.Int? = null,
 
-    /* Progress radius (px) */
+    /* Progress radius (px, 0 to 24) */
     @Json(name = "progressRadius")
     val progressRadius: kotlin.Int? = null,
+
+    /* Slider handle background */
+    @Json(name = "handleBg")
+    val handleBg: kotlin.String? = null,
+
+    /* Slider handle icon */
+    @Json(name = "handleText")
+    val handleText: kotlin.String? = null,
+
+    /* Live badge background */
+    @Json(name = "liveBg")
+    val liveBg: kotlin.String? = null,
+
+    /* Live badge text */
+    @Json(name = "liveText")
+    val liveText: kotlin.String? = null,
+
+    /* Device mockup frame */
+    @Json(name = "deviceFrame")
+    val deviceFrame: kotlin.String? = null,
+
+    /* Video play button size (unset = each player's own) */
+    @Json(name = "playButtonSize")
+    val playButtonSize: PagesThemeRequestThemeResponsiveMobileComponentsWidgets.PlayButtonSize? = null,
+
+    /* Video play button shape */
+    @Json(name = "playButtonShape")
+    val playButtonShape: PagesThemeRequestThemeResponsiveMobileComponentsWidgets.PlayButtonShape? = null,
 
     /* Testimonial avatar */
     @Json(name = "avatarShape")
     val avatarShape: PagesThemeRequestThemeResponsiveMobileComponentsWidgets.AvatarShape? = null,
 
-    /* Icon size (px) */
+    /* Icon size (px, 12 to 48) */
     @Json(name = "iconSize")
     val iconSize: kotlin.Int? = null,
 
@@ -130,6 +170,28 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsWidgets (
         @Json(name = "quarter") quarter("quarter"),
         @Json(name = "half") half("half"),
         @Json(name = "none") none("none");
+    }
+    /**
+     * Video play button size (unset = each player's own)
+     *
+     * Values: sm,md,lg
+     */
+    @JsonClass(generateAdapter = false)
+    enum class PlayButtonSize(val value: kotlin.String) {
+        @Json(name = "sm") sm("sm"),
+        @Json(name = "md") md("md"),
+        @Json(name = "lg") lg("lg");
+    }
+    /**
+     * Video play button shape
+     *
+     * Values: circle,rounded,square
+     */
+    @JsonClass(generateAdapter = false)
+    enum class PlayButtonShape(val value: kotlin.String) {
+        @Json(name = "circle") circle("circle"),
+        @Json(name = "rounded") rounded("rounded"),
+        @Json(name = "square") square("square");
     }
     /**
      * Testimonial avatar

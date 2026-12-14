@@ -26,11 +26,11 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param backgroundColor 
- * @param textColor 
- * @param buttonColor 
- * @param accentColor 
- * @param secondaryColor 
+ * @param backgroundColor Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+ * @param textColor Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+ * @param buttonColor Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+ * @param accentColor Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+ * @param secondaryColor Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
  * @param fontFamily 
  * @param fontSource 
  * @param layout 
@@ -49,20 +49,25 @@ import com.squareup.moshi.JsonClass
 
 data class PagesThemeRequestTheme (
 
+    /* Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     @Json(name = "backgroundColor")
-    val backgroundColor: kotlin.String,
+    val backgroundColor: kotlin.String?,
 
+    /* Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     @Json(name = "textColor")
-    val textColor: kotlin.String,
+    val textColor: kotlin.String?,
 
+    /* Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     @Json(name = "buttonColor")
-    val buttonColor: kotlin.String,
+    val buttonColor: kotlin.String?,
 
+    /* Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     @Json(name = "accentColor")
-    val accentColor: kotlin.String,
+    val accentColor: kotlin.String?,
 
+    /* Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     @Json(name = "secondaryColor")
-    val secondaryColor: kotlin.String,
+    val secondaryColor: kotlin.String?,
 
     @Json(name = "fontFamily")
     val fontFamily: kotlin.String,

@@ -25,9 +25,9 @@ import com.squareup.moshi.JsonClass
  * @param track Track
  * @param fill Fill
  * @param thumb Thumb
- * @param trackHeight Track height (px)
- * @param thumbSize Thumb size (px)
- * @param thumbRadius Thumb radius (px)
+ * @param trackHeight Track height (px, 2 to 16)
+ * @param thumbSize Thumb size (px, 8 to 32)
+ * @param thumbRadius Thumb radius (px, 0 to 16)
  */
 
 
@@ -45,15 +45,15 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSlider (
     @Json(name = "thumb")
     val thumb: kotlin.String? = null,
 
-    /* Track height (px) */
+    /* Track height (px, 2 to 16) */
     @Json(name = "trackHeight")
     val trackHeight: kotlin.Int? = null,
 
-    /* Thumb size (px) */
+    /* Thumb size (px, 8 to 32) */
     @Json(name = "thumbSize")
     val thumbSize: kotlin.Int? = null,
 
-    /* Thumb radius (px) */
+    /* Thumb radius (px, 0 to 16) */
     @Json(name = "thumbRadius")
     val thumbRadius: kotlin.Int? = null
 

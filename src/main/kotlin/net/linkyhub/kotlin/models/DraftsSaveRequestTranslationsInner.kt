@@ -15,7 +15,7 @@
 
 package net.linkyhub.kotlin.models
 
-import net.linkyhub.kotlin.models.TranslationsSaveRequestProfileOverrides
+import net.linkyhub.kotlin.models.DraftsSaveRequestTranslationsInnerProfileOverrides
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -37,7 +37,7 @@ data class DraftsSaveRequestTranslationsInner (
     val locale: kotlin.String,
 
     @Json(name = "profileOverrides")
-    val profileOverrides: TranslationsSaveRequestProfileOverrides? = null,
+    val profileOverrides: DraftsSaveRequestTranslationsInnerProfileOverrides? = null,
 
     @Json(name = "seoTitle")
     val seoTitle: kotlin.String? = null,

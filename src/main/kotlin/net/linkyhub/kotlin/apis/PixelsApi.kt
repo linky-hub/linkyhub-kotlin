@@ -51,12 +51,41 @@ class PixelsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * enum for parameter provider
      */
      enum class ProviderPixelsDelete(val value: kotlin.String) {
-         @Json(name = "META") META("META"),
+         @Json(name = "COOKIEMUNCH") COOKIEMUNCH("COOKIEMUNCH"),
+         @Json(name = "COOKIEBOT") COOKIEBOT("COOKIEBOT"),
+         @Json(name = "ONETRUST") ONETRUST("ONETRUST"),
+         @Json(name = "USERCENTRICS") USERCENTRICS("USERCENTRICS"),
+         @Json(name = "TERMLY") TERMLY("TERMLY"),
+         @Json(name = "IUBENDA") IUBENDA("IUBENDA"),
+         @Json(name = "LUCIDA") LUCIDA("LUCIDA"),
          @Json(name = "GA4") GA4("GA4"),
+         @Json(name = "GTM") GTM("GTM"),
+         @Json(name = "PLAUSIBLE") PLAUSIBLE("PLAUSIBLE"),
+         @Json(name = "FATHOM") FATHOM("FATHOM"),
+         @Json(name = "UMAMI") UMAMI("UMAMI"),
+         @Json(name = "POSTHOG") POSTHOG("POSTHOG"),
+         @Json(name = "DATADOG") DATADOG("DATADOG"),
+         @Json(name = "MATOMO") MATOMO("MATOMO"),
+         @Json(name = "CLARITY") CLARITY("CLARITY"),
+         @Json(name = "META") META("META"),
          @Json(name = "TIKTOK") TIKTOK("TIKTOK"),
          @Json(name = "PINTEREST") PINTEREST("PINTEREST"),
          @Json(name = "SNAP") SNAP("SNAP"),
-         @Json(name = "LINKEDIN") LINKEDIN("LINKEDIN");
+         @Json(name = "LINKEDIN") LINKEDIN("LINKEDIN"),
+         @Json(name = "X") X("X"),
+         @Json(name = "REDDIT") REDDIT("REDDIT"),
+         @Json(name = "GOOGLE_ADS") GOOGLE_ADS("GOOGLE_ADS"),
+         @Json(name = "MICROSOFT_ADS") MICROSOFT_ADS("MICROSOFT_ADS"),
+         @Json(name = "HOTJAR") HOTJAR("HOTJAR"),
+         @Json(name = "MIXPANEL") MIXPANEL("MIXPANEL"),
+         @Json(name = "AMPLITUDE") AMPLITUDE("AMPLITUDE"),
+         @Json(name = "SEGMENT") SEGMENT("SEGMENT"),
+         @Json(name = "KLAVIYO") KLAVIYO("KLAVIYO"),
+         @Json(name = "SIMPLE_ANALYTICS") SIMPLE_ANALYTICS("SIMPLE_ANALYTICS"),
+         @Json(name = "DIDOMI") DIDOMI("DIDOMI"),
+         @Json(name = "COOKIEYES") COOKIEYES("COOKIEYES"),
+         @Json(name = "OSANO") OSANO("OSANO"),
+         @Json(name = "AXEPTIO") AXEPTIO("AXEPTIO");
 
         /**
          * Override [toString()] to avoid using the enum variable name as the value, and instead use
@@ -219,12 +248,41 @@ class PixelsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * enum for parameter provider
      */
      enum class ProviderPixelsSet(val value: kotlin.String) {
-         @Json(name = "META") META("META"),
+         @Json(name = "COOKIEMUNCH") COOKIEMUNCH("COOKIEMUNCH"),
+         @Json(name = "COOKIEBOT") COOKIEBOT("COOKIEBOT"),
+         @Json(name = "ONETRUST") ONETRUST("ONETRUST"),
+         @Json(name = "USERCENTRICS") USERCENTRICS("USERCENTRICS"),
+         @Json(name = "TERMLY") TERMLY("TERMLY"),
+         @Json(name = "IUBENDA") IUBENDA("IUBENDA"),
+         @Json(name = "LUCIDA") LUCIDA("LUCIDA"),
          @Json(name = "GA4") GA4("GA4"),
+         @Json(name = "GTM") GTM("GTM"),
+         @Json(name = "PLAUSIBLE") PLAUSIBLE("PLAUSIBLE"),
+         @Json(name = "FATHOM") FATHOM("FATHOM"),
+         @Json(name = "UMAMI") UMAMI("UMAMI"),
+         @Json(name = "POSTHOG") POSTHOG("POSTHOG"),
+         @Json(name = "DATADOG") DATADOG("DATADOG"),
+         @Json(name = "MATOMO") MATOMO("MATOMO"),
+         @Json(name = "CLARITY") CLARITY("CLARITY"),
+         @Json(name = "META") META("META"),
          @Json(name = "TIKTOK") TIKTOK("TIKTOK"),
          @Json(name = "PINTEREST") PINTEREST("PINTEREST"),
          @Json(name = "SNAP") SNAP("SNAP"),
-         @Json(name = "LINKEDIN") LINKEDIN("LINKEDIN");
+         @Json(name = "LINKEDIN") LINKEDIN("LINKEDIN"),
+         @Json(name = "X") X("X"),
+         @Json(name = "REDDIT") REDDIT("REDDIT"),
+         @Json(name = "GOOGLE_ADS") GOOGLE_ADS("GOOGLE_ADS"),
+         @Json(name = "MICROSOFT_ADS") MICROSOFT_ADS("MICROSOFT_ADS"),
+         @Json(name = "HOTJAR") HOTJAR("HOTJAR"),
+         @Json(name = "MIXPANEL") MIXPANEL("MIXPANEL"),
+         @Json(name = "AMPLITUDE") AMPLITUDE("AMPLITUDE"),
+         @Json(name = "SEGMENT") SEGMENT("SEGMENT"),
+         @Json(name = "KLAVIYO") KLAVIYO("KLAVIYO"),
+         @Json(name = "SIMPLE_ANALYTICS") SIMPLE_ANALYTICS("SIMPLE_ANALYTICS"),
+         @Json(name = "DIDOMI") DIDOMI("DIDOMI"),
+         @Json(name = "COOKIEYES") COOKIEYES("COOKIEYES"),
+         @Json(name = "OSANO") OSANO("OSANO"),
+         @Json(name = "AXEPTIO") AXEPTIO("AXEPTIO");
 
         /**
          * Override [toString()] to avoid using the enum variable name as the value, and instead use

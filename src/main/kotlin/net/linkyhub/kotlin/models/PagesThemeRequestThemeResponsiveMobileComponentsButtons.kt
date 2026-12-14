@@ -25,10 +25,11 @@ import com.squareup.moshi.JsonClass
  * @param primaryBg Primary background
  * @param primaryText Primary text
  * @param primaryBorder Primary border
- * @param borderWidth Border width (px)
- * @param radius Radius (px)
- * @param paddingY Padding (vertical) (px)
- * @param paddingX Padding (horizontal) (px)
+ * @param borderWidth Border width (px, 0 to 6)
+ * @param radius Radius (px, 0 to 40)
+ * @param paddingY Padding (vertical) (px, 0 to 32)
+ * @param paddingX Padding (horizontal) (px, 0 to 48)
+ * @param linkPadding Link blocks use this padding
  * @param shadow Shadow
  * @param weight Weight
  * @param textCase Text case
@@ -36,6 +37,21 @@ import com.squareup.moshi.JsonClass
  * @param secondaryText Secondary text
  * @param secondaryBorder Secondary border
  * @param ghostText Ghost text
+ * @param autoText Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+ * @param hover Hover
+ * @param hoverAmount Hover amount (%, 0 to 30)
+ * @param hoverBg Primary background on hover
+ * @param hoverText Primary text on hover
+ * @param linkHover Link blocks use this hover/press too
+ * @param feedbackStyle Link \"Copied\" feedback
+ * @param pressScale Size while pressed (%, 90 to 100)
+ * @param transitionMs Hover/press transition (ms, 0 to 600)
+ * @param transitionEase Hover/press easing
+ * @param loadingStyle While submitting
+ * @param fontSize Text size (px, 11 to 22)
+ * @param gap Gap between icon and text (px, 0 to 24)
+ * @param secondaryBorderWidth Secondary border width (px, 0 to 6)
+ * @param ghostHoverTint Ghost hover tint (%, 0 to 30)
  */
 
 
@@ -53,21 +69,25 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsButtons (
     @Json(name = "primaryBorder")
     val primaryBorder: kotlin.String? = null,
 
-    /* Border width (px) */
+    /* Border width (px, 0 to 6) */
     @Json(name = "borderWidth")
     val borderWidth: kotlin.Int? = null,
 
-    /* Radius (px) */
+    /* Radius (px, 0 to 40) */
     @Json(name = "radius")
     val radius: kotlin.Int? = null,
 
-    /* Padding (vertical) (px) */
+    /* Padding (vertical) (px, 0 to 32) */
     @Json(name = "paddingY")
     val paddingY: kotlin.Int? = null,
 
-    /* Padding (horizontal) (px) */
+    /* Padding (horizontal) (px, 0 to 48) */
     @Json(name = "paddingX")
     val paddingX: kotlin.Int? = null,
+
+    /* Link blocks use this padding */
+    @Json(name = "linkPadding")
+    val linkPadding: PagesThemeRequestThemeResponsiveMobileComponentsButtons.LinkPadding? = null,
 
     /* Shadow */
     @Json(name = "shadow")
@@ -95,10 +115,80 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsButtons (
 
     /* Ghost text */
     @Json(name = "ghostText")
-    val ghostText: kotlin.String? = null
+    val ghostText: kotlin.String? = null,
+
+    /* Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text) */
+    @Json(name = "autoText")
+    val autoText: PagesThemeRequestThemeResponsiveMobileComponentsButtons.AutoText? = null,
+
+    /* Hover */
+    @Json(name = "hover")
+    val hover: PagesThemeRequestThemeResponsiveMobileComponentsButtons.Hover? = null,
+
+    /* Hover amount (%, 0 to 30) */
+    @Json(name = "hoverAmount")
+    val hoverAmount: kotlin.Int? = null,
+
+    /* Primary background on hover */
+    @Json(name = "hoverBg")
+    val hoverBg: kotlin.String? = null,
+
+    /* Primary text on hover */
+    @Json(name = "hoverText")
+    val hoverText: kotlin.String? = null,
+
+    /* Link blocks use this hover/press too */
+    @Json(name = "linkHover")
+    val linkHover: PagesThemeRequestThemeResponsiveMobileComponentsButtons.LinkHover? = null,
+
+    /* Link \"Copied\" feedback */
+    @Json(name = "feedbackStyle")
+    val feedbackStyle: PagesThemeRequestThemeResponsiveMobileComponentsButtons.FeedbackStyle? = null,
+
+    /* Size while pressed (%, 90 to 100) */
+    @Json(name = "pressScale")
+    val pressScale: kotlin.Int? = null,
+
+    /* Hover/press transition (ms, 0 to 600) */
+    @Json(name = "transitionMs")
+    val transitionMs: kotlin.Int? = null,
+
+    /* Hover/press easing */
+    @Json(name = "transitionEase")
+    val transitionEase: PagesThemeRequestThemeResponsiveMobileComponentsButtons.TransitionEase? = null,
+
+    /* While submitting */
+    @Json(name = "loadingStyle")
+    val loadingStyle: PagesThemeRequestThemeResponsiveMobileComponentsButtons.LoadingStyle? = null,
+
+    /* Text size (px, 11 to 22) */
+    @Json(name = "fontSize")
+    val fontSize: kotlin.Int? = null,
+
+    /* Gap between icon and text (px, 0 to 24) */
+    @Json(name = "gap")
+    val gap: kotlin.Int? = null,
+
+    /* Secondary border width (px, 0 to 6) */
+    @Json(name = "secondaryBorderWidth")
+    val secondaryBorderWidth: kotlin.Int? = null,
+
+    /* Ghost hover tint (%, 0 to 30) */
+    @Json(name = "ghostHoverTint")
+    val ghostHoverTint: kotlin.Int? = null
 
 ) {
 
+    /**
+     * Link blocks use this padding
+     *
+     * Values: preset,theme
+     */
+    @JsonClass(generateAdapter = false)
+    enum class LinkPadding(val value: kotlin.String) {
+        @Json(name = "preset") preset("preset"),
+        @Json(name = "theme") theme("theme");
+    }
     /**
      * Shadow
      *
@@ -135,6 +225,74 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsButtons (
     enum class TextCase(val value: kotlin.String) {
         @Json(name = "none") none("none"),
         @Json(name = "uppercase") uppercase("uppercase");
+    }
+    /**
+     * Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+     *
+     * Values: on,off
+     */
+    @JsonClass(generateAdapter = false)
+    enum class AutoText(val value: kotlin.String) {
+        @Json(name = "on") on("on"),
+        @Json(name = "off") off("off");
+    }
+    /**
+     * Hover
+     *
+     * Values: brighten,darken,lift,scale,none
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Hover(val value: kotlin.String) {
+        @Json(name = "brighten") brighten("brighten"),
+        @Json(name = "darken") darken("darken"),
+        @Json(name = "lift") lift("lift"),
+        @Json(name = "scale") scale("scale"),
+        @Json(name = "none") none("none");
+    }
+    /**
+     * Link blocks use this hover/press too
+     *
+     * Values: off,on
+     */
+    @JsonClass(generateAdapter = false)
+    enum class LinkHover(val value: kotlin.String) {
+        @Json(name = "off") off("off"),
+        @Json(name = "on") on("on");
+    }
+    /**
+     * Link \"Copied\" feedback
+     *
+     * Values: overlay,replaceText,toast
+     */
+    @JsonClass(generateAdapter = false)
+    enum class FeedbackStyle(val value: kotlin.String) {
+        @Json(name = "overlay") overlay("overlay"),
+        @Json(name = "replaceText") replaceText("replaceText"),
+        @Json(name = "toast") toast("toast");
+    }
+    /**
+     * Hover/press easing
+     *
+     * Values: ease,easeMinusOut,easeMinusInMinusOut,linear,spring
+     */
+    @JsonClass(generateAdapter = false)
+    enum class TransitionEase(val value: kotlin.String) {
+        @Json(name = "ease") ease("ease"),
+        @Json(name = "ease-out") easeMinusOut("ease-out"),
+        @Json(name = "ease-in-out") easeMinusInMinusOut("ease-in-out"),
+        @Json(name = "linear") linear("linear"),
+        @Json(name = "spring") spring("spring");
+    }
+    /**
+     * While submitting
+     *
+     * Values: text,spinner,spinnerPlusText
+     */
+    @JsonClass(generateAdapter = false)
+    enum class LoadingStyle(val value: kotlin.String) {
+        @Json(name = "text") text("text"),
+        @Json(name = "spinner") spinner("spinner"),
+        @Json(name = "spinner+text") spinnerPlusText("spinner+text");
     }
 
 }

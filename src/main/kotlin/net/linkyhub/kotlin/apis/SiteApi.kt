@@ -129,6 +129,7 @@ class SiteApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
      * 
      * @param path  (optional)
+     * @param subpages  (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -138,8 +139,8 @@ class SiteApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun siteGet(path: kotlin.String? = null) : kotlin.Any {
-        val localVarResponse = siteGetWithHttpInfo(path = path)
+    fun siteGet(path: kotlin.String? = null, subpages: kotlin.Boolean? = null) : kotlin.Any {
+        val localVarResponse = siteGetWithHttpInfo(path = path, subpages = subpages)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -161,14 +162,15 @@ class SiteApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
      * 
      * @param path  (optional)
+     * @param subpages  (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun siteGetWithHttpInfo(path: kotlin.String?) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = siteGetRequestConfig(path = path)
+    fun siteGetWithHttpInfo(path: kotlin.String?, subpages: kotlin.Boolean?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = siteGetRequestConfig(path = path, subpages = subpages)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -179,14 +181,18 @@ class SiteApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * To obtain the request config of the operation siteGet
      *
      * @param path  (optional)
+     * @param subpages  (optional)
      * @return RequestConfig
      */
-    fun siteGetRequestConfig(path: kotlin.String?) : RequestConfig<Unit> {
+    fun siteGetRequestConfig(path: kotlin.String?, subpages: kotlin.Boolean?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 if (path != null) {
                     put("path", listOf(path.toString()))
+                }
+                if (subpages != null) {
+                    put("subpages", listOf(subpages.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -230,6 +236,7 @@ class SiteApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * @param platform 
      * @param path  (optional)
      * @param host  (optional)
+     * @param subpages  (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -239,8 +246,8 @@ class SiteApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun siteProxySnippet(platform: PlatformSiteProxySnippet, path: kotlin.String? = null, host: kotlin.String? = null) : kotlin.Any {
-        val localVarResponse = siteProxySnippetWithHttpInfo(platform = platform, path = path, host = host)
+    fun siteProxySnippet(platform: PlatformSiteProxySnippet, path: kotlin.String? = null, host: kotlin.String? = null, subpages: kotlin.Boolean? = null) : kotlin.Any {
+        val localVarResponse = siteProxySnippetWithHttpInfo(platform = platform, path = path, host = host, subpages = subpages)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -264,14 +271,15 @@ class SiteApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * @param platform 
      * @param path  (optional)
      * @param host  (optional)
+     * @param subpages  (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun siteProxySnippetWithHttpInfo(platform: PlatformSiteProxySnippet, path: kotlin.String?, host: kotlin.String?) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = siteProxySnippetRequestConfig(platform = platform, path = path, host = host)
+    fun siteProxySnippetWithHttpInfo(platform: PlatformSiteProxySnippet, path: kotlin.String?, host: kotlin.String?, subpages: kotlin.Boolean?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = siteProxySnippetRequestConfig(platform = platform, path = path, host = host, subpages = subpages)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -284,9 +292,10 @@ class SiteApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
      * @param platform 
      * @param path  (optional)
      * @param host  (optional)
+     * @param subpages  (optional)
      * @return RequestConfig
      */
-    fun siteProxySnippetRequestConfig(platform: PlatformSiteProxySnippet, path: kotlin.String?, host: kotlin.String?) : RequestConfig<Unit> {
+    fun siteProxySnippetRequestConfig(platform: PlatformSiteProxySnippet, path: kotlin.String?, host: kotlin.String?, subpages: kotlin.Boolean?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -296,6 +305,9 @@ class SiteApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = 
                 }
                 if (host != null) {
                     put("host", listOf(host.toString()))
+                }
+                if (subpages != null) {
+                    put("subpages", listOf(subpages.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()

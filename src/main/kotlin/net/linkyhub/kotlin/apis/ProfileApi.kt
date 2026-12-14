@@ -125,7 +125,7 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
 
     /**
      * POST /me/avatar
-     * Replace the avatar (multipart, part \&quot;file\&quot;).
+     * Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
      * 
      * @param file 
      * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
@@ -158,7 +158,7 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory
 
     /**
      * POST /me/avatar
-     * Replace the avatar (multipart, part \&quot;file\&quot;).
+     * Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
      * 
      * @param file 
      * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)

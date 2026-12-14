@@ -15,13 +15,27 @@
 
 package net.linkyhub.kotlin.models
 
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsBehaviour
 import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsButtons
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsCommerce
 import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsControls
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsDisclosure
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsFeedback
 import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsInputs
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsJumpNav
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsLabels
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsLook
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsMedia
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsMotion
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsOverlay
 import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsPage
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsPageSettings
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsScrollers
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsSheet
 import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsSlider
 import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsSpacing
 import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsSurfaces
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsText
 import net.linkyhub.kotlin.models.PagesThemeRequestThemeResponsiveMobileComponentsWidgets
 
 import com.squareup.moshi.Json
@@ -30,18 +44,35 @@ import com.squareup.moshi.JsonClass
 /**
  * Component look overrides for this device (same shape as Theme.components).
  *
+ * @param text 
  * @param inputs 
  * @param controls 
  * @param slider 
  * @param buttons 
  * @param page 
+ * @param scrollers 
  * @param surfaces 
  * @param widgets 
+ * @param commerce 
+ * @param sheet 
+ * @param behaviour 
+ * @param overlay 
+ * @param disclosure 
+ * @param motion 
+ * @param feedback 
  * @param spacing 
+ * @param jumpNav 
+ * @param look 
+ * @param media 
+ * @param labels 
+ * @param pageSettings 
  */
 
 
 data class PagesThemeRequestThemeResponsiveMobileComponents (
+
+    @Json(name = "text")
+    val text: PagesThemeRequestThemeResponsiveMobileComponentsText? = null,
 
     @Json(name = "inputs")
     val inputs: PagesThemeRequestThemeResponsiveMobileComponentsInputs? = null,
@@ -58,14 +89,53 @@ data class PagesThemeRequestThemeResponsiveMobileComponents (
     @Json(name = "page")
     val page: PagesThemeRequestThemeResponsiveMobileComponentsPage? = null,
 
+    @Json(name = "scrollers")
+    val scrollers: PagesThemeRequestThemeResponsiveMobileComponentsScrollers? = null,
+
     @Json(name = "surfaces")
     val surfaces: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces? = null,
 
     @Json(name = "widgets")
     val widgets: PagesThemeRequestThemeResponsiveMobileComponentsWidgets? = null,
 
+    @Json(name = "commerce")
+    val commerce: PagesThemeRequestThemeResponsiveMobileComponentsCommerce? = null,
+
+    @Json(name = "sheet")
+    val sheet: PagesThemeRequestThemeResponsiveMobileComponentsSheet? = null,
+
+    @Json(name = "behaviour")
+    val behaviour: PagesThemeRequestThemeResponsiveMobileComponentsBehaviour? = null,
+
+    @Json(name = "overlay")
+    val overlay: PagesThemeRequestThemeResponsiveMobileComponentsOverlay? = null,
+
+    @Json(name = "disclosure")
+    val disclosure: PagesThemeRequestThemeResponsiveMobileComponentsDisclosure? = null,
+
+    @Json(name = "motion")
+    val motion: PagesThemeRequestThemeResponsiveMobileComponentsMotion? = null,
+
+    @Json(name = "feedback")
+    val feedback: PagesThemeRequestThemeResponsiveMobileComponentsFeedback? = null,
+
     @Json(name = "spacing")
-    val spacing: PagesThemeRequestThemeResponsiveMobileComponentsSpacing? = null
+    val spacing: PagesThemeRequestThemeResponsiveMobileComponentsSpacing? = null,
+
+    @Json(name = "jumpNav")
+    val jumpNav: PagesThemeRequestThemeResponsiveMobileComponentsJumpNav? = null,
+
+    @Json(name = "look")
+    val look: PagesThemeRequestThemeResponsiveMobileComponentsLook? = null,
+
+    @Json(name = "media")
+    val media: PagesThemeRequestThemeResponsiveMobileComponentsMedia? = null,
+
+    @Json(name = "labels")
+    val labels: PagesThemeRequestThemeResponsiveMobileComponentsLabels? = null,
+
+    @Json(name = "pageSettings")
+    val pageSettings: PagesThemeRequestThemeResponsiveMobileComponentsPageSettings? = null
 
 ) {
 

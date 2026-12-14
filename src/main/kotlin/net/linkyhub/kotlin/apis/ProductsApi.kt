@@ -206,7 +206,7 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
     /**
      * POST /products/{productId}/files
-     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
      * 
      * @param productId 
      * @param file 
@@ -240,7 +240,7 @@ class ProductsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factor
 
     /**
      * POST /products/{productId}/files
-     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+     * Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
      * 
      * @param productId 
      * @param file 

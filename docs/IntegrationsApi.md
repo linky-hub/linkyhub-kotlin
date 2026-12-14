@@ -37,7 +37,7 @@ try {
 ```
 
 ### Parameters
-| **provider** | **kotlin.String**|  | [enum: MAILCHIMP, CONVERTKIT, BEEHIIV, WEBHOOK] |
+| **provider** | **kotlin.String**|  | [enum: MAILCHIMP, CONVERTKIT, BEEHIIV, WEBHOOK, KLAVIYO, MAILERLITE, FLODESK] |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
@@ -133,7 +133,7 @@ try {
 ```
 
 ### Parameters
-| **provider** | **kotlin.String**|  | [enum: MAILCHIMP, CONVERTKIT, BEEHIIV, WEBHOOK] |
+| **provider** | **kotlin.String**|  | [enum: MAILCHIMP, CONVERTKIT, BEEHIIV, WEBHOOK, KLAVIYO, MAILERLITE, FLODESK] |
 | **integrationsSetRequest** | [**IntegrationsSetRequest**](IntegrationsSetRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |

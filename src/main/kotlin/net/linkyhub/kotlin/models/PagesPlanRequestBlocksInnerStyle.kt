@@ -15,7 +15,16 @@
 
 package net.linkyhub.kotlin.models
 
+import net.linkyhub.kotlin.models.BlocksCreateRequestStyleAnimationOptions
+import net.linkyhub.kotlin.models.BlocksCreateRequestStyleEffects
+import net.linkyhub.kotlin.models.BlocksCreateRequestStyleFontFamily
+import net.linkyhub.kotlin.models.BlocksCreateRequestStyleItemEffectsInner
+import net.linkyhub.kotlin.models.BlocksCreateRequestStyleLook
+import net.linkyhub.kotlin.models.BlocksCreateRequestStyleMediaLoad
+import net.linkyhub.kotlin.models.BlocksCreateRequestStyleOrder
 import net.linkyhub.kotlin.models.BlocksCreateRequestStyleResponsive
+import net.linkyhub.kotlin.models.BlocksCreateRequestStyleResponsiveStyle
+import net.linkyhub.kotlin.models.BlocksUpdateRequestStyleSurface
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -23,23 +32,36 @@ import com.squareup.moshi.JsonClass
 /**
  * Look overrides; omitted keeps the existing style. null on a field clears it.
  *
- * @param textColor 
+ * @param textColor Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
  * @param backgroundColor Fills the block wrapper.
  * @param buttonColor Overrides the theme button colour inside this block.
- * @param accentColor 
- * @param borderColor 
- * @param radius Corner radius in px, for the wrapper and the buttons in it.
+ * @param accentColor Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+ * @param borderColor Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+ * @param radius Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners.
  * @param padding Inner padding in px.
+ * @param spaceAbove Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.
+ * @param spaceBelow Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.
  * @param fontFamily 
  * @param align Content alignment; overrides the theme default (components.spacing.align).
+ * @param look 
+ * @param mediaLoad 
+ * @param surface 
  * @param animation 
+ * @param animationOptions 
+ * @param reveal How this block enters with the page's reveal on scroll (theme motion.reveal); none opts it out. Absent = the page's style.
+ * @param itemStagger Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 = together.
+ * @param effects 
+ * @param itemEffects Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \"glow\" }] }]. Wins over the item effects above.
  * @param device Show the block only on this device (CSS, breakpoint 768px). Absent = both.
  * @param responsive 
+ * @param responsiveStyle 
+ * @param order 
  */
 
 
 data class PagesPlanRequestBlocksInnerStyle (
 
+    /* Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     @Json(name = "textColor")
     val textColor: kotlin.String? = null,
 
@@ -51,13 +73,15 @@ data class PagesPlanRequestBlocksInnerStyle (
     @Json(name = "buttonColor")
     val buttonColor: kotlin.String? = null,
 
+    /* Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     @Json(name = "accentColor")
     val accentColor: kotlin.String? = null,
 
+    /* Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     @Json(name = "borderColor")
     val borderColor: kotlin.String? = null,
 
-    /* Corner radius in px, for the wrapper and the buttons in it. */
+    /* Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners. */
     @Json(name = "radius")
     val radius: kotlin.Int? = null,
 
@@ -65,113 +89,66 @@ data class PagesPlanRequestBlocksInnerStyle (
     @Json(name = "padding")
     val padding: kotlin.Int? = null,
 
+    /* Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap. */
+    @Json(name = "spaceAbove")
+    val spaceAbove: kotlin.Int? = null,
+
+    /* Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap. */
+    @Json(name = "spaceBelow")
+    val spaceBelow: kotlin.Int? = null,
+
     @Json(name = "fontFamily")
-    val fontFamily: PagesPlanRequestBlocksInnerStyle.FontFamily? = null,
+    val fontFamily: BlocksCreateRequestStyleFontFamily? = null,
 
     /* Content alignment; overrides the theme default (components.spacing.align). */
     @Json(name = "align")
     val align: PagesPlanRequestBlocksInnerStyle.Align? = null,
 
+    @Json(name = "look")
+    val look: BlocksCreateRequestStyleLook? = null,
+
+    @Json(name = "mediaLoad")
+    val mediaLoad: BlocksCreateRequestStyleMediaLoad? = null,
+
+    @Json(name = "surface")
+    val surface: BlocksUpdateRequestStyleSurface? = null,
+
     @Json(name = "animation")
     val animation: PagesPlanRequestBlocksInnerStyle.Animation? = null,
+
+    @Json(name = "animationOptions")
+    val animationOptions: BlocksCreateRequestStyleAnimationOptions? = null,
+
+    /* How this block enters with the page's reveal on scroll (theme motion.reveal); none opts it out. Absent = the page's style. */
+    @Json(name = "reveal")
+    val reveal: PagesPlanRequestBlocksInnerStyle.Reveal? = null,
+
+    /* Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 = together. */
+    @Json(name = "itemStagger")
+    val itemStagger: kotlin.Int? = null,
+
+    @Json(name = "effects")
+    val effects: BlocksCreateRequestStyleEffects? = null,
+
+    /* Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \"glow\" }] }]. Wins over the item effects above. */
+    @Json(name = "itemEffects")
+    val itemEffects: kotlin.collections.List<BlocksCreateRequestStyleItemEffectsInner>? = null,
 
     /* Show the block only on this device (CSS, breakpoint 768px). Absent = both. */
     @Json(name = "device")
     val device: PagesPlanRequestBlocksInnerStyle.Device? = null,
 
     @Json(name = "responsive")
-    val responsive: BlocksCreateRequestStyleResponsive? = null
+    val responsive: BlocksCreateRequestStyleResponsive? = null,
+
+    @Json(name = "responsiveStyle")
+    val responsiveStyle: BlocksCreateRequestStyleResponsiveStyle? = null,
+
+    @Json(name = "order")
+    val order: BlocksCreateRequestStyleOrder? = null
 
 ) {
 
-    /**
-     * 
-     *
-     * Values: System,Georgia,Times_New_Roman,Courier_New,Inter,Roboto,Open_Sans,Lato,Montserrat,Poppins,Raleway,Nunito,Space_Grotesk,DM_Sans,Work_Sans,Outfit,Manrope,Plus_Jakarta_Sans,Sora,Figtree,Rubik,Karla,Mulish,Urbanist,Lexend,Barlow,IBM_Plex_Sans,Source_Sans_3,Noto_Sans,Quicksand,Josefin_Sans,Archivo,Red_Hat_Display,Epilogue,Albert_Sans,Onest,Instrument_Sans,Bricolage_Grotesque,Schibsted_Grotesk,Playfair_Display,Merriweather,Lora,Libre_Baskerville,Cormorant_Garamond,EB_Garamond,Crimson_Pro,DM_Serif_Display,Fraunces,Instrument_Serif,Source_Serif_4,Noto_Serif,Bodoni_Moda,Young_Serif,Bebas_Neue,Oswald,Anton,Archivo_Black,Abril_Fatface,Righteous,Unbounded,Syne,Lobster,Bungee,Monoton,Rubik_Mono_One,Dela_Gothic_One,Pacifico,Caveat,Dancing_Script,Satisfy,Great_Vibes,Permanent_Marker,Shadows_Into_Light,Kalam,JetBrains_Mono,Space_Mono,IBM_Plex_Mono,Fira_Code,DM_Mono,Roboto_Mono
-     */
-    @JsonClass(generateAdapter = false)
-    enum class FontFamily(val value: kotlin.String) {
-        @Json(name = "System") System("System"),
-        @Json(name = "Georgia") Georgia("Georgia"),
-        @Json(name = "Times New Roman") Times_New_Roman("Times New Roman"),
-        @Json(name = "Courier New") Courier_New("Courier New"),
-        @Json(name = "Inter") Inter("Inter"),
-        @Json(name = "Roboto") Roboto("Roboto"),
-        @Json(name = "Open Sans") Open_Sans("Open Sans"),
-        @Json(name = "Lato") Lato("Lato"),
-        @Json(name = "Montserrat") Montserrat("Montserrat"),
-        @Json(name = "Poppins") Poppins("Poppins"),
-        @Json(name = "Raleway") Raleway("Raleway"),
-        @Json(name = "Nunito") Nunito("Nunito"),
-        @Json(name = "Space Grotesk") Space_Grotesk("Space Grotesk"),
-        @Json(name = "DM Sans") DM_Sans("DM Sans"),
-        @Json(name = "Work Sans") Work_Sans("Work Sans"),
-        @Json(name = "Outfit") Outfit("Outfit"),
-        @Json(name = "Manrope") Manrope("Manrope"),
-        @Json(name = "Plus Jakarta Sans") Plus_Jakarta_Sans("Plus Jakarta Sans"),
-        @Json(name = "Sora") Sora("Sora"),
-        @Json(name = "Figtree") Figtree("Figtree"),
-        @Json(name = "Rubik") Rubik("Rubik"),
-        @Json(name = "Karla") Karla("Karla"),
-        @Json(name = "Mulish") Mulish("Mulish"),
-        @Json(name = "Urbanist") Urbanist("Urbanist"),
-        @Json(name = "Lexend") Lexend("Lexend"),
-        @Json(name = "Barlow") Barlow("Barlow"),
-        @Json(name = "IBM Plex Sans") IBM_Plex_Sans("IBM Plex Sans"),
-        @Json(name = "Source Sans 3") Source_Sans_3("Source Sans 3"),
-        @Json(name = "Noto Sans") Noto_Sans("Noto Sans"),
-        @Json(name = "Quicksand") Quicksand("Quicksand"),
-        @Json(name = "Josefin Sans") Josefin_Sans("Josefin Sans"),
-        @Json(name = "Archivo") Archivo("Archivo"),
-        @Json(name = "Red Hat Display") Red_Hat_Display("Red Hat Display"),
-        @Json(name = "Epilogue") Epilogue("Epilogue"),
-        @Json(name = "Albert Sans") Albert_Sans("Albert Sans"),
-        @Json(name = "Onest") Onest("Onest"),
-        @Json(name = "Instrument Sans") Instrument_Sans("Instrument Sans"),
-        @Json(name = "Bricolage Grotesque") Bricolage_Grotesque("Bricolage Grotesque"),
-        @Json(name = "Schibsted Grotesk") Schibsted_Grotesk("Schibsted Grotesk"),
-        @Json(name = "Playfair Display") Playfair_Display("Playfair Display"),
-        @Json(name = "Merriweather") Merriweather("Merriweather"),
-        @Json(name = "Lora") Lora("Lora"),
-        @Json(name = "Libre Baskerville") Libre_Baskerville("Libre Baskerville"),
-        @Json(name = "Cormorant Garamond") Cormorant_Garamond("Cormorant Garamond"),
-        @Json(name = "EB Garamond") EB_Garamond("EB Garamond"),
-        @Json(name = "Crimson Pro") Crimson_Pro("Crimson Pro"),
-        @Json(name = "DM Serif Display") DM_Serif_Display("DM Serif Display"),
-        @Json(name = "Fraunces") Fraunces("Fraunces"),
-        @Json(name = "Instrument Serif") Instrument_Serif("Instrument Serif"),
-        @Json(name = "Source Serif 4") Source_Serif_4("Source Serif 4"),
-        @Json(name = "Noto Serif") Noto_Serif("Noto Serif"),
-        @Json(name = "Bodoni Moda") Bodoni_Moda("Bodoni Moda"),
-        @Json(name = "Young Serif") Young_Serif("Young Serif"),
-        @Json(name = "Bebas Neue") Bebas_Neue("Bebas Neue"),
-        @Json(name = "Oswald") Oswald("Oswald"),
-        @Json(name = "Anton") Anton("Anton"),
-        @Json(name = "Archivo Black") Archivo_Black("Archivo Black"),
-        @Json(name = "Abril Fatface") Abril_Fatface("Abril Fatface"),
-        @Json(name = "Righteous") Righteous("Righteous"),
-        @Json(name = "Unbounded") Unbounded("Unbounded"),
-        @Json(name = "Syne") Syne("Syne"),
-        @Json(name = "Lobster") Lobster("Lobster"),
-        @Json(name = "Bungee") Bungee("Bungee"),
-        @Json(name = "Monoton") Monoton("Monoton"),
-        @Json(name = "Rubik Mono One") Rubik_Mono_One("Rubik Mono One"),
-        @Json(name = "Dela Gothic One") Dela_Gothic_One("Dela Gothic One"),
-        @Json(name = "Pacifico") Pacifico("Pacifico"),
-        @Json(name = "Caveat") Caveat("Caveat"),
-        @Json(name = "Dancing Script") Dancing_Script("Dancing Script"),
-        @Json(name = "Satisfy") Satisfy("Satisfy"),
-        @Json(name = "Great Vibes") Great_Vibes("Great Vibes"),
-        @Json(name = "Permanent Marker") Permanent_Marker("Permanent Marker"),
-        @Json(name = "Shadows Into Light") Shadows_Into_Light("Shadows Into Light"),
-        @Json(name = "Kalam") Kalam("Kalam"),
-        @Json(name = "JetBrains Mono") JetBrains_Mono("JetBrains Mono"),
-        @Json(name = "Space Mono") Space_Mono("Space Mono"),
-        @Json(name = "IBM Plex Mono") IBM_Plex_Mono("IBM Plex Mono"),
-        @Json(name = "Fira Code") Fira_Code("Fira Code"),
-        @Json(name = "DM Mono") DM_Mono("DM Mono"),
-        @Json(name = "Roboto Mono") Roboto_Mono("Roboto Mono");
-    }
     /**
      * Content alignment; overrides the theme default (components.spacing.align).
      *
@@ -198,6 +175,22 @@ data class PagesPlanRequestBlocksInnerStyle (
         @Json(name = "wiggle") wiggle("wiggle"),
         @Json(name = "bounce") bounce("bounce"),
         @Json(name = "glow") glow("glow");
+    }
+    /**
+     * How this block enters with the page's reveal on scroll (theme motion.reveal); none opts it out. Absent = the page's style.
+     *
+     * Values: fade,up,down,left,right,zoom,blur,none
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Reveal(val value: kotlin.String) {
+        @Json(name = "fade") fade("fade"),
+        @Json(name = "up") up("up"),
+        @Json(name = "down") down("down"),
+        @Json(name = "left") left("left"),
+        @Json(name = "right") right("right"),
+        @Json(name = "zoom") zoom("zoom"),
+        @Json(name = "blur") blur("blur"),
+        @Json(name = "none") none("none");
     }
     /**
      * Show the block only on this device (CSS, breakpoint 768px). Absent = both.

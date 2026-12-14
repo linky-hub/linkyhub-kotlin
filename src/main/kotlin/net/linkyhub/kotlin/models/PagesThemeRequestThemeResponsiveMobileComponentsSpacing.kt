@@ -22,40 +22,85 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param blockGap Gap between blocks (px)
- * @param sectionPadding Section padding (px)
- * @param cardPadding Card padding (px)
- * @param innerGap Gap inside blocks (px)
- * @param maxWidth Content max width (px)
+ * @param blockGap Gap between blocks (px, 0 to 96)
+ * @param sectionPadding Section padding (px, 0 to 128)
+ * @param cardPadding Card padding (px, 0 to 64)
+ * @param innerGap Gap inside blocks (px, 0 to 48)
+ * @param maxWidth Content max width (px, 320 to 1600)
  * @param align Default alignment
+ * @param pagePaddingX Page side padding (px, 0 to 64)
+ * @param pagePaddingTop Page top padding (px, 0 to 200)
+ * @param pagePaddingBottom Page bottom padding (px, 0 to 200)
+ * @param contentAlignV Short pages sit
+ * @param bottomZoneGap Space above the bottom blocks (px, 0 to 160)
+ * @param bottomZoneItemGap Gap between the bottom blocks (px, 0 to 48)
+ * @param cornerInset Corner blocks: distance from the edge (px, 0 to 48)
+ * @param cornerGap Corner blocks: gap between them (px, 0 to 24)
+ * @param cornerAnchor Corner blocks line up with
  */
 
 
 data class PagesThemeRequestThemeResponsiveMobileComponentsSpacing (
 
-    /* Gap between blocks (px) */
+    /* Gap between blocks (px, 0 to 96) */
     @Json(name = "blockGap")
     val blockGap: kotlin.Int? = null,
 
-    /* Section padding (px) */
+    /* Section padding (px, 0 to 128) */
     @Json(name = "sectionPadding")
     val sectionPadding: kotlin.Int? = null,
 
-    /* Card padding (px) */
+    /* Card padding (px, 0 to 64) */
     @Json(name = "cardPadding")
     val cardPadding: kotlin.Int? = null,
 
-    /* Gap inside blocks (px) */
+    /* Gap inside blocks (px, 0 to 48) */
     @Json(name = "innerGap")
     val innerGap: kotlin.Int? = null,
 
-    /* Content max width (px) */
+    /* Content max width (px, 320 to 1600) */
     @Json(name = "maxWidth")
     val maxWidth: kotlin.Int? = null,
 
     /* Default alignment */
     @Json(name = "align")
-    val align: PagesThemeRequestThemeResponsiveMobileComponentsSpacing.Align? = null
+    val align: PagesThemeRequestThemeResponsiveMobileComponentsSpacing.Align? = null,
+
+    /* Page side padding (px, 0 to 64) */
+    @Json(name = "pagePaddingX")
+    val pagePaddingX: kotlin.Int? = null,
+
+    /* Page top padding (px, 0 to 200) */
+    @Json(name = "pagePaddingTop")
+    val pagePaddingTop: kotlin.Int? = null,
+
+    /* Page bottom padding (px, 0 to 200) */
+    @Json(name = "pagePaddingBottom")
+    val pagePaddingBottom: kotlin.Int? = null,
+
+    /* Short pages sit */
+    @Json(name = "contentAlignV")
+    val contentAlignV: PagesThemeRequestThemeResponsiveMobileComponentsSpacing.ContentAlignV? = null,
+
+    /* Space above the bottom blocks (px, 0 to 160) */
+    @Json(name = "bottomZoneGap")
+    val bottomZoneGap: kotlin.Int? = null,
+
+    /* Gap between the bottom blocks (px, 0 to 48) */
+    @Json(name = "bottomZoneItemGap")
+    val bottomZoneItemGap: kotlin.Int? = null,
+
+    /* Corner blocks: distance from the edge (px, 0 to 48) */
+    @Json(name = "cornerInset")
+    val cornerInset: kotlin.Int? = null,
+
+    /* Corner blocks: gap between them (px, 0 to 24) */
+    @Json(name = "cornerGap")
+    val cornerGap: kotlin.Int? = null,
+
+    /* Corner blocks line up with */
+    @Json(name = "cornerAnchor")
+    val cornerAnchor: PagesThemeRequestThemeResponsiveMobileComponentsSpacing.CornerAnchor? = null
 
 ) {
 
@@ -69,6 +114,26 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSpacing (
         @Json(name = "left") left("left"),
         @Json(name = "center") center("center"),
         @Json(name = "right") right("right");
+    }
+    /**
+     * Short pages sit
+     *
+     * Values: top,center
+     */
+    @JsonClass(generateAdapter = false)
+    enum class ContentAlignV(val value: kotlin.String) {
+        @Json(name = "top") top("top"),
+        @Json(name = "center") center("center");
+    }
+    /**
+     * Corner blocks line up with
+     *
+     * Values: viewport,column
+     */
+    @JsonClass(generateAdapter = false)
+    enum class CornerAnchor(val value: kotlin.String) {
+        @Json(name = "viewport") viewport("viewport"),
+        @Json(name = "column") column("column");
     }
 
 }

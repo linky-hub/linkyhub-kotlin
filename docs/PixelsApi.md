@@ -37,7 +37,7 @@ try {
 ```
 
 ### Parameters
-| **provider** | **kotlin.String**|  | [enum: META, GA4, TIKTOK, PINTEREST, SNAP, LINKEDIN] |
+| **provider** | **kotlin.String**|  | [enum: COOKIEMUNCH, COOKIEBOT, ONETRUST, USERCENTRICS, TERMLY, IUBENDA, LUCIDA, GA4, GTM, PLAUSIBLE, FATHOM, UMAMI, POSTHOG, DATADOG, MATOMO, CLARITY, META, TIKTOK, PINTEREST, SNAP, LINKEDIN, X, REDDIT, GOOGLE_ADS, MICROSOFT_ADS, HOTJAR, MIXPANEL, AMPLITUDE, SEGMENT, KLAVIYO, SIMPLE_ANALYTICS, DIDOMI, COOKIEYES, OSANO, AXEPTIO] |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **idempotencyKey** | **kotlin.String**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] |
@@ -133,7 +133,7 @@ try {
 ```
 
 ### Parameters
-| **provider** | **kotlin.String**|  | [enum: META, GA4, TIKTOK, PINTEREST, SNAP, LINKEDIN] |
+| **provider** | **kotlin.String**|  | [enum: COOKIEMUNCH, COOKIEBOT, ONETRUST, USERCENTRICS, TERMLY, IUBENDA, LUCIDA, GA4, GTM, PLAUSIBLE, FATHOM, UMAMI, POSTHOG, DATADOG, MATOMO, CLARITY, META, TIKTOK, PINTEREST, SNAP, LINKEDIN, X, REDDIT, GOOGLE_ADS, MICROSOFT_ADS, HOTJAR, MIXPANEL, AMPLITUDE, SEGMENT, KLAVIYO, SIMPLE_ANALYTICS, DIDOMI, COOKIEYES, OSANO, AXEPTIO] |
 | **pixelsSetRequest** | [**PixelsSetRequest**](PixelsSetRequest.md)|  | |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |

@@ -138,7 +138,7 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
 
     /**
      * POST /pages/{pageId}/template
-     * Replace a page’s theme and blocks with a template’s. The old page is kept as a revision.
+     * Replace a page’s theme and blocks with a template’s (mode full, the default), or only its design (mode themeOnly). The old page is kept as a revision.
      * 
      * @param pageId 
      * @param pagesApplyTemplateRequest 
@@ -172,7 +172,7 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
 
     /**
      * POST /pages/{pageId}/template
-     * Replace a page’s theme and blocks with a template’s. The old page is kept as a revision.
+     * Replace a page’s theme and blocks with a template’s (mode full, the default), or only its design (mode themeOnly). The old page is kept as a revision.
      * 
      * @param pageId 
      * @param pagesApplyTemplateRequest 
@@ -369,7 +369,7 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
 
     /**
      * PUT /pages/{pageId}/click-webhook
-     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed Standard Webhooks style (webhook-id, webhook-timestamp, webhook-signature: v1,&lt;base64 HMAC-SHA256 of id.timestamp.body&gt;; reject timestamps over 5 minutes off). The body-only x-linkyhub-signature: sha256&#x3D;&lt;hex&gt; is deprecated. A new secret is returned in full once; null url removes the webhook.
      * 
      * @param pageId 
      * @param pagesClickWebhookSetRequest 
@@ -403,7 +403,7 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
 
     /**
      * PUT /pages/{pageId}/click-webhook
-     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook.
+     * Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed Standard Webhooks style (webhook-id, webhook-timestamp, webhook-signature: v1,&lt;base64 HMAC-SHA256 of id.timestamp.body&gt;; reject timestamps over 5 minutes off). The body-only x-linkyhub-signature: sha256&#x3D;&lt;hex&gt; is deprecated. A new secret is returned in full once; null url removes the webhook.
      * 
      * @param pageId 
      * @param pagesClickWebhookSetRequest 
@@ -1205,7 +1205,7 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
 
     /**
      * PUT /pages/{pageId}/responsive
-     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, headingSize, bioSize, captionSize, headingWeight, headingLetterSpacing, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
      * 
      * @param pageId 
      * @param pagesResponsiveRequest 
@@ -1239,7 +1239,7 @@ class PagesApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
 
     /**
      * PUT /pages/{pageId}/responsive
-     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+     * Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, headingSize, bioSize, captionSize, headingWeight, headingLetterSpacing, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
      * 
      * @param pageId 
      * @param pagesResponsiveRequest 

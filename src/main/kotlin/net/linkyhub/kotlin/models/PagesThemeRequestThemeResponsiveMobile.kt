@@ -25,7 +25,7 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param backgroundType 
- * @param backgroundColor 
+ * @param backgroundColor Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
  * @param backgroundImageUrl 
  * @param backgroundVideoUrl 
  * @param backgroundConfig 
@@ -40,6 +40,7 @@ data class PagesThemeRequestThemeResponsiveMobile (
     @Json(name = "backgroundType")
     val backgroundType: PagesThemeRequestThemeResponsiveMobile.BackgroundType? = null,
 
+    /* Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. */
     @Json(name = "backgroundColor")
     val backgroundColor: kotlin.String? = null,
 

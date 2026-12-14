@@ -23,16 +23,18 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param focusColor Focus ring colour
- * @param focusWidth Focus ring width (px)
- * @param focusOffset Focus ring offset (px)
+ * @param focusWidth Focus ring width (px, 0 to 6)
+ * @param focusOffset Focus ring offset (px, -2 to 8)
+ * @param focusStyle Focus ring style (app = the built-in indigo)
+ * @param focusOnClick Show the focus ring on click too (not only keyboard)
  * @param selectionBg Selection background
  * @param selectionText Selection text
  * @param caret Caret
- * @param scrollbar Scrollbar
- * @param scrollbarWidth Scrollbar width (px)
- * @param scrollbarTrack Scrollbar track
- * @param scrollbarThumb Scrollbar thumb
- * @param scrollbarRadius Scrollbar radius (px)
+ * @param scrollbar Page scrollbar
+ * @param scrollbarWidth Page scrollbar width (px, 2 to 20)
+ * @param scrollbarTrack Page scrollbar track
+ * @param scrollbarThumb Page scrollbar thumb
+ * @param scrollbarRadius Page scrollbar radius (px, 0 to 12)
  * @param linkColor Link colour
  * @param linkHoverColor Link hover colour
  * @param linkUnderline Link underline
@@ -46,13 +48,21 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsPage (
     @Json(name = "focusColor")
     val focusColor: kotlin.String? = null,
 
-    /* Focus ring width (px) */
+    /* Focus ring width (px, 0 to 6) */
     @Json(name = "focusWidth")
     val focusWidth: kotlin.Int? = null,
 
-    /* Focus ring offset (px) */
+    /* Focus ring offset (px, -2 to 8) */
     @Json(name = "focusOffset")
     val focusOffset: kotlin.Int? = null,
+
+    /* Focus ring style (app = the built-in indigo) */
+    @Json(name = "focusStyle")
+    val focusStyle: PagesThemeRequestThemeResponsiveMobileComponentsPage.FocusStyle? = null,
+
+    /* Show the focus ring on click too (not only keyboard) */
+    @Json(name = "focusOnClick")
+    val focusOnClick: PagesThemeRequestThemeResponsiveMobileComponentsPage.FocusOnClick? = null,
 
     /* Selection background */
     @Json(name = "selectionBg")
@@ -66,23 +76,23 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsPage (
     @Json(name = "caret")
     val caret: kotlin.String? = null,
 
-    /* Scrollbar */
+    /* Page scrollbar */
     @Json(name = "scrollbar")
     val scrollbar: PagesThemeRequestThemeResponsiveMobileComponentsPage.Scrollbar? = null,
 
-    /* Scrollbar width (px) */
+    /* Page scrollbar width (px, 2 to 20) */
     @Json(name = "scrollbarWidth")
     val scrollbarWidth: kotlin.Int? = null,
 
-    /* Scrollbar track */
+    /* Page scrollbar track */
     @Json(name = "scrollbarTrack")
     val scrollbarTrack: kotlin.String? = null,
 
-    /* Scrollbar thumb */
+    /* Page scrollbar thumb */
     @Json(name = "scrollbarThumb")
     val scrollbarThumb: kotlin.String? = null,
 
-    /* Scrollbar radius (px) */
+    /* Page scrollbar radius (px, 0 to 12) */
     @Json(name = "scrollbarRadius")
     val scrollbarRadius: kotlin.Int? = null,
 
@@ -105,7 +115,29 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsPage (
 ) {
 
     /**
-     * Scrollbar
+     * Focus ring style (app = the built-in indigo)
+     *
+     * Values: app,accent,ring,glow
+     */
+    @JsonClass(generateAdapter = false)
+    enum class FocusStyle(val value: kotlin.String) {
+        @Json(name = "app") app("app"),
+        @Json(name = "accent") accent("accent"),
+        @Json(name = "ring") ring("ring"),
+        @Json(name = "glow") glow("glow");
+    }
+    /**
+     * Show the focus ring on click too (not only keyboard)
+     *
+     * Values: off,on
+     */
+    @JsonClass(generateAdapter = false)
+    enum class FocusOnClick(val value: kotlin.String) {
+        @Json(name = "off") off("off"),
+        @Json(name = "on") on("on");
+    }
+    /**
+     * Page scrollbar
      *
      * Values: auto,thin,hidden
      */

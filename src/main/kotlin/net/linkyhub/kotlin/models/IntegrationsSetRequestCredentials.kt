@@ -28,6 +28,7 @@ import com.squareup.moshi.JsonClass
  * @param publicationId 
  * @param webhookUrl 
  * @param webhookSecret 
+ * @param tagApiKey 
  */
 
 
@@ -49,7 +50,10 @@ data class IntegrationsSetRequestCredentials (
     val webhookUrl: java.net.URI? = null,
 
     @Json(name = "webhookSecret")
-    val webhookSecret: kotlin.String? = null
+    val webhookSecret: kotlin.String? = null,
+
+    @Json(name = "tagApiKey")
+    val tagApiKey: kotlin.String? = null
 
 ) {
 
