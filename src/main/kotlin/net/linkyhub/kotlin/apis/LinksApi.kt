@@ -20,6 +20,7 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import net.linkyhub.kotlin.models.LinksCreateRequest
+import net.linkyhub.kotlin.models.LinksOptionsRequest
 import net.linkyhub.kotlin.models.LinksUpdateRequest
 import net.linkyhub.kotlin.models.PagesList200Response
 import net.linkyhub.kotlin.models.ProfileGetDefaultResponse
@@ -266,6 +267,187 @@ class LinksApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/links",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PATCH /links/{linkId}/options
+     * Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+     * 
+     * @param linkId 
+     * @param linksOptionsRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun linksOptions(linkId: kotlin.String, linksOptionsRequest: LinksOptionsRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = linksOptionsWithHttpInfo(linkId = linkId, linksOptionsRequest = linksOptionsRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PATCH /links/{linkId}/options
+     * Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+     * 
+     * @param linkId 
+     * @param linksOptionsRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun linksOptionsWithHttpInfo(linkId: kotlin.String, linksOptionsRequest: LinksOptionsRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = linksOptionsRequestConfig(linkId = linkId, linksOptionsRequest = linksOptionsRequest, idempotencyKey = idempotencyKey)
+
+        return request<LinksOptionsRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation linksOptions
+     *
+     * @param linkId 
+     * @param linksOptionsRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun linksOptionsRequestConfig(linkId: kotlin.String, linksOptionsRequest: LinksOptionsRequest, idempotencyKey: kotlin.String?) : RequestConfig<LinksOptionsRequest> {
+        val localVariableBody = linksOptionsRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/links/{linkId}/options".replace("{"+"linkId"+"}", encodeURIComponent(linkId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter range
+     */
+     enum class RangeLinksStats(val value: kotlin.String) {
+         @Json(name = "7d") _7d("7d"),
+         @Json(name = "30d") _30d("30d"),
+         @Json(name = "90d") _90d("90d"),
+         @Json(name = "365d") _365d("365d");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * GET /links/{linkId}/stats
+     * A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+     * 
+     * @param linkId 
+     * @param range  (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun linksStats(linkId: kotlin.String, range: RangeLinksStats? = null) : kotlin.Any {
+        val localVarResponse = linksStatsWithHttpInfo(linkId = linkId, range = range)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /links/{linkId}/stats
+     * A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+     * 
+     * @param linkId 
+     * @param range  (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun linksStatsWithHttpInfo(linkId: kotlin.String, range: RangeLinksStats?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = linksStatsRequestConfig(linkId = linkId, range = range)
+
+        return request<Unit, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation linksStats
+     *
+     * @param linkId 
+     * @param range  (optional)
+     * @return RequestConfig
+     */
+    fun linksStatsRequestConfig(linkId: kotlin.String, range: RangeLinksStats?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (range != null) {
+                    put("range", listOf(range.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/links/{linkId}/stats".replace("{"+"linkId"+"}", encodeURIComponent(linkId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

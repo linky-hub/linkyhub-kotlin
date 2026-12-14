@@ -1,0 +1,18 @@
+
+# ImportApplyRequestSocialsInner
+
+## Properties
+| Name | Type | Description | Notes |
+| ------------ | ------------- | ------------- | ------------- |
+| **platform** | [**inline**](#Platform) |  |  |
+| **url** | [**java.net.URI**](java.net.URI.md) |  |  |
+
+
+<a id="Platform"></a>
+## Enum: platform
+| Name | Value |
+| ---- | ----- |
+| platform | INSTAGRAM, TIKTOK, YOUTUBE, TWITTER, DISCORD, GITHUB, LINKEDIN, SPOTIFY, TWITCH, FACEBOOK, THREADS, SNAPCHAT, PINTEREST, REDDIT, TUMBLR, DAILYMOTION, BLUESKY, MASTODON, WHATSAPP, TELEGRAM, SIGNAL, APPLE_MUSIC, SOUNDCLOUD, BANDCAMP, AUDIOMACK, DEEZER, TIDAL, PATREON, KOFI, BUYMEACOFFEE, SUBSTACK, MEDIUM, BEHANCE, DRIBBBLE, ETSY, SHOPIFY, AMAZON, KICKSTARTER, EBAY, POSHMARK, MERCARI, DEPOP, GRAILED, VINTED, VIMEO, RUMBLE, KICK, STEAM, XBOX, PLAYSTATION, ROBLOX, STRAVA, GOODREADS, IMDB, CAMEO, CALENDLY, WHOP, APP_STORE, GOOGLE_PLAY, CHROME_EXTENSION, EDGE_ADDON, FIREFOX_ADDON, EMAIL, PHONE, WEBSITE |
+
+
+

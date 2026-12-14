@@ -16,6 +16,8 @@
 package net.linkyhub.kotlin.models
 
 import net.linkyhub.kotlin.models.ImportApplyRequestLinksInner
+import net.linkyhub.kotlin.models.ImportApplyRequestSocialsInner
+import net.linkyhub.kotlin.models.ImportApplyRequestTheme
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -25,6 +27,11 @@ import com.squareup.moshi.JsonClass
  *
  * @param links 
  * @param replaceExisting 
+ * @param includeSocials 
+ * @param socials 
+ * @param includeTheme 
+ * @param theme 
+ * @param hideImportedLinks 
  */
 
 
@@ -34,7 +41,22 @@ data class ImportApplyRequest (
     val links: kotlin.collections.List<ImportApplyRequestLinksInner>,
 
     @Json(name = "replaceExisting")
-    val replaceExisting: kotlin.Boolean
+    val replaceExisting: kotlin.Boolean,
+
+    @Json(name = "includeSocials")
+    val includeSocials: kotlin.Boolean? = null,
+
+    @Json(name = "socials")
+    val socials: kotlin.collections.List<ImportApplyRequestSocialsInner>? = null,
+
+    @Json(name = "includeTheme")
+    val includeTheme: kotlin.Boolean? = null,
+
+    @Json(name = "theme")
+    val theme: ImportApplyRequestTheme? = null,
+
+    @Json(name = "hideImportedLinks")
+    val hideImportedLinks: kotlin.Boolean? = null
 
 ) {
 

@@ -15,6 +15,7 @@
 
 package net.linkyhub.kotlin.models
 
+import net.linkyhub.kotlin.models.TranslationsSaveRequestProfileOverridesLabels
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -24,6 +25,9 @@ import com.squareup.moshi.JsonClass
  *
  * @param displayName 
  * @param bio 
+ * @param labels 
+ * @param ogImageUrl This language’s own share image (http(s)). Unset = the page’s.
+ * @param ogImageAlt This language’s share image alt text.
  */
 
 
@@ -33,7 +37,18 @@ data class TranslationsSaveRequestProfileOverrides (
     val displayName: kotlin.String? = null,
 
     @Json(name = "bio")
-    val bio: kotlin.String? = null
+    val bio: kotlin.String? = null,
+
+    @Json(name = "labels")
+    val labels: TranslationsSaveRequestProfileOverridesLabels? = null,
+
+    /* This language’s own share image (http(s)). Unset = the page’s. */
+    @Json(name = "ogImageUrl")
+    val ogImageUrl: java.net.URI? = null,
+
+    /* This language’s share image alt text. */
+    @Json(name = "ogImageAlt")
+    val ogImageAlt: kotlin.String? = null
 
 ) {
 

@@ -10,6 +10,7 @@
 | **publicationId** | **kotlin.String** |  |  [optional] |
 | **webhookUrl** | [**java.net.URI**](java.net.URI.md) |  |  [optional] |
 | **webhookSecret** | **kotlin.String** |  |  [optional] |
+| **tagApiKey** | **kotlin.String** |  |  [optional] |
 
 
 

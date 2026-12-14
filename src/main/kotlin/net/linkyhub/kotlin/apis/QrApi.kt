@@ -54,6 +54,9 @@ class QrApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      * @param size  (optional)
      * @param logo  (optional)
      * @param margin  (optional)
+     * @param track  (optional)
+     * @param utmMedium  (optional)
+     * @param shortLinkId  (optional)
      * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +66,8 @@ class QrApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun qrGet(foreground: kotlin.String? = null, background: kotlin.String? = null, size: kotlin.Int? = null, logo: kotlin.Boolean? = null, margin: kotlin.Int? = null) : kotlin.Any {
-        val localVarResponse = qrGetWithHttpInfo(foreground = foreground, background = background, size = size, logo = logo, margin = margin)
+    fun qrGet(foreground: kotlin.String? = null, background: kotlin.String? = null, size: kotlin.Int? = null, logo: kotlin.Boolean? = null, margin: kotlin.Int? = null, track: kotlin.Boolean? = null, utmMedium: kotlin.String? = null, shortLinkId: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = qrGetWithHttpInfo(foreground = foreground, background = background, size = size, logo = logo, margin = margin, track = track, utmMedium = utmMedium, shortLinkId = shortLinkId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
@@ -90,14 +93,17 @@ class QrApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      * @param size  (optional)
      * @param logo  (optional)
      * @param margin  (optional)
+     * @param track  (optional)
+     * @param utmMedium  (optional)
+     * @param shortLinkId  (optional)
      * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun qrGetWithHttpInfo(foreground: kotlin.String?, background: kotlin.String?, size: kotlin.Int?, logo: kotlin.Boolean?, margin: kotlin.Int?) : ApiResponse<kotlin.Any?> {
-        val localVariableConfig = qrGetRequestConfig(foreground = foreground, background = background, size = size, logo = logo, margin = margin)
+    fun qrGetWithHttpInfo(foreground: kotlin.String?, background: kotlin.String?, size: kotlin.Int?, logo: kotlin.Boolean?, margin: kotlin.Int?, track: kotlin.Boolean?, utmMedium: kotlin.String?, shortLinkId: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = qrGetRequestConfig(foreground = foreground, background = background, size = size, logo = logo, margin = margin, track = track, utmMedium = utmMedium, shortLinkId = shortLinkId)
 
         return request<Unit, kotlin.Any>(
             localVariableConfig
@@ -112,9 +118,12 @@ class QrApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
      * @param size  (optional)
      * @param logo  (optional)
      * @param margin  (optional)
+     * @param track  (optional)
+     * @param utmMedium  (optional)
+     * @param shortLinkId  (optional)
      * @return RequestConfig
      */
-    fun qrGetRequestConfig(foreground: kotlin.String?, background: kotlin.String?, size: kotlin.Int?, logo: kotlin.Boolean?, margin: kotlin.Int?) : RequestConfig<Unit> {
+    fun qrGetRequestConfig(foreground: kotlin.String?, background: kotlin.String?, size: kotlin.Int?, logo: kotlin.Boolean?, margin: kotlin.Int?, track: kotlin.Boolean?, utmMedium: kotlin.String?, shortLinkId: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -132,6 +141,15 @@ class QrApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory = Ap
                 }
                 if (margin != null) {
                     put("margin", listOf(margin.toString()))
+                }
+                if (track != null) {
+                    put("track", listOf(track.toString()))
+                }
+                if (utmMedium != null) {
+                    put("utmMedium", listOf(utmMedium.toString()))
+                }
+                if (shortLinkId != null) {
+                    put("shortLinkId", listOf(shortLinkId.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()

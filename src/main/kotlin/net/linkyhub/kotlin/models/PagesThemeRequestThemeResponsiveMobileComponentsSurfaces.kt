@@ -22,38 +22,70 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
+ * @param corners Corners
+ * @param roundness Corner roundness (px, 0 to 48)
  * @param cardBg Card background
  * @param cardBorder Card border
- * @param cardBorderWidth Card border width (px)
- * @param cardRadius Card radius (px)
+ * @param cardBorderWidth Card border width (px, 0 to 8)
+ * @param cardRadius Card radius (px, 0 to 48)
  * @param cardShadow Card shadow
- * @param cardBlur Card glass blur (px)
+ * @param cardBlur Card glass blur (px, 0 to 40)
+ * @param outlineColor Outline base colour (cards, tiles, chips; default the text colour)
+ * @param outlineStrength Outline strength (% of built-in; keeps weak/normal/hover steps)
+ * @param tintBg Tint base colour (tiles, rows, placeholders; default the text colour)
+ * @param tintStrength Tint strength (% of built-in; keeps the steps)
+ * @param floatShadow Floating element shadow (buttons, popovers)
+ * @param shadowColor Shadow colour (every shadow preset)
+ * @param shadowStrength Shadow strength (%, 0 to 200)
+ * @param scrimBg Scrim on media (labels, overlays)
+ * @param scrimText Text on scrim
+ * @param mediaBg Media letterbox background
  * @param dividerColor Divider colour
- * @param dividerWidth Divider width (px)
+ * @param dividerWidth Divider width (px, 0 to 8)
  * @param dividerStyle Divider style
  * @param chipBg Badge/chip background
  * @param chipText Badge/chip text
  * @param chipActiveBg Selected chip background
  * @param chipActiveText Selected chip text
- * @param chipRadius Chip radius (px)
+ * @param chipRadius Chip radius (px, 0 to 40)
  * @param tooltipBg Tooltip background
  * @param tooltipText Tooltip text
- * @param tooltipRadius Tooltip radius (px)
+ * @param tooltipRadius Tooltip radius (px, 0 to 24)
  * @param overlay Modal overlay
- * @param overlayBlur Modal overlay blur (px)
+ * @param overlayBlur Modal overlay blur (px, 0 to 40)
+ * @param lightboxBg Full-screen image backdrop (unset = modal overlay)
+ * @param lightboxBlur Full-screen image backdrop blur (px, 0 to 24)
  * @param modalBg Modal background
- * @param modalRadius Modal radius (px)
+ * @param modalText Modal text
+ * @param modalRadius Modal radius (px, 0 to 48)
  * @param modalAnimation Modal entrance
+ * @param modalMs Modal entrance duration (ms, 0 to 800)
  * @param toastBg Toast background
  * @param toastText Toast text
- * @param toastRadius Toast radius (px)
+ * @param toastRadius Toast radius (px, 0 to 32)
+ * @param toastPosition Toast position
+ * @param toastOffset Toast distance from the screen edge (px, 0 to 96)
+ * @param toastDurationMs Toast shows for (ms, 1000 to 15000)
+ * @param toastErrorBg Error toast background (unset = the error colour)
+ * @param toastErrorText Error toast text
  * @param skeletonBase Loading shimmer base
  * @param skeletonShine Loading shimmer shine
- * @param skeletonRadius Loading shimmer radius (px)
+ * @param skeletonRadius Loading shimmer radius (px, 0 to 32)
+ * @param skeletonStyle Loading placeholder animation
+ * @param skeletonMs Loading placeholder cycle (ms, 600 to 4000)
+ * @param cardHover Card hover
  */
 
 
 data class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces (
+
+    /* Corners */
+    @Json(name = "corners")
+    val corners: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.Corners? = null,
+
+    /* Corner roundness (px, 0 to 48) */
+    @Json(name = "roundness")
+    val roundness: kotlin.Int? = null,
 
     /* Card background */
     @Json(name = "cardBg")
@@ -63,11 +95,11 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces (
     @Json(name = "cardBorder")
     val cardBorder: kotlin.String? = null,
 
-    /* Card border width (px) */
+    /* Card border width (px, 0 to 8) */
     @Json(name = "cardBorderWidth")
     val cardBorderWidth: kotlin.Int? = null,
 
-    /* Card radius (px) */
+    /* Card radius (px, 0 to 48) */
     @Json(name = "cardRadius")
     val cardRadius: kotlin.Int? = null,
 
@@ -75,15 +107,55 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces (
     @Json(name = "cardShadow")
     val cardShadow: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.CardShadow? = null,
 
-    /* Card glass blur (px) */
+    /* Card glass blur (px, 0 to 40) */
     @Json(name = "cardBlur")
     val cardBlur: kotlin.Int? = null,
+
+    /* Outline base colour (cards, tiles, chips; default the text colour) */
+    @Json(name = "outlineColor")
+    val outlineColor: kotlin.String? = null,
+
+    /* Outline strength (% of built-in; keeps weak/normal/hover steps) */
+    @Json(name = "outlineStrength")
+    val outlineStrength: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.OutlineStrength? = null,
+
+    /* Tint base colour (tiles, rows, placeholders; default the text colour) */
+    @Json(name = "tintBg")
+    val tintBg: kotlin.String? = null,
+
+    /* Tint strength (% of built-in; keeps the steps) */
+    @Json(name = "tintStrength")
+    val tintStrength: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.TintStrength? = null,
+
+    /* Floating element shadow (buttons, popovers) */
+    @Json(name = "floatShadow")
+    val floatShadow: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.FloatShadow? = null,
+
+    /* Shadow colour (every shadow preset) */
+    @Json(name = "shadowColor")
+    val shadowColor: kotlin.String? = null,
+
+    /* Shadow strength (%, 0 to 200) */
+    @Json(name = "shadowStrength")
+    val shadowStrength: kotlin.Int? = null,
+
+    /* Scrim on media (labels, overlays) */
+    @Json(name = "scrimBg")
+    val scrimBg: kotlin.String? = null,
+
+    /* Text on scrim */
+    @Json(name = "scrimText")
+    val scrimText: kotlin.String? = null,
+
+    /* Media letterbox background */
+    @Json(name = "mediaBg")
+    val mediaBg: kotlin.String? = null,
 
     /* Divider colour */
     @Json(name = "dividerColor")
     val dividerColor: kotlin.String? = null,
 
-    /* Divider width (px) */
+    /* Divider width (px, 0 to 8) */
     @Json(name = "dividerWidth")
     val dividerWidth: kotlin.Int? = null,
 
@@ -107,7 +179,7 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces (
     @Json(name = "chipActiveText")
     val chipActiveText: kotlin.String? = null,
 
-    /* Chip radius (px) */
+    /* Chip radius (px, 0 to 40) */
     @Json(name = "chipRadius")
     val chipRadius: kotlin.Int? = null,
 
@@ -119,7 +191,7 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces (
     @Json(name = "tooltipText")
     val tooltipText: kotlin.String? = null,
 
-    /* Tooltip radius (px) */
+    /* Tooltip radius (px, 0 to 24) */
     @Json(name = "tooltipRadius")
     val tooltipRadius: kotlin.Int? = null,
 
@@ -127,21 +199,37 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces (
     @Json(name = "overlay")
     val overlay: kotlin.String? = null,
 
-    /* Modal overlay blur (px) */
+    /* Modal overlay blur (px, 0 to 40) */
     @Json(name = "overlayBlur")
     val overlayBlur: kotlin.Int? = null,
+
+    /* Full-screen image backdrop (unset = modal overlay) */
+    @Json(name = "lightboxBg")
+    val lightboxBg: kotlin.String? = null,
+
+    /* Full-screen image backdrop blur (px, 0 to 24) */
+    @Json(name = "lightboxBlur")
+    val lightboxBlur: kotlin.Int? = null,
 
     /* Modal background */
     @Json(name = "modalBg")
     val modalBg: kotlin.String? = null,
 
-    /* Modal radius (px) */
+    /* Modal text */
+    @Json(name = "modalText")
+    val modalText: kotlin.String? = null,
+
+    /* Modal radius (px, 0 to 48) */
     @Json(name = "modalRadius")
     val modalRadius: kotlin.Int? = null,
 
     /* Modal entrance */
     @Json(name = "modalAnimation")
     val modalAnimation: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.ModalAnimation? = null,
+
+    /* Modal entrance duration (ms, 0 to 800) */
+    @Json(name = "modalMs")
+    val modalMs: kotlin.Int? = null,
 
     /* Toast background */
     @Json(name = "toastBg")
@@ -151,9 +239,29 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces (
     @Json(name = "toastText")
     val toastText: kotlin.String? = null,
 
-    /* Toast radius (px) */
+    /* Toast radius (px, 0 to 32) */
     @Json(name = "toastRadius")
     val toastRadius: kotlin.Int? = null,
+
+    /* Toast position */
+    @Json(name = "toastPosition")
+    val toastPosition: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.ToastPosition? = null,
+
+    /* Toast distance from the screen edge (px, 0 to 96) */
+    @Json(name = "toastOffset")
+    val toastOffset: kotlin.Int? = null,
+
+    /* Toast shows for (ms, 1000 to 15000) */
+    @Json(name = "toastDurationMs")
+    val toastDurationMs: kotlin.Int? = null,
+
+    /* Error toast background (unset = the error colour) */
+    @Json(name = "toastErrorBg")
+    val toastErrorBg: kotlin.String? = null,
+
+    /* Error toast text */
+    @Json(name = "toastErrorText")
+    val toastErrorText: kotlin.String? = null,
 
     /* Loading shimmer base */
     @Json(name = "skeletonBase")
@@ -163,12 +271,34 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces (
     @Json(name = "skeletonShine")
     val skeletonShine: kotlin.String? = null,
 
-    /* Loading shimmer radius (px) */
+    /* Loading shimmer radius (px, 0 to 32) */
     @Json(name = "skeletonRadius")
-    val skeletonRadius: kotlin.Int? = null
+    val skeletonRadius: kotlin.Int? = null,
+
+    /* Loading placeholder animation */
+    @Json(name = "skeletonStyle")
+    val skeletonStyle: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.SkeletonStyle? = null,
+
+    /* Loading placeholder cycle (ms, 600 to 4000) */
+    @Json(name = "skeletonMs")
+    val skeletonMs: kotlin.Int? = null,
+
+    /* Card hover */
+    @Json(name = "cardHover")
+    val cardHover: PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.CardHover? = null
 
 ) {
 
+    /**
+     * Corners
+     *
+     * Values: matchMinusButtons,custom
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Corners(val value: kotlin.String) {
+        @Json(name = "match-buttons") matchMinusButtons("match-buttons"),
+        @Json(name = "custom") custom("custom");
+    }
     /**
      * Card shadow
      *
@@ -176,6 +306,54 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces (
      */
     @JsonClass(generateAdapter = false)
     enum class CardShadow(val value: kotlin.String) {
+        @Json(name = "none") none("none"),
+        @Json(name = "sm") sm("sm"),
+        @Json(name = "md") md("md"),
+        @Json(name = "lg") lg("lg"),
+        @Json(name = "hard") hard("hard"),
+        @Json(name = "glow") glow("glow");
+    }
+    /**
+     * Outline strength (% of built-in; keeps weak/normal/hover steps)
+     *
+     * Values: _0,_25,_50,_75,_100,_125,_150,_200,_300
+     */
+    @JsonClass(generateAdapter = false)
+    enum class OutlineStrength(val value: kotlin.String) {
+        @Json(name = "0") _0("0"),
+        @Json(name = "25") _25("25"),
+        @Json(name = "50") _50("50"),
+        @Json(name = "75") _75("75"),
+        @Json(name = "100") _100("100"),
+        @Json(name = "125") _125("125"),
+        @Json(name = "150") _150("150"),
+        @Json(name = "200") _200("200"),
+        @Json(name = "300") _300("300");
+    }
+    /**
+     * Tint strength (% of built-in; keeps the steps)
+     *
+     * Values: _0,_25,_50,_75,_100,_125,_150,_200,_300
+     */
+    @JsonClass(generateAdapter = false)
+    enum class TintStrength(val value: kotlin.String) {
+        @Json(name = "0") _0("0"),
+        @Json(name = "25") _25("25"),
+        @Json(name = "50") _50("50"),
+        @Json(name = "75") _75("75"),
+        @Json(name = "100") _100("100"),
+        @Json(name = "125") _125("125"),
+        @Json(name = "150") _150("150"),
+        @Json(name = "200") _200("200"),
+        @Json(name = "300") _300("300");
+    }
+    /**
+     * Floating element shadow (buttons, popovers)
+     *
+     * Values: none,sm,md,lg,hard,glow
+     */
+    @JsonClass(generateAdapter = false)
+    enum class FloatShadow(val value: kotlin.String) {
         @Json(name = "none") none("none"),
         @Json(name = "sm") sm("sm"),
         @Json(name = "md") md("md"),
@@ -204,6 +382,42 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces (
         @Json(name = "up") up("up"),
         @Json(name = "fade") fade("fade"),
         @Json(name = "zoom") zoom("zoom"),
+        @Json(name = "none") none("none");
+    }
+    /**
+     * Toast position
+     *
+     * Values: bottom,top,bottomMinusLeft,bottomMinusRight,topMinusRight
+     */
+    @JsonClass(generateAdapter = false)
+    enum class ToastPosition(val value: kotlin.String) {
+        @Json(name = "bottom") bottom("bottom"),
+        @Json(name = "top") top("top"),
+        @Json(name = "bottom-left") bottomMinusLeft("bottom-left"),
+        @Json(name = "bottom-right") bottomMinusRight("bottom-right"),
+        @Json(name = "top-right") topMinusRight("top-right");
+    }
+    /**
+     * Loading placeholder animation
+     *
+     * Values: shimmer,pulse,static
+     */
+    @JsonClass(generateAdapter = false)
+    enum class SkeletonStyle(val value: kotlin.String) {
+        @Json(name = "shimmer") shimmer("shimmer"),
+        @Json(name = "pulse") pulse("pulse"),
+        @Json(name = "static") static("static");
+    }
+    /**
+     * Card hover
+     *
+     * Values: ring,lift,shadow,none
+     */
+    @JsonClass(generateAdapter = false)
+    enum class CardHover(val value: kotlin.String) {
+        @Json(name = "ring") ring("ring"),
+        @Json(name = "lift") lift("lift"),
+        @Json(name = "shadow") shadow("shadow"),
         @Json(name = "none") none("none");
     }
 

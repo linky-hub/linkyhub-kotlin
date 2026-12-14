@@ -22,33 +22,76 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param nameSize 
- * @param bodySize 
- * @param buttonSize 
- * @param lineHeight 
- * @param letterSpacing 
+ * @param nameSize Number in px, 14 to 72.
+ * @param bodySize Number in px, 12 to 22.
+ * @param buttonSize Number in px, 12 to 22.
+ * @param lineHeight Number in × the font size (unitless), 1 to 2.2.
+ * @param letterSpacing Number in em, -0.05 to 0.3.
+ * @param headingSize Block titles and section headings (h2, h3). Absent = each one's built-in size.
+ * @param bioSize Number in px, 11 to 24.
+ * @param captionSize Image and media captions.
+ * @param headingWeight 
+ * @param headingLetterSpacing Number in em, -0.05 to 0.3.
  */
 
 
 data class PagesThemeRequestThemeResponsiveMobileTypography (
 
+    /* Number in px, 14 to 72. */
     @Json(name = "nameSize")
     val nameSize: kotlin.Int? = null,
 
+    /* Number in px, 12 to 22. */
     @Json(name = "bodySize")
     val bodySize: kotlin.Int? = null,
 
+    /* Number in px, 12 to 22. */
     @Json(name = "buttonSize")
     val buttonSize: kotlin.Int? = null,
 
+    /* Number in × the font size (unitless), 1 to 2.2. */
     @Json(name = "lineHeight")
     val lineHeight: java.math.BigDecimal? = null,
 
+    /* Number in em, -0.05 to 0.3. */
     @Json(name = "letterSpacing")
-    val letterSpacing: java.math.BigDecimal? = null
+    val letterSpacing: java.math.BigDecimal? = null,
+
+    /* Block titles and section headings (h2, h3). Absent = each one's built-in size. */
+    @Json(name = "headingSize")
+    val headingSize: kotlin.Int? = null,
+
+    /* Number in px, 11 to 24. */
+    @Json(name = "bioSize")
+    val bioSize: kotlin.Int? = null,
+
+    /* Image and media captions. */
+    @Json(name = "captionSize")
+    val captionSize: kotlin.Int? = null,
+
+    @Json(name = "headingWeight")
+    val headingWeight: PagesThemeRequestThemeResponsiveMobileTypography.HeadingWeight? = null,
+
+    /* Number in em, -0.05 to 0.3. */
+    @Json(name = "headingLetterSpacing")
+    val headingLetterSpacing: java.math.BigDecimal? = null
 
 ) {
 
+    /**
+     * 
+     *
+     * Values: _400,_500,_600,_700,_800,_900
+     */
+    @JsonClass(generateAdapter = false)
+    enum class HeadingWeight(val value: kotlin.String) {
+        @Json(name = "400") _400("400"),
+        @Json(name = "500") _500("500"),
+        @Json(name = "600") _600("600"),
+        @Json(name = "700") _700("700"),
+        @Json(name = "800") _800("800"),
+        @Json(name = "900") _900("900");
+    }
 
 }
 

@@ -60,7 +60,7 @@ Configure atlas:
 
 <a id="siteGet"></a>
 # **siteGet**
-> kotlin.Any siteGet(path)
+> kotlin.Any siteGet(path, subpages)
 
 Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
 
@@ -72,8 +72,9 @@ Serving the page on your own site: its address there (the canonical) and ready-m
 
 val apiInstance = SiteApi()
 val path : kotlin.String = path_example // kotlin.String | 
+val subpages : kotlin.Boolean = true // kotlin.Boolean | 
 try {
-    val result : kotlin.Any = apiInstance.siteGet(path)
+    val result : kotlin.Any = apiInstance.siteGet(path, subpages)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SiteApi#siteGet")
@@ -85,9 +86,10 @@ try {
 ```
 
 ### Parameters
+| **path** | **kotlin.String**|  | [optional] |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **path** | **kotlin.String**|  | [optional] |
+| **subpages** | **kotlin.Boolean**|  | [optional] |
 
 ### Return type
 
@@ -108,7 +110,7 @@ Configure atlas:
 
 <a id="siteProxySnippet"></a>
 # **siteProxySnippet**
-> kotlin.Any siteProxySnippet(platform, path, host)
+> kotlin.Any siteProxySnippet(platform, path, host, subpages)
 
 One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
 
@@ -122,8 +124,9 @@ val apiInstance = SiteApi()
 val platform : kotlin.String = platform_example // kotlin.String | 
 val path : kotlin.String = path_example // kotlin.String | 
 val host : kotlin.String = host_example // kotlin.String | 
+val subpages : kotlin.Boolean = true // kotlin.Boolean | 
 try {
-    val result : kotlin.Any = apiInstance.siteProxySnippet(platform, path, host)
+    val result : kotlin.Any = apiInstance.siteProxySnippet(platform, path, host, subpages)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SiteApi#siteProxySnippet")
@@ -137,9 +140,10 @@ try {
 ### Parameters
 | **platform** | **kotlin.String**|  | [enum: nginx, cloudflare-worker, vercel, next, caddy, iframe] |
 | **path** | **kotlin.String**|  | [optional] |
+| **host** | **kotlin.String**|  | [optional] |
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **host** | **kotlin.String**|  | [optional] |
+| **subpages** | **kotlin.Boolean**|  | [optional] |
 
 ### Return type
 

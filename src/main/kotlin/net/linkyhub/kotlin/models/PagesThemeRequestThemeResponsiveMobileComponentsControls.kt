@@ -26,10 +26,10 @@ import com.squareup.moshi.JsonClass
  * @param mark Check mark / knob
  * @param border Border
  * @param bg Unchecked fill
- * @param propertySize Size (px)
- * @param checkboxRadius Checkbox radius (px)
+ * @param propertySize Size (px, 12 to 32)
+ * @param checkboxRadius Checkbox radius (px, 0 to 16)
  * @param checkStyle Check style
- * @param switchRadius Switch radius (px)
+ * @param switchRadius Switch radius (px, 0 to 16)
  */
 
 
@@ -51,11 +51,11 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsControls (
     @Json(name = "bg")
     val bg: kotlin.String? = null,
 
-    /* Size (px) */
+    /* Size (px, 12 to 32) */
     @Json(name = "size")
     val propertySize: kotlin.Int? = null,
 
-    /* Checkbox radius (px) */
+    /* Checkbox radius (px, 0 to 16) */
     @Json(name = "checkboxRadius")
     val checkboxRadius: kotlin.Int? = null,
 
@@ -63,7 +63,7 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsControls (
     @Json(name = "checkStyle")
     val checkStyle: PagesThemeRequestThemeResponsiveMobileComponentsControls.CheckStyle? = null,
 
-    /* Switch radius (px) */
+    /* Switch radius (px, 0 to 16) */
     @Json(name = "switchRadius")
     val switchRadius: kotlin.Int? = null
 

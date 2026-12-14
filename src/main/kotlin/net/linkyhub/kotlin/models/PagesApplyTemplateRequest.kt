@@ -23,6 +23,7 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param templateId The template id.
+ * @param mode 
  */
 
 
@@ -30,10 +31,23 @@ data class PagesApplyTemplateRequest (
 
     /* The template id. */
     @Json(name = "templateId")
-    val templateId: kotlin.String
+    val templateId: kotlin.String,
+
+    @Json(name = "mode")
+    val mode: PagesApplyTemplateRequest.Mode? = null
 
 ) {
 
+    /**
+     * 
+     *
+     * Values: full,themeOnly
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Mode(val value: kotlin.String) {
+        @Json(name = "full") full("full"),
+        @Json(name = "themeOnly") themeOnly("themeOnly");
+    }
 
 }
 

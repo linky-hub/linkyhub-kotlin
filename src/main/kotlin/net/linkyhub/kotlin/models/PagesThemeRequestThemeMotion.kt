@@ -15,6 +15,13 @@
 
 package net.linkyhub.kotlin.models
 
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeMotionCursorStyle
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeMotionEffectsDefaults
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeMotionIntroStyle
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeMotionProgress
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeMotionReveal
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeMotionScheme
+import net.linkyhub.kotlin.models.PagesThemeRequestThemeMotionTrail
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -23,18 +30,28 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param level none turns every effect off; visitors who prefer reduced motion always get none.
- * @param reveal Blocks fade in as they scroll into view.
+ * @param reveal 
  * @param progressBar A thin bar at the top that fills as the visitor scrolls.
+ * @param progress 
  * @param intro A skippable opening: the avatar (logo) or the display name, once per visit.
  * @param introSkip The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips).
  * @param introSkipLabel 
  * @param introSkipPosition 
  * @param introDurationMs How long the intro shows before fading out.
  * @param introRepeat session: once per visit; always: on every page load.
+ * @param introStyle 
  * @param cursor Desktop only; the system cursor stays usable.
  * @param cursorEmoji 
+ * @param cursorStyle 
  * @param cursorTrail Fading dots behind the pointer; full level only.
- * @param colorSchemeToggle Shows a light/dark switch that sets data-lh-scheme on the page.
+ * @param trail 
+ * @param effects Global switch for effects (page defaults and every block style.effects); false turns them all off.
+ * @param effectsPreset A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there.
+ * @param effectsDefaults 
+ * @param effectsIntensity Multiplies every effect's intensity; 0 turns them off.
+ * @param effectsSpeed Speeds every effect up (2 = twice as fast) or down (0.5 = half speed).
+ * @param colorSchemeToggle Legacy: same as scheme.toggle.enabled.
+ * @param scheme 
  */
 
 
@@ -44,13 +61,15 @@ data class PagesThemeRequestThemeMotion (
     @Json(name = "level")
     val level: PagesThemeRequestThemeMotion.Level? = null,
 
-    /* Blocks fade in as they scroll into view. */
     @Json(name = "reveal")
-    val reveal: kotlin.Boolean? = null,
+    val reveal: PagesThemeRequestThemeMotionReveal? = null,
 
     /* A thin bar at the top that fills as the visitor scrolls. */
     @Json(name = "progressBar")
     val progressBar: kotlin.Boolean? = null,
+
+    @Json(name = "progress")
+    val progress: PagesThemeRequestThemeMotionProgress? = null,
 
     /* A skippable opening: the avatar (logo) or the display name, once per visit. */
     @Json(name = "intro")
@@ -74,6 +93,9 @@ data class PagesThemeRequestThemeMotion (
     @Json(name = "introRepeat")
     val introRepeat: PagesThemeRequestThemeMotion.IntroRepeat? = null,
 
+    @Json(name = "introStyle")
+    val introStyle: PagesThemeRequestThemeMotionIntroStyle? = null,
+
     /* Desktop only; the system cursor stays usable. */
     @Json(name = "cursor")
     val cursor: PagesThemeRequestThemeMotion.Cursor? = null,
@@ -81,13 +103,41 @@ data class PagesThemeRequestThemeMotion (
     @Json(name = "cursorEmoji")
     val cursorEmoji: kotlin.String? = null,
 
+    @Json(name = "cursorStyle")
+    val cursorStyle: PagesThemeRequestThemeMotionCursorStyle? = null,
+
     /* Fading dots behind the pointer; full level only. */
     @Json(name = "cursorTrail")
     val cursorTrail: kotlin.Boolean? = null,
 
-    /* Shows a light/dark switch that sets data-lh-scheme on the page. */
+    @Json(name = "trail")
+    val trail: PagesThemeRequestThemeMotionTrail? = null,
+
+    /* Global switch for effects (page defaults and every block style.effects); false turns them all off. */
+    @Json(name = "effects")
+    val effects: kotlin.Boolean? = null,
+
+    /* A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there. */
+    @Json(name = "effectsPreset")
+    val effectsPreset: PagesThemeRequestThemeMotion.EffectsPreset? = null,
+
+    @Json(name = "effectsDefaults")
+    val effectsDefaults: PagesThemeRequestThemeMotionEffectsDefaults? = null,
+
+    /* Multiplies every effect's intensity; 0 turns them off. */
+    @Json(name = "effectsIntensity")
+    val effectsIntensity: java.math.BigDecimal? = null,
+
+    /* Speeds every effect up (2 = twice as fast) or down (0.5 = half speed). */
+    @Json(name = "effectsSpeed")
+    val effectsSpeed: java.math.BigDecimal? = null,
+
+    /* Legacy: same as scheme.toggle.enabled. */
     @Json(name = "colorSchemeToggle")
-    val colorSchemeToggle: kotlin.Boolean? = null
+    val colorSchemeToggle: kotlin.Boolean? = null,
+
+    @Json(name = "scheme")
+    val scheme: PagesThemeRequestThemeMotionScheme? = null
 
 ) {
 
@@ -157,6 +207,19 @@ data class PagesThemeRequestThemeMotion (
         @Json(name = "ring") ring("ring"),
         @Json(name = "glow") glow("glow"),
         @Json(name = "emoji") emoji("emoji");
+    }
+    /**
+     * A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there.
+     *
+     * Values: none,playful,premium,neon,calm
+     */
+    @JsonClass(generateAdapter = false)
+    enum class EffectsPreset(val value: kotlin.String) {
+        @Json(name = "none") none("none"),
+        @Json(name = "playful") playful("playful"),
+        @Json(name = "premium") premium("premium"),
+        @Json(name = "neon") neon("neon"),
+        @Json(name = "calm") calm("calm");
     }
 
 }

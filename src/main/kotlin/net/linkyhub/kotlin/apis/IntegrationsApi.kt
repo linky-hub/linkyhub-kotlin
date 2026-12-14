@@ -54,7 +54,10 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
          @Json(name = "MAILCHIMP") MAILCHIMP("MAILCHIMP"),
          @Json(name = "CONVERTKIT") CONVERTKIT("CONVERTKIT"),
          @Json(name = "BEEHIIV") BEEHIIV("BEEHIIV"),
-         @Json(name = "WEBHOOK") WEBHOOK("WEBHOOK");
+         @Json(name = "WEBHOOK") WEBHOOK("WEBHOOK"),
+         @Json(name = "KLAVIYO") KLAVIYO("KLAVIYO"),
+         @Json(name = "MAILERLITE") MAILERLITE("MAILERLITE"),
+         @Json(name = "FLODESK") FLODESK("FLODESK");
 
         /**
          * Override [toString()] to avoid using the enum variable name as the value, and instead use
@@ -220,7 +223,10 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
          @Json(name = "MAILCHIMP") MAILCHIMP("MAILCHIMP"),
          @Json(name = "CONVERTKIT") CONVERTKIT("CONVERTKIT"),
          @Json(name = "BEEHIIV") BEEHIIV("BEEHIIV"),
-         @Json(name = "WEBHOOK") WEBHOOK("WEBHOOK");
+         @Json(name = "WEBHOOK") WEBHOOK("WEBHOOK"),
+         @Json(name = "KLAVIYO") KLAVIYO("KLAVIYO"),
+         @Json(name = "MAILERLITE") MAILERLITE("MAILERLITE"),
+         @Json(name = "FLODESK") FLODESK("FLODESK");
 
         /**
          * Override [toString()] to avoid using the enum variable name as the value, and instead use

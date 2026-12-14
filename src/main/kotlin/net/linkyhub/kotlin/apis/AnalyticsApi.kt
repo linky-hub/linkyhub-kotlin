@@ -336,6 +336,106 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
         )
     }
 
+    /**
+     * enum for parameter range
+     */
+     enum class RangeAnalyticsLink(val value: kotlin.String) {
+         @Json(name = "7d") _7d("7d"),
+         @Json(name = "30d") _30d("30d"),
+         @Json(name = "90d") _90d("90d"),
+         @Json(name = "365d") _365d("365d");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * GET /analytics/links/{linkId}
+     * One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign.
+     * 
+     * @param linkId 
+     * @param range  (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun analyticsLink(linkId: kotlin.String, range: RangeAnalyticsLink? = null) : kotlin.Any {
+        val localVarResponse = analyticsLinkWithHttpInfo(linkId = linkId, range = range)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /analytics/links/{linkId}
+     * One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign.
+     * 
+     * @param linkId 
+     * @param range  (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun analyticsLinkWithHttpInfo(linkId: kotlin.String, range: RangeAnalyticsLink?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = analyticsLinkRequestConfig(linkId = linkId, range = range)
+
+        return request<Unit, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation analyticsLink
+     *
+     * @param linkId 
+     * @param range  (optional)
+     * @return RequestConfig
+     */
+    fun analyticsLinkRequestConfig(linkId: kotlin.String, range: RangeAnalyticsLink?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (range != null) {
+                    put("range", listOf(range.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/analytics/links/{linkId}".replace("{"+"linkId"+"}", encodeURIComponent(linkId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
 
     private fun encodeURIComponent(uriComponent: kotlin.String): kotlin.String =
         HttpUrl.Builder().scheme("http").host("localhost").addPathSegment(uriComponent).build().encodedPathSegments[0]

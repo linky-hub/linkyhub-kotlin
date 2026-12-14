@@ -97,8 +97,6 @@ try {
 
 Configure personalKey:
     ApiClient.accessToken = ""
-Configure atlas:
-    ApiClient.accessToken = ""
 
 ### HTTP request headers
 
@@ -144,8 +142,6 @@ try {
 
 
 Configure personalKey:
-    ApiClient.accessToken = ""
-Configure atlas:
     ApiClient.accessToken = ""
 
 ### HTTP request headers
@@ -241,8 +237,6 @@ try {
 
 Configure personalKey:
     ApiClient.accessToken = ""
-Configure atlas:
-    ApiClient.accessToken = ""
 
 ### HTTP request headers
 
@@ -288,8 +282,6 @@ try {
 
 
 Configure personalKey:
-    ApiClient.accessToken = ""
-Configure atlas:
     ApiClient.accessToken = ""
 
 ### HTTP request headers

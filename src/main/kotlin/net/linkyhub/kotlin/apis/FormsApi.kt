@@ -19,6 +19,7 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
+import net.linkyhub.kotlin.models.FormsSubmissionsAnswerRequest
 import net.linkyhub.kotlin.models.PagesList200Response
 import net.linkyhub.kotlin.models.ProfileGetDefaultResponse
 
@@ -109,6 +110,87 @@ class FormsApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory =
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/forms",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /form-submissions/{submissionId}/answer
+     * Answer a question sent through an ASK block. Emails the asker the first time when the block has emailAnswers on; public shows it under the block when publishAnswers is on. Answering a paid question (paid.enabled) stops its auto-refund clock.
+     * 
+     * @param submissionId 
+     * @param formsSubmissionsAnswerRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return kotlin.Any
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun formsSubmissionsAnswer(submissionId: kotlin.String, formsSubmissionsAnswerRequest: FormsSubmissionsAnswerRequest, idempotencyKey: kotlin.String? = null) : kotlin.Any {
+        val localVarResponse = formsSubmissionsAnswerWithHttpInfo(submissionId = submissionId, formsSubmissionsAnswerRequest = formsSubmissionsAnswerRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /form-submissions/{submissionId}/answer
+     * Answer a question sent through an ASK block. Emails the asker the first time when the block has emailAnswers on; public shows it under the block when publishAnswers is on. Answering a paid question (paid.enabled) stops its auto-refund clock.
+     * 
+     * @param submissionId 
+     * @param formsSubmissionsAnswerRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return ApiResponse<kotlin.Any?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun formsSubmissionsAnswerWithHttpInfo(submissionId: kotlin.String, formsSubmissionsAnswerRequest: FormsSubmissionsAnswerRequest, idempotencyKey: kotlin.String?) : ApiResponse<kotlin.Any?> {
+        val localVariableConfig = formsSubmissionsAnswerRequestConfig(submissionId = submissionId, formsSubmissionsAnswerRequest = formsSubmissionsAnswerRequest, idempotencyKey = idempotencyKey)
+
+        return request<FormsSubmissionsAnswerRequest, kotlin.Any>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation formsSubmissionsAnswer
+     *
+     * @param submissionId 
+     * @param formsSubmissionsAnswerRequest 
+     * @param idempotencyKey A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
+     * @return RequestConfig
+     */
+    fun formsSubmissionsAnswerRequestConfig(submissionId: kotlin.String, formsSubmissionsAnswerRequest: FormsSubmissionsAnswerRequest, idempotencyKey: kotlin.String?) : RequestConfig<FormsSubmissionsAnswerRequest> {
+        val localVariableBody = formsSubmissionsAnswerRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/form-submissions/{submissionId}/answer".replace("{"+"submissionId"+"}", encodeURIComponent(submissionId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

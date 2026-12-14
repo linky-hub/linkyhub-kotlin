@@ -26,18 +26,22 @@ import com.squareup.moshi.JsonClass
  * @param text Text
  * @param placeholder Placeholder
  * @param borderColor Border colour
- * @param borderWidth Border width (px)
+ * @param borderWidth Border width (px, 0 to 8)
  * @param borderStyle Border style
- * @param radius Radius (px)
- * @param paddingY Padding (vertical) (px)
- * @param paddingX Padding (horizontal) (px)
+ * @param radius Radius (px, 0 to 40)
+ * @param paddingY Padding (vertical) (px, 0 to 32)
+ * @param paddingX Padding (horizontal) (px, 0 to 40)
  * @param focusColor Focus ring colour
- * @param focusWidth Focus ring width (px)
- * @param focusOffset Focus ring offset (px)
+ * @param focusWidth Focus ring width (px, 0 to 8)
+ * @param focusOffset Focus ring offset (px, -4 to 8)
  * @param shadow Shadow
- * @param blur Glass blur (px)
+ * @param blur Glass blur (px, 0 to 40)
  * @param errorColor Error colour
  * @param scheme Date/time picker scheme
+ * @param fontSize Text size (px, 12 to 20)
+ * @param hoverBorderColor Border colour on hover
+ * @param labelColor Label colour
+ * @param labelSize Label size (px, 10 to 18)
  */
 
 
@@ -59,7 +63,7 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsInputs (
     @Json(name = "borderColor")
     val borderColor: kotlin.String? = null,
 
-    /* Border width (px) */
+    /* Border width (px, 0 to 8) */
     @Json(name = "borderWidth")
     val borderWidth: kotlin.Int? = null,
 
@@ -67,15 +71,15 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsInputs (
     @Json(name = "borderStyle")
     val borderStyle: PagesThemeRequestThemeResponsiveMobileComponentsInputs.BorderStyle? = null,
 
-    /* Radius (px) */
+    /* Radius (px, 0 to 40) */
     @Json(name = "radius")
     val radius: kotlin.Int? = null,
 
-    /* Padding (vertical) (px) */
+    /* Padding (vertical) (px, 0 to 32) */
     @Json(name = "paddingY")
     val paddingY: kotlin.Int? = null,
 
-    /* Padding (horizontal) (px) */
+    /* Padding (horizontal) (px, 0 to 40) */
     @Json(name = "paddingX")
     val paddingX: kotlin.Int? = null,
 
@@ -83,11 +87,11 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsInputs (
     @Json(name = "focusColor")
     val focusColor: kotlin.String? = null,
 
-    /* Focus ring width (px) */
+    /* Focus ring width (px, 0 to 8) */
     @Json(name = "focusWidth")
     val focusWidth: kotlin.Int? = null,
 
-    /* Focus ring offset (px) */
+    /* Focus ring offset (px, -4 to 8) */
     @Json(name = "focusOffset")
     val focusOffset: kotlin.Int? = null,
 
@@ -95,7 +99,7 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsInputs (
     @Json(name = "shadow")
     val shadow: PagesThemeRequestThemeResponsiveMobileComponentsInputs.Shadow? = null,
 
-    /* Glass blur (px) */
+    /* Glass blur (px, 0 to 40) */
     @Json(name = "blur")
     val blur: kotlin.Int? = null,
 
@@ -105,7 +109,23 @@ data class PagesThemeRequestThemeResponsiveMobileComponentsInputs (
 
     /* Date/time picker scheme */
     @Json(name = "scheme")
-    val scheme: PagesThemeRequestThemeResponsiveMobileComponentsInputs.Scheme? = null
+    val scheme: PagesThemeRequestThemeResponsiveMobileComponentsInputs.Scheme? = null,
+
+    /* Text size (px, 12 to 20) */
+    @Json(name = "fontSize")
+    val fontSize: kotlin.Int? = null,
+
+    /* Border colour on hover */
+    @Json(name = "hoverBorderColor")
+    val hoverBorderColor: kotlin.String? = null,
+
+    /* Label colour */
+    @Json(name = "labelColor")
+    val labelColor: kotlin.String? = null,
+
+    /* Label size (px, 10 to 18) */
+    @Json(name = "labelSize")
+    val labelSize: kotlin.Int? = null
 
 ) {
 

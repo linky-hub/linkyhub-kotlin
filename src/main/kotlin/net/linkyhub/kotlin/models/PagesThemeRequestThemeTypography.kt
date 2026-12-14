@@ -25,14 +25,23 @@ import com.squareup.moshi.JsonClass
  *
  * @param headingFont 
  * @param buttonFont 
- * @param nameSize 
- * @param bodySize 
- * @param buttonSize 
+ * @param nameSize Number in px, 14 to 72.
+ * @param bodySize Number in px, 12 to 22.
+ * @param buttonSize Number in px, 12 to 22.
+ * @param headingSize Block titles and section headings (h2, h3). Absent = each one's built-in size.
+ * @param bioSize Number in px, 11 to 24.
+ * @param captionSize Image and media captions.
  * @param headingWeight 
- * @param lineHeight 
- * @param letterSpacing 
- * @param headingLetterSpacing 
- * @param customFonts 
+ * @param bodyWeight 
+ * @param nameWeight 
+ * @param buttonWeight Link buttons.
+ * @param nameCase 
+ * @param headingCase 
+ * @param textWrap balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto.
+ * @param lineHeight Number in × the font size (unitless), 1 to 2.2.
+ * @param letterSpacing Number in em, -0.05 to 0.3.
+ * @param headingLetterSpacing Number in em, -0.05 to 0.3.
+ * @param customFonts Uploaded fonts; several files may share a family (one per weight/style).
  */
 
 
@@ -44,27 +53,66 @@ data class PagesThemeRequestThemeTypography (
     @Json(name = "buttonFont")
     val buttonFont: kotlin.String? = null,
 
+    /* Number in px, 14 to 72. */
     @Json(name = "nameSize")
     val nameSize: kotlin.Int? = null,
 
+    /* Number in px, 12 to 22. */
     @Json(name = "bodySize")
     val bodySize: kotlin.Int? = null,
 
+    /* Number in px, 12 to 22. */
     @Json(name = "buttonSize")
     val buttonSize: kotlin.Int? = null,
+
+    /* Block titles and section headings (h2, h3). Absent = each one's built-in size. */
+    @Json(name = "headingSize")
+    val headingSize: kotlin.Int? = null,
+
+    /* Number in px, 11 to 24. */
+    @Json(name = "bioSize")
+    val bioSize: kotlin.Int? = null,
+
+    /* Image and media captions. */
+    @Json(name = "captionSize")
+    val captionSize: kotlin.Int? = null,
 
     @Json(name = "headingWeight")
     val headingWeight: PagesThemeRequestThemeTypography.HeadingWeight? = null,
 
+    @Json(name = "bodyWeight")
+    val bodyWeight: PagesThemeRequestThemeTypography.BodyWeight? = null,
+
+    @Json(name = "nameWeight")
+    val nameWeight: PagesThemeRequestThemeTypography.NameWeight? = null,
+
+    /* Link buttons. */
+    @Json(name = "buttonWeight")
+    val buttonWeight: PagesThemeRequestThemeTypography.ButtonWeight? = null,
+
+    @Json(name = "nameCase")
+    val nameCase: PagesThemeRequestThemeTypography.NameCase? = null,
+
+    @Json(name = "headingCase")
+    val headingCase: PagesThemeRequestThemeTypography.HeadingCase? = null,
+
+    /* balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto. */
+    @Json(name = "textWrap")
+    val textWrap: PagesThemeRequestThemeTypography.TextWrap? = null,
+
+    /* Number in × the font size (unitless), 1 to 2.2. */
     @Json(name = "lineHeight")
     val lineHeight: java.math.BigDecimal? = null,
 
+    /* Number in em, -0.05 to 0.3. */
     @Json(name = "letterSpacing")
     val letterSpacing: java.math.BigDecimal? = null,
 
+    /* Number in em, -0.05 to 0.3. */
     @Json(name = "headingLetterSpacing")
     val headingLetterSpacing: java.math.BigDecimal? = null,
 
+    /* Uploaded fonts; several files may share a family (one per weight/style). */
     @Json(name = "customFonts")
     val customFonts: kotlin.collections.List<PagesThemeRequestThemeTypographyCustomFontsInner>? = null
 
@@ -83,6 +131,86 @@ data class PagesThemeRequestThemeTypography (
         @Json(name = "700") _700("700"),
         @Json(name = "800") _800("800"),
         @Json(name = "900") _900("900");
+    }
+    /**
+     * 
+     *
+     * Values: _300,_400,_500,_600,_700,_800,_900
+     */
+    @JsonClass(generateAdapter = false)
+    enum class BodyWeight(val value: kotlin.String) {
+        @Json(name = "300") _300("300"),
+        @Json(name = "400") _400("400"),
+        @Json(name = "500") _500("500"),
+        @Json(name = "600") _600("600"),
+        @Json(name = "700") _700("700"),
+        @Json(name = "800") _800("800"),
+        @Json(name = "900") _900("900");
+    }
+    /**
+     * 
+     *
+     * Values: _300,_400,_500,_600,_700,_800,_900
+     */
+    @JsonClass(generateAdapter = false)
+    enum class NameWeight(val value: kotlin.String) {
+        @Json(name = "300") _300("300"),
+        @Json(name = "400") _400("400"),
+        @Json(name = "500") _500("500"),
+        @Json(name = "600") _600("600"),
+        @Json(name = "700") _700("700"),
+        @Json(name = "800") _800("800"),
+        @Json(name = "900") _900("900");
+    }
+    /**
+     * Link buttons.
+     *
+     * Values: _300,_400,_500,_600,_700,_800,_900
+     */
+    @JsonClass(generateAdapter = false)
+    enum class ButtonWeight(val value: kotlin.String) {
+        @Json(name = "300") _300("300"),
+        @Json(name = "400") _400("400"),
+        @Json(name = "500") _500("500"),
+        @Json(name = "600") _600("600"),
+        @Json(name = "700") _700("700"),
+        @Json(name = "800") _800("800"),
+        @Json(name = "900") _900("900");
+    }
+    /**
+     * 
+     *
+     * Values: none,uppercase,lowercase,capitalize
+     */
+    @JsonClass(generateAdapter = false)
+    enum class NameCase(val value: kotlin.String) {
+        @Json(name = "none") none("none"),
+        @Json(name = "uppercase") uppercase("uppercase"),
+        @Json(name = "lowercase") lowercase("lowercase"),
+        @Json(name = "capitalize") capitalize("capitalize");
+    }
+    /**
+     * 
+     *
+     * Values: none,uppercase,lowercase,capitalize
+     */
+    @JsonClass(generateAdapter = false)
+    enum class HeadingCase(val value: kotlin.String) {
+        @Json(name = "none") none("none"),
+        @Json(name = "uppercase") uppercase("uppercase"),
+        @Json(name = "lowercase") lowercase("lowercase"),
+        @Json(name = "capitalize") capitalize("capitalize");
+    }
+    /**
+     * balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto.
+     *
+     * Values: auto,balance,pretty
+     */
+    @JsonClass(generateAdapter = false)
+    enum class TextWrap(val value: kotlin.String) {
+        @Json(name = "auto") auto("auto"),
+        @Json(name = "balance") balance("balance"),
+        @Json(name = "pretty") pretty("pretty");
     }
 
 }
